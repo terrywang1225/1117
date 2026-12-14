@@ -1,0 +1,816 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日本好 LOGO 研究室 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 01 / DESIGN PORTFOLIO</p><h1>日本好 LOGO 研究室</h1><article class="page sans" id="3dbff76c-5e2e-8088-8b67-c2812ab06f5d"><header><h1 class="page-title" dir="auto"><strong>作業1｜與AI共學：《日本好LOGO研究室》案例探討</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="3dbff76c-5e2e-8070-9fdc-df870d56ab56">
+</p><p class="" dir="auto" id="3dbff76c-5e2e-80aa-be69-fdc043e35748">對話連結：<a href="https://chatgpt.com/share/6aa8169a-8a6c-83e8-99c5-f81543c4d57a">《日本好LOGO研究室》案例探討：うぶや（Ubuya）</a></p><p class="" dir="auto" id="3dbff76c-5e2e-80f2-8685-c4973e7fd173">AI共學心得：除了餵給AI既有的書籍還有案例資料，我還有嘗試以不同的角度去問這些內容與品牌設計的關聯；令我驚訝的是，他會回應給我比如說我提問的歷史資料，但他也會釐清說這些內容未必與視覺傳達有關，能夠根據資料做比對去提醒我其中的關聯性。其他部分例如說對於顏色、品牌故事、品牌再造的提問，AI則都能給予大致上正確且仔細的回應及整理，但我認爲討論產出的內容通常都過於冗長沒辦法讓人一眼就抓到重點，或是從不同面向去問其實都得到差不多的回答。不過整體來說，我覺得與AI討論共學還算蠻有效率的，因為他能很快的抓到相關資料並整理其與案例的關聯，產出完整的內容給我。</p><p class="" dir="auto" id="3dbff76c-5e2e-8051-99e8-e0979c8fbe8b">討論圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD1%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E6%8E%A2%E8%A8%8E/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8814%E6%97%A5_%E4%B8%8B%E5%8D%8811_41_48.png" dir="ltr" id="3dbff76c-5e2e-8088-9fde-c3260fc3994a"><a href="assets/work1/asset01.png"><img loading="lazy" src="assets/work1/asset01.png" style="width:703.9921875px"/></a></figure><h1 class="" dir="auto" id="3dbff76c-5e2e-8056-93d0-e9c2142b7ae7">うぶや品牌案例整理</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-8038-bee2-f503555d48f4">一、案例介紹</h2><p class="" dir="auto" id="3dbff76c-5e2e-80d5-9174-ce5222cd5575">本案例選自《日本好LOGO研究室》，研究對象為日本河口湖地區的溫泉旅館 うぶや（Ubuya）。</p><p class="" dir="auto" id="3dbff76c-5e2e-8052-8f08-d1fb71f54988">うぶや原本主要以：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a7-be39-c13577dbef43"><li style="list-style-type:disc">富士山景觀</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a4-9413-e81f9a6cbe1a"><li style="list-style-type:disc">河口湖環境</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-800d-a49e-d56cec0660c4"><li style="list-style-type:disc">溫泉</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8096-8a34-d5ea64d66c54"><li style="list-style-type:disc">日式旅館住宿</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8070-9557-f49cc0dd18d6"><li style="list-style-type:disc">餐飲與休閒服務</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8039-911a-e84bc1b63cea">作為品牌特色。</p><p class="" dir="auto" id="3dbff76c-5e2e-80e1-a989-d1ea1eb317c8">經過品牌再造後，うぶや以：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-80b9-8dc5-dc6f37f1fc8f">「人生を祝う」——慶祝人生</blockquote><p class="" dir="auto" id="3dbff76c-5e2e-80a5-87bb-ca1f9122ed52">作為品牌核心概念，將品牌從單純提供住宿的溫泉旅館，轉變為一個讓人們與重要的人共同度過時光、紀念人生重要時刻、創造回憶的場所。</p><h3 class="" dir="auto" id="3dbff76c-5e2e-803b-8f34-dbdaac880943">品牌定位的轉變</h3><table class="simple-table" dir="ltr" id="3dbff76c-5e2e-8008-8ab5-db10b994249a"><thead class="simple-table-header"><tr dir="ltr" id="3dbff76c-5e2e-8088-bf10-df78d1d932b3"><th class="simple-table-header-color simple-table-header" id="yrNr">再造前</th><th class="simple-table-header-color simple-table-header" id="H^zt">再造後</th></tr></thead><tbody><tr dir="ltr" id="3dbff76c-5e2e-80d6-a0d3-fcbc83d9ff14"><td class="" id="yrNr">以溫泉旅館為主要定位</td><td class="" id="H^zt">以人生重要時刻為品牌核心</td></tr><tr dir="ltr" id="3dbff76c-5e2e-8082-9315-f9bd867ebc95"><td class="" id="yrNr">強調富士山、河口湖與住宿環境</td><td class="" id="H^zt">強調人與人之間的情感與回憶</td></tr><tr dir="ltr" id="3dbff76c-5e2e-801e-b174-f31bba8039a3"><td class="" id="yrNr">主要提供住宿與休閒功能</td><td class="" id="H^zt">提供具有情感價值的體驗</td></tr><tr dir="ltr" id="3dbff76c-5e2e-8088-a39d-eb0e05c5201f"><td class="" id="yrNr">顧客是來住宿、泡溫泉</td><td class="" id="H^zt">顧客是來慶祝、紀念與共享人生</td></tr><tr dir="ltr" id="3dbff76c-5e2e-80ed-b43a-ca9086e0977b"><td class="" id="yrNr">品牌形象偏向傳統旅館</td><td class="" id="H^zt">具有明確、完整的品牌個性</td></tr></tbody></table><h2 class="" dir="auto" id="3dbff76c-5e2e-80a5-9624-e3081fca96ec">二、品牌再造的核心概念</h2><p class="" dir="auto" id="3dbff76c-5e2e-80f7-be46-c6eedf5f0ce2">品牌再造並不只是更換Logo或重新設計招牌，而是重新思考：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80fb-8a88-c940631a64ae"><li style="list-style-type:disc">品牌是誰？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80ff-a139-f3943c5765f2"><li style="list-style-type:disc">品牌提供什麼價值？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8038-ba7d-ef75a1212a41"><li style="list-style-type:disc">品牌希望消費者如何理解？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-808a-b3c7-f85c82728c5f"><li style="list-style-type:disc">品牌與競爭者有什麼不同？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-805a-aa47-c77a649ab0f1"><li style="list-style-type:disc">消費者為什麼要選擇這個品牌？</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8007-a31d-df63e1082829">うぶや的品牌再造，主要是將品牌價值從：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-8084-b71c-cba4f10413df">住宿功能 → 情感體驗 → 人生意義</blockquote><p class="" dir="auto" id="3dbff76c-5e2e-80d2-aeb9-d4ccbcb87ca4">進行轉換。</p><p class="" dir="auto" id="3dbff76c-5e2e-80c8-bc4a-e5df8c7d28a3">旅館不再只是提供房間、溫泉與景觀，而是成為：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80ff-8991-c2c0692cc461"><li style="list-style-type:disc">家人團聚的地方</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d3-9de5-db479c223a7d"><li style="list-style-type:disc">伴侶紀念重要日子的地方</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-807e-bfcc-e79397061d14"><li style="list-style-type:disc">親友共同旅行的地方</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80fc-b940-d7c11013fd2a"><li style="list-style-type:disc">人們重新整理自己、享受當下的地方</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8001-bc32-c4f8fda9efd3"><li style="list-style-type:disc">留下人生回憶的地方</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8037-891c-e4c84c69ddf1">因此，設計的任務也不只是說明「這是一間旅館」，而是傳達：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-801a-a9cd-eb720d5d79f9">「這是一個適合與重要的人共度時光的地方。」</blockquote><h2 class="" dir="auto" id="3dbff76c-5e2e-8026-a198-dba281b405ef">三、設計概念重點</h2><h3 class="" dir="auto" id="3dbff76c-5e2e-80e7-84f7-f6fadbfba6d0">1. 從產品功能轉向情感價值</h3><p class="" dir="auto" id="3dbff76c-5e2e-807e-a1bd-eb535e93b7d6">一般旅館的視覺溝通，可能主要強調：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8098-9a6d-dbdca2123d80"><li style="list-style-type:disc">房型</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8052-aaec-ec47b246b252"><li style="list-style-type:disc">房價</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8030-b937-d9ff799ab7e0"><li style="list-style-type:disc">溫泉</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-804a-9787-e0624dd3548e"><li style="list-style-type:disc">景觀</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8014-ae72-fe135a8db39c"><li style="list-style-type:disc">交通</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a4-a699-c8cdc140add9"><li style="list-style-type:disc">餐飲</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8048-a20f-dc006973eea5"><li style="list-style-type:disc">設施</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8060-bacd-c466f0ad4b0b">但うぶや希望進一步傳達：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80bb-bfab-e94c0efc19a2"><li style="list-style-type:disc">陪伴</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8090-9595-c19d42fb0557"><li style="list-style-type:disc">祝福</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8093-b039-ff0ddc3f5664"><li style="list-style-type:disc">家庭</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f1-9bb1-e5835f57ec09"><li style="list-style-type:disc">回憶</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f6-a8b4-d7c1c88497d3"><li style="list-style-type:disc">儀式感</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-804d-9e51-f5fde7f5e030"><li style="list-style-type:disc">人與人之間的連結</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8041-97c5-e70c61a1fb20"><li style="list-style-type:disc">珍惜人生</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-80fe-b922-d410e4487cc2">這代表品牌設計從「功能說明」提升到「情感溝通」。</p><h3 class="" dir="auto" id="3dbff76c-5e2e-8032-93eb-ffc6364ee567">2. 將抽象概念轉化為具體視覺</h3><p class="" dir="auto" id="3dbff76c-5e2e-80fe-aa19-f69e3c6e33aa">「人生を祝う」是一個抽象的品牌理念。</p><p class="" dir="auto" id="3dbff76c-5e2e-80ef-98ca-e9a05d1de276">設計師需要將這個概念轉化為消費者看得見、記得住的形式，例如：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-803b-8103-fd4853c1687c"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806a-8d31-d14b6b94cc2a"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8036-bf24-c313c338179b"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80ce-a4a9-feddef7b1030"><li style="list-style-type:disc">圖形</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c1-bc9d-ea80208fd252"><li style="list-style-type:disc">圖樣</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80fd-8cfc-c12370fb3ab6"><li style="list-style-type:disc">空間設計</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-800d-99cc-e07da9520dc2"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c2-9093-c309edba21e9"><li style="list-style-type:disc">網站</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-805e-bcb4-e8f93ea6e299"><li style="list-style-type:disc">宣傳物</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-802c-b141-e665b3b25511">因此，好的品牌設計不只是把理念寫成標語，而是讓理念透過整體視覺被感受到。</p><h3 class="" dir="auto" id="3dbff76c-5e2e-8074-9480-f2b450104207">3. 品牌視覺必須具有一致性</h3><p class="" dir="auto" id="3dbff76c-5e2e-80b6-9447-e7957de8b05d">うぶや的Logo、色彩、圖形與應用並不是分開設計，而是共同來自「人生を祝う」這個品牌核心。</p><p class="" dir="auto" id="3dbff76c-5e2e-8048-86f9-cb43d3ccd63d">設計元素之間應該互相支持：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80b1-b7b2-d7e71fbc7f04"><li style="list-style-type:disc">Logo傳達品牌名稱與地域特色</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806b-b94f-da536365d0f7"><li style="list-style-type:disc">色彩傳達自然、平靜與日式美感</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8024-8847-dccea5ebc96f"><li style="list-style-type:disc">圖形傳達傳統、家庭與儀式感</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8050-abec-e914a22410cc"><li style="list-style-type:disc">攝影傳達人與人之間的情感</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8074-bef9-d6682cef1aef"><li style="list-style-type:disc">空間與包裝延續同一套品牌氛圍</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-80e4-9aca-e2c2cdc11a0d">這樣才能形成完整的品牌體驗，而不是只有一個好看的Logo。</p><h1 class="" dir="auto" id="3dbff76c-5e2e-80b0-a752-d0c34ec99d33">四、Logo設計重點</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-8081-9945-ecc3425c8d13">1. 「ぶ」與富士山意象的結合</h2><p class="" dir="auto" id="3dbff76c-5e2e-8086-85cd-c22b6352736a">うぶや的Logo以品牌名稱中的平假名「ぶ」作為主要設計元素，並將字形與富士山意象結合。</p><p class="" dir="auto" id="3dbff76c-5e2e-80d5-87d0-fd7c7a3a3342">這個設計同時具有：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-808b-9475-ed3c127d0232"><li style="list-style-type:disc">品牌名稱識別</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8000-a6b7-fdaf02c92c8d"><li style="list-style-type:disc">富士山聯想</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a1-8609-fa6d64a4d667"><li style="list-style-type:disc">河口湖地域特色</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80dd-8c49-d7ed49c9f7cc"><li style="list-style-type:disc">日本文化意象</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80bd-a691-d3c08d483140"><li style="list-style-type:disc">旅館所在地的連結</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8063-b48d-dffb6fee483f">因此，Logo不只是文字標誌，也具有品牌故事。</p><h2 class="" dir="auto" id="3dbff76c-5e2e-80a2-a7ea-ee3b9a47eba7">2. Logo從單一標誌變成圖形系統</h2><p class="" dir="auto" id="3dbff76c-5e2e-800a-b655-e36da3ee5ea8">Logo可以被延伸運用在：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80cd-9292-d211ba8c13bc"><li style="list-style-type:disc">招牌</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8003-9b80-e6fa684b09fd"><li style="list-style-type:disc">房卡</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8050-b049-c7de87864ee9"><li style="list-style-type:disc">信封</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8080-bd7d-d26ba1f50f5b"><li style="list-style-type:disc">信紙</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-805c-8ab1-ec05d98c4a84"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c5-92e6-d034ed317b90"><li style="list-style-type:disc">毛巾</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8038-9133-d99147fa5167"><li style="list-style-type:disc">伴手禮</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80df-b756-e7ebb0d41a0b"><li style="list-style-type:disc">空間裝飾</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8018-9dc9-c19c8e41ef1d"><li style="list-style-type:disc">網站</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-800e-9a69-d5973c7da3ce"><li style="list-style-type:disc">社群媒體</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80e6-a4b1-fadb4989d8bb"><li style="list-style-type:disc">品牌紋樣</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-802b-9846-dd40b27d3b0c">也就是說，Logo不只是固定放在某個位置，而是可以成為品牌的核心圖形。</p><p class="" dir="auto" id="3dbff76c-5e2e-808d-a861-e97e720883a6">這種做法能夠提高：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-803c-b8df-d2bd707eb8ee"><li style="list-style-type:disc">品牌辨識度</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8045-953c-caa9b469d733"><li style="list-style-type:disc">視覺一致性</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8066-b839-c74c5d587741"><li style="list-style-type:disc">設計延展性</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d3-844d-c8801b62d707"><li style="list-style-type:disc">不同媒介的適用性</li></ul><h2 class="" dir="auto" id="3dbff76c-5e2e-8052-a725-c520f17197d2">3. 家紋式設計的象徵意義</h2><p class="" dir="auto" id="3dbff76c-5e2e-8064-b748-de6e86bbe0ca">Logo具有類似日本家紋的感覺，能夠聯想到：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-800b-acd3-d3cdf529479e"><li style="list-style-type:disc">傳統</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806f-9b73-cf662261f9d8"><li style="list-style-type:disc">家族</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-809c-8647-c4a5b2e11e29"><li style="list-style-type:disc">歷史</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8039-ac09-cbdd53e5cbf8"><li style="list-style-type:disc">信任</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-808a-abbc-f1d3cb86765b"><li style="list-style-type:disc">歸屬感</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f7-984e-f72df3a6c14a"><li style="list-style-type:disc">傳承</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d8-9536-cb54d2a783b2"><li style="list-style-type:disc">儀式感</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-80ff-81e6-d2861d91ed73">這與「人生を祝う」的概念相互呼應。</p><p class="" dir="auto" id="3dbff76c-5e2e-8080-8c23-e1a8c0acffec">因為人生重要時刻通常與家庭、親密關係、共同記憶與傳承有關。</p><h1 class="" dir="auto" id="3dbff76c-5e2e-80cf-b3c8-dfd28657a853">五、色彩設計重點</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-8037-b1d6-e258da323a40">1. 品牌專屬色「うぶやあさぎ」</h2><p class="" dir="auto" id="3dbff76c-5e2e-80cc-b461-f35299438340">うぶや建立了具有品牌識別性的專屬色彩「うぶやあさぎ」。</p><p class="" dir="auto" id="3dbff76c-5e2e-80c5-be89-c7f049cead39">這個色彩與以下意象有所連結：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80b4-a839-d768cc6b2e7d"><li style="list-style-type:disc">富士山</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8075-bcf3-ea1decf8d7db"><li style="list-style-type:disc">河口湖</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a7-9ac1-d15e044f2613"><li style="list-style-type:disc">水</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c1-bf80-e6c6d11726cb"><li style="list-style-type:disc">天空</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f6-82b5-c61a49f3c4e9"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f9-a17c-e7026e6e5818"><li style="list-style-type:disc">清澈</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80b7-8e18-f5903713690f"><li style="list-style-type:disc">平靜</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-806e-8fd2-e7323d95b7ce">因此，色彩不只是裝飾，而是具有品牌故事與地域意義。</p><h2 class="" dir="auto" id="3dbff76c-5e2e-8047-9f03-f6a5580a78a1">2. 色彩的多重功能</h2><h3 class="" dir="auto" id="3dbff76c-5e2e-80bf-80d3-db00a011b31e">識別功能</h3><p class="" dir="auto" id="3dbff76c-5e2e-806a-808c-d4540ecc90c7">長期使用一致的品牌色，可以讓消費者逐漸將色彩與品牌連結。</p><h3 class="" dir="auto" id="3dbff76c-5e2e-804e-a90c-f82f83fcb565">情緒功能</h3><p class="" dir="auto" id="3dbff76c-5e2e-8082-a826-c670d43443a2">色彩可以傳達：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-809d-985e-db774f225ec5"><li style="list-style-type:disc">安心</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-800b-a376-cca18065f75f"><li style="list-style-type:disc">平靜</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f7-ad23-c53840eef20f"><li style="list-style-type:disc">清爽</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8063-9536-da0eef801ca5"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8071-a46f-c3070ff3c82c"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f2-9108-cd96892796c3"><li style="list-style-type:disc">日式美感</li></ul><h3 class="" dir="auto" id="3dbff76c-5e2e-803f-b75a-e693e4b9aaec">地域功能</h3><p class="" dir="auto" id="3dbff76c-5e2e-8045-93d4-f4c3a942ae4a">透過富士山與河口湖相關的色彩，讓品牌與所在地產生連結。</p><h3 class="" dir="auto" id="3dbff76c-5e2e-80e0-98a3-e0df023e96aa">系統功能</h3><p class="" dir="auto" id="3dbff76c-5e2e-80d8-8af4-e3b3f74b8db4">品牌色可以被運用於：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-808a-8c6c-c4ad6231e83d"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80ae-aa05-ddb7ddec3fb5"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8000-9f7b-c3e9e79586b9"><li style="list-style-type:disc">房間用品</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8020-a9b5-e81715b5d8f9"><li style="list-style-type:disc">網站</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806f-93da-d18eaee162c8"><li style="list-style-type:disc">宣傳品</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f5-b57f-c6650c735c52"><li style="list-style-type:disc">指示系統</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80ed-87f7-fd723c792569"><li style="list-style-type:disc">空間設計</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8047-8efd-de4b68d443e7"><li style="list-style-type:disc">社群媒體</li></ul><h1 class="" dir="auto" id="3dbff76c-5e2e-80b1-946f-c47d7251d54c">六、視覺邏輯整理</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-8010-a87a-c11853ab3858">品牌核心</h2><blockquote class="" dir="auto" id="3dbff76c-5e2e-80b2-8246-d582ba1316bb">人生を祝う</blockquote><p class="" dir="auto" id="3dbff76c-5e2e-8088-b73c-cc2d1e029b5b">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-803f-952b-cae5a8304e57">品牌定位</h2><p class="" dir="auto" id="3dbff76c-5e2e-80f2-ab49-e3a8753f7dfb">不只是提供住宿的溫泉旅館，而是承載人生重要時刻的場所。</p><p class="" dir="auto" id="3dbff76c-5e2e-80a3-a62f-ce7e7d402e25">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-80bc-a756-c8f8129705d8">品牌關鍵字</h2><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8024-b302-f505c6c8f4cb"><li style="list-style-type:disc">慶祝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8085-84fe-c5720f91bbf6"><li style="list-style-type:disc">陪伴</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80e0-9ddb-c1f474886942"><li style="list-style-type:disc">回憶</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8075-a622-ce05a1ef7383"><li style="list-style-type:disc">家庭</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8074-b38e-e7d6aeb1e0bb"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80f2-9c51-f696b6ef6b25"><li style="list-style-type:disc">日本</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8095-bdd4-e9658a9bff4e"><li style="list-style-type:disc">傳統</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8038-aeb4-de03e18a5c5b"><li style="list-style-type:disc">溫暖</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80e3-b920-c45491c7439f"><li style="list-style-type:disc">儀式感</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8075-bf08-f91e9a98be88">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-8024-84c1-e41241c20e26">Logo邏輯</h2><p class="" dir="auto" id="3dbff76c-5e2e-80fc-87d7-f0062e13aeb7">以「ぶ」結合富士山意象，形成具有品牌名稱與地域特色的識別符號。</p><p class="" dir="auto" id="3dbff76c-5e2e-804f-8a58-eb120c128fb6">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-809b-85ce-ec542ad29fc1">圖形邏輯</h2><p class="" dir="auto" id="3dbff76c-5e2e-802b-887c-f0ad23248a15">將Logo延伸為家紋式圖形、印章式符號與可重複使用的品牌紋樣。</p><p class="" dir="auto" id="3dbff76c-5e2e-8003-af19-f56d601604ae">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-806d-b26f-edc4c06af7f5">色彩邏輯</h2><p class="" dir="auto" id="3dbff76c-5e2e-800a-a317-ff9cf225b054">以富士山與河口湖的自然色彩建立品牌專屬色，傳達平靜、清澈與日式美感。</p><p class="" dir="auto" id="3dbff76c-5e2e-8040-95a9-e5b46ea5543b">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-80f6-9815-ce7dc7729f7d">應用邏輯</h2><p class="" dir="auto" id="3dbff76c-5e2e-8019-9362-cf2a16f4ac1c">將Logo、色彩、字體與圖形一致運用於：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a7-b857-c10b7b7bf298"><li style="list-style-type:disc">空間</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-805d-a8da-f09f26af9ff5"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8047-9c99-cb660b9763bc"><li style="list-style-type:disc">旅館用品</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c6-8e2f-c29830ffcb09"><li style="list-style-type:disc">宣傳品</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-801d-b77f-ce04222f9d24"><li style="list-style-type:disc">網站</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a9-b35c-e4ebc037ec51"><li style="list-style-type:disc">社群媒體</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806e-b8c3-cc7675eda1b7"><li style="list-style-type:disc">商品與伴手禮</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8027-b902-c4eaf84e5994">↓</p><h2 class="" dir="auto" id="3dbff76c-5e2e-80c0-9007-ee356d6555db">最終傳達</h2><blockquote class="" dir="auto" id="3dbff76c-5e2e-80fe-9c81-d61a65054967">讓消費者不只知道「這是一間旅館」，而是感受到「這是一個能與重要的人共度時光、留下回憶的地方」。</blockquote><h1 class="" dir="auto" id="3dbff76c-5e2e-806c-af83-ea5a33f97939">七、品牌再造對視覺傳達的影響</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-8064-aceb-f5145741bdcf">1. 從資訊傳達轉向情感傳達</h2><p class="" dir="auto" id="3dbff76c-5e2e-80de-9da4-f61938f214d4">視覺不再只是介紹旅館的功能與設備，而是傳達：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a9-b002-c317a7686104"><li style="list-style-type:disc">這裡適合誰來？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80b6-8c31-cb6495cf705a"><li style="list-style-type:disc">為什麼值得來？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806e-9581-d427e5eba0c7"><li style="list-style-type:disc">這趟旅程可能帶來什麼感受？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8061-a7b7-e044a6d80da6"><li style="list-style-type:disc">這個地方與人生有什麼關係？</li></ul><h2 class="" dir="auto" id="3dbff76c-5e2e-80e8-a28e-d1c748865f6e">2. 提高品牌辨識度</h2><p class="" dir="auto" id="3dbff76c-5e2e-8000-a2c2-c59b9cdbc90e">若只使用一般旅館常見的：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8086-8af3-ea5e14b45a88"><li style="list-style-type:disc">富士山照片</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8027-8524-f00a144c8a02"><li style="list-style-type:disc">溫泉</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8082-84a6-f5185e61b422"><li style="list-style-type:disc">日式建築</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-803c-8816-f82dad57117c"><li style="list-style-type:disc">和風字體</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-80e8-8830-f3c40a0143ee">容易與其他旅館混淆。</p><p class="" dir="auto" id="3dbff76c-5e2e-80d9-beb3-d23663096d20">うぶや透過：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8056-aa17-d90b46db326e"><li style="list-style-type:disc">特殊Logo</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80bb-89a2-d6073b80ea45"><li style="list-style-type:disc">品牌專屬色</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8076-8e94-d61c297c6a81"><li style="list-style-type:disc">家紋式圖形</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-803f-8da3-e09d0be2fb40"><li style="list-style-type:disc">一致的視覺系統</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-804a-9072-d322e81a04d0">建立更清楚的品牌識別。</p><h2 class="" dir="auto" id="3dbff76c-5e2e-80c5-8d23-fa6488bfb132">3. 增加視覺延展性</h2><p class="" dir="auto" id="3dbff76c-5e2e-8050-9510-eb9ada145307">品牌識別可以從Logo延伸到各種接觸點，使消費者在不同地方都能辨認品牌。</p><p class="" dir="auto" id="3dbff76c-5e2e-8051-b1d9-d73945d1b525">這表示品牌設計不再是單張海報或一個招牌，而是完整的體驗設計。</p><h1 class="" dir="auto" id="3dbff76c-5e2e-802e-a026-f99dcb59335d">八、品牌再造的優點</h1><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-803e-9cec-c644314e9972" start="1" type="1"><li>建立品牌差異化 從一般旅館市場中，轉向「人生重要時刻」的情感定位。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-8024-80b6-d2e1eae5ed61" start="2" type="1"><li>提升品牌價值 從提供住宿功能，轉化為提供回憶與情感體驗。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-80b2-9435-fa37652c62eb" start="3" type="1"><li>強化品牌辨識度 透過Logo、色彩與圖形系統，建立清楚的品牌形象。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-80c6-8921-ccf9f305324b" start="4" type="1"><li>統一品牌溝通 讓空間、包裝、網站、宣傳與服務具有一致性。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-80bf-8455-da28e356b235" start="5" type="1"><li>增加消費者情感連結 使品牌不只是被看見，也能被記住與產生情感。</li></ol><h1 class="" dir="auto" id="3dbff76c-5e2e-803f-b2c3-ffe8dc124368">九、品牌再造的缺點與風險</h1><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-80ca-8d0a-eff43526fcc0" start="1" type="1"><li>可能失去原有品牌辨識 若改變幅度過大，可能使原本熟悉品牌的消費者感到陌生。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-8036-8da6-d96a3ab90612" start="2" type="1"><li>可能削弱既有品牌資產 原本累積的Logo、色彩與品牌印象，都可能因改造而被削弱。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-80ca-a87c-dfe581e210a1" start="3" type="1"><li>需要較高的執行成本 品牌再造不只更換Logo，也可能涉及空間、包裝、網站與宣傳等全面調整。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-803d-ae26-cc6d43899df2" start="4" type="1"><li>品牌承諾與實際體驗可能產生落差 如果品牌強調「人生を祝う」，但服務沒有相應的溫度與體驗，就會降低可信度。</li></ol><ol class="numbered-list" dir="auto" id="3dbff76c-5e2e-8009-98ed-eb572d44b036" start="5" type="1"><li>品牌概念可能過度限定 「人生を祝う」雖然溫暖，但可能讓部分旅客覺得只有生日、結婚或重大節日才適合入住。</li></ol><p class="" dir="auto" id="3dbff76c-5e2e-80bc-902e-da0f50c06497">因此，這個概念也可以被理解為：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8034-984c-c5c20e1c3793"><li style="list-style-type:disc">慶祝日常</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a9-a189-f7327dc3d586"><li style="list-style-type:disc">珍惜當下</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d8-9eef-e46355328b2b"><li style="list-style-type:disc">與自己相處</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c3-9a7d-cbe56aeac46d"><li style="list-style-type:disc">和家人朋友共度時光</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8024-876e-fc1a4311ae3a"><li style="list-style-type:disc">在低潮中重新整理自己</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8027-b13c-d56cca383e67">如此才能讓品牌概念更具包容性。</p><h1 class="" dir="auto" id="3dbff76c-5e2e-8087-b751-fb08aa544d9e">十、案例對設計概念的啟發</h1><h2 class="" dir="auto" id="3dbff76c-5e2e-80f3-a45b-ea461a1ee2f6">1. 設計應從品牌問題出發</h2><p class="" dir="auto" id="3dbff76c-5e2e-8031-9a47-fc6488e85461">設計不應該一開始就只思考：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-80fc-98e1-c6728efb81f6">Logo要做成什麼樣子？</blockquote><p class="" dir="auto" id="3dbff76c-5e2e-8073-b55c-ce0c4a422543">而應該先思考：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8095-9604-cc80180b51ff"><li style="list-style-type:disc">品牌目前遇到什麼問題？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8053-a53b-e3ec8ae35a3d"><li style="list-style-type:disc">消費者如何看待品牌？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8078-8249-c29fcb0630a2"><li style="list-style-type:disc">品牌真正的價值是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8080-88cc-c73e5b2c45d3"><li style="list-style-type:disc">品牌希望被如何理解？</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8090-bc9d-e7d7131051bf"><li style="list-style-type:disc">品牌與競爭者有什麼不同？</li></ul><h2 class="" dir="auto" id="3dbff76c-5e2e-8071-8398-c0e07a630562">2. 抽象概念需要視覺化</h2><p class="" dir="auto" id="3dbff76c-5e2e-809b-bfde-c809aa098991">「人生を祝う」是一個抽象概念，必須透過：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-808b-a735-e8d2c60bc57b"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d3-8706-ffe34701c85f"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-806d-9de3-efcf0f7394e8"><li style="list-style-type:disc">圖形</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-802f-9e72-daee6e956185"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8003-a90f-eca242fa430c"><li style="list-style-type:disc">攝影</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80af-8198-fba41c97a664"><li style="list-style-type:disc">空間</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8054-8f24-f8c5d8942e24"><li style="list-style-type:disc">包裝</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-80b3-8baf-fe15f9c96432">轉化成具體的品牌語言。</p><h2 class="" dir="auto" id="3dbff76c-5e2e-8044-b379-c1eeaeb96177">3. Logo需要兼顧識別與故事</h2><p class="" dir="auto" id="3dbff76c-5e2e-80c5-b736-c9fc81cd3453">Logo除了要好看、簡潔與容易辨認，也應該能夠代表品牌的：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80c0-9f8a-c4cbdf643d60"><li style="list-style-type:disc">名稱</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80d2-94f1-c95186ae648f"><li style="list-style-type:disc">文化</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8064-9b11-cd2554ded7f7"><li style="list-style-type:disc">地域</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8067-94e7-fcd9401923e1"><li style="list-style-type:disc">服務特色</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8074-9baf-da6795ec6d86"><li style="list-style-type:disc">品牌精神</li></ul><p class="" dir="auto" id="3dbff76c-5e2e-8022-97db-f4acf234c011">うぶや的Logo便同時連結了品牌名稱、富士山與日本文化。</p><h2 class="" dir="auto" id="3dbff76c-5e2e-800e-b1a9-e4515651ca68">4. 視覺系統需要具有延展性</h2><p class="" dir="auto" id="3dbff76c-5e2e-80f6-a920-c5b6856410d7">好的品牌識別不應只適用於一個招牌，而應該能延伸到：</p><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80bf-8dcd-f0b1ee07a032"><li style="list-style-type:disc">平面設計</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8051-97e0-f5532cc27997"><li style="list-style-type:disc">空間設計</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8021-9de0-d8649069651a"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8018-a516-e0376a6b3ef1"><li style="list-style-type:disc">數位媒體</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-80a2-992a-f0c6093f89f8"><li style="list-style-type:disc">商品</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8084-a4ae-fe0770a3555d"><li style="list-style-type:disc">服務流程</li></ul><ul class="bulleted-list" dir="auto" id="3dbff76c-5e2e-8062-96b9-c0ce7580cfbf"><li style="list-style-type:disc">社群內容</li></ul><h1 class="" dir="auto" id="3dbff76c-5e2e-808b-9832-ce641bb47751">十一、總結</h1><p class="" dir="auto" id="3dbff76c-5e2e-8092-a7c1-e675a46eaf11">うぶや的品牌再造顯示，品牌設計的核心並不是單純創造一個漂亮的Logo，而是將：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-80e3-b3aa-d5a78683fe99">品牌定位、情感價值、文化意象與視覺形式連結起來。</blockquote><p class="" dir="auto" id="3dbff76c-5e2e-80b9-977d-f6dcc8eca8ad">透過「人生を祝う」的品牌概念，うぶや從單純的溫泉旅館轉變為承載人生重要時刻的場所。Logo將「ぶ」與富士山結合，色彩則連結富士山、河口湖與自然環境，再透過圖形、包裝、空間與宣傳形成完整的視覺識別系統。</p><p class="" dir="auto" id="3dbff76c-5e2e-8017-8971-ce2dacb3a19c">這個案例最重要的啟發是：</p><blockquote class="" dir="auto" id="3dbff76c-5e2e-80eb-ba5c-e475ee8c4087">品牌視覺不是單一元素的設計，而是從品牌核心概念出發，建立一套能被辨識、被理解，也能被感受到的整體視覺邏輯。</blockquote></div></article></main><nav class="worknav"><a href="index.html">← 首頁</a><a href="work2.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

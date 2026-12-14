@@ -1,0 +1,1 @@
+解壓縮後將本資料夾內所有檔案與子資料夾上傳至 GitHub repository 根目錄。保留 css、js、assets、calendar 資料夾結構。GitHub Pages 使用 main / root。首頁 index.html。

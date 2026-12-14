@@ -1,0 +1,864 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>個人網站 UI/UX | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 08 / DESIGN PORTFOLIO</p><h1>個人網站 UI/UX</h1><article class="page sans" id="421ff76c-5e2e-804e-b7d2-d5c8585ffe17"><header><h1 class="page-title" dir="auto">作業8</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="421ff76c-5e2e-8043-b17c-dc378f1ad552">對話連結：<a href="https://chatgpt.com/share/6b041a25-60ec-83ec-8fb1-fcb7733371ca">https://chatgpt.com/share/6b041a25-60ec-83ec-8fb1-fcb7733371ca</a></p><p class="" dir="auto" id="421ff76c-5e2e-8025-853f-c49a8377d84a">個人網頁：<a href="https://terrywang1225.github.io/1117/">https://terrywang1225.github.io/1117/</a></p><p class="" dir="auto" id="421ff76c-5e2e-8030-861d-db70e2edd361">心得：剛好最近在整理自己的相關履歷，所以我直接把我履歷的內容丟給ai去製作個人介紹頁面，雖然中間有遇到一些技術性錯誤，但最後的成品意外很不錯，感覺是可以正式拿來用的。我覺得ai能做的真的比我想像的多，如果ai都能讓我們這種純文組生能自己做出一個互動式網站，那感覺真的很實用，之後有需求都可以進一步再試試看。</p><p class="" dir="auto" id="421ff76c-5e2e-80d9-853e-e39619c65264">圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD8/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C%E7%B6%B2%E7%AB%99%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97%E8%B3%87%E8%A8%8A%E5%9C%96%E8%A1%A8.png" dir="ltr" id="421ff76c-5e2e-80a6-a866-c12dd8efcfd0"><a href="assets/work8/asset01.png"><img loading="lazy" src="assets/work8/asset01.png" style="width:1536px"/></a></figure><p class="" dir="auto" id="421ff76c-5e2e-80d8-b346-e12926dc9d27">名片：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD8/%E4%BD%9C%E6%A5%AD8_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_card.png" dir="ltr" id="421ff76c-5e2e-8016-83b7-d1d94b536a2b"><a href="assets/work8/asset02.png"><img loading="lazy" src="assets/work8/asset02.png" style="width:1620px"/></a></figure><h1 class="" dir="auto" id="421ff76c-5e2e-805c-bf40-e25ce9cbe01a">個人品牌網站設計：UI/UX × 視覺傳達設計 × AI 網頁開發</h1><h2 class="" dir="auto" id="421ff76c-5e2e-8003-be86-d24e2eaa7fee">一、專案背景與目標</h2><h3 class="" dir="auto" id="421ff76c-5e2e-802e-9749-d07e6a0e378f">1.1 專案定位</h3><p class="" dir="auto" id="421ff76c-5e2e-803c-9213-f6a839e8d88b">本次專案希望建立一個兼具個人特色、精緻視覺與商業專業性的個人介紹網站。</p><p class="" dir="auto" id="421ff76c-5e2e-803b-be24-cf6528288f44">網站不應只是將履歷內容轉換成網頁，而應透過資訊架構、視覺設計與互動體驗，建立完整的個人品牌形象。</p><p class="" dir="auto" id="421ff76c-5e2e-80e1-97dd-da6bf1007acd"><strong>核心定位：</strong></p><blockquote class="" dir="auto" id="421ff76c-5e2e-80b3-8aa0-f392c9af5f40">Personal Branding × Professional Portfolio × Visual Storytelling</blockquote><p class="" dir="auto" id="421ff76c-5e2e-80ba-91dd-c9c3e0e838c5"><strong>個人品牌主軸：</strong></p><blockquote class="" dir="auto" id="421ff76c-5e2e-8027-9689-ffcdb1359c7e">Where Strategy Meets Creativity.</blockquote><p class="" dir="auto" id="421ff76c-5e2e-80c7-b516-d821d9879a31">結合商業策略、行銷研究、品牌管理、視覺傳達與專案領導等經歷，呈現跨領域的思考能力。</p><h3 class="" dir="auto" id="421ff76c-5e2e-804e-9999-e04b780c0436">1.2 網站目標</h3><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8060-8e3f-dcab67026ffc" start="1" type="1"><li>建立清楚、具有辨識度的個人形象。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8013-97b5-d15c9108f944" start="2" type="1"><li>展示商業、行銷與創意相關能力。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80a9-aa97-ecc85055760c" start="3" type="1"><li>透過實際專案與量化成果建立專業可信度。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8015-84d9-cfeab4aa54c9" start="4" type="1"><li>呈現個人興趣、價值觀與思考方式。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-800a-bbe1-d39af6afce03" start="5" type="1"><li>提供履歷下載及聯絡管道。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-803e-84fc-cf467060f94e" start="6" type="1"><li>將網站本身作為 UI/UX 與視覺傳達設計的實作成果。</li></ol><h3 class="" dir="auto" id="421ff76c-5e2e-803f-bcc5-d1439bb2bcd2">1.3 目標使用者</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f6-91e0-cf43d73c69dc"><li style="list-style-type:disc">企業招募者與實習面試官</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80bf-87bf-f898771125e0"><li style="list-style-type:disc">品牌、行銷及創意產業專業人士</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8020-a84d-f5d8d7606a0c"><li style="list-style-type:disc">潛在合作夥伴</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8098-8f4f-c18d1e0e1266"><li style="list-style-type:disc">希望了解個人背景與作品的訪客</li></ul><hr dir="auto" id="421ff76c-5e2e-8079-8425-fd943a425088"/><h2 class="" dir="auto" id="421ff76c-5e2e-80d3-ad84-f190a62c8ae3">二、UI/UX 與視覺傳達設計的核心概念</h2><h3 class="" dir="auto" id="421ff76c-5e2e-8055-b0f1-ce79cd205de2">2.1 UI 與 UX 的差異</h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8051-b182-ced62fddf534"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8030-8ab4-f02ef7fa40ba"><th class="simple-table-header-color simple-table-header" id="kCKH">面向</th><th class="simple-table-header-color simple-table-header" id="=|i&lt;">UI（User Interface）</th><th class="simple-table-header-color simple-table-header" id="Ak&gt;h">UX（User Experience）</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-807e-bdff-e8674c7129bc"><td class="" id="kCKH">核心問題</td><td class="" id="=|i&lt;">網站如何呈現？</td><td class="" id="Ak&gt;h">網站如何被理解與使用？</td></tr><tr dir="ltr" id="421ff76c-5e2e-806a-8ef9-ca9e0680d073"><td class="" id="kCKH">關注內容</td><td class="" id="=|i&lt;">字體、色彩、版面、按鈕</td><td class="" id="Ak&gt;h">導覽、操作、資訊搜尋、使用流程</td></tr><tr dir="ltr" id="421ff76c-5e2e-8000-b3a7-d397889b91a9"><td class="" id="kCKH">設計目標</td><td class="" id="=|i&lt;">建立一致且清楚的視覺介面</td><td class="" id="Ak&gt;h">提供直覺、有效率的使用體驗</td></tr><tr dir="ltr" id="421ff76c-5e2e-8003-850e-f35483beca84"><td class="" id="kCKH">實際應用</td><td class="" id="=|i&lt;">網格、文字層級、圖片配置</td><td class="" id="Ak&gt;h">資訊架構、互動回饋、響應式設計</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-8029-933c-eb3e6bbd295f">2.2 視覺傳達設計的重要原則</h3><p class="" dir="auto" id="421ff76c-5e2e-8097-9960-dc436a3da4d7"><strong>Visual Hierarchy｜視覺層級</strong></p><p class="" dir="auto" id="421ff76c-5e2e-802c-8029-fd434899f765">利用字體大小、粗細、色彩與空間，建立資訊的重要性順序。</p><p class="" dir="auto" id="421ff76c-5e2e-806f-b7dd-f02451c64840"><strong>Grid System｜網格系統</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8024-8fac-ce78ad40da42">透過一致的欄位與對齊規則，建立版面的秩序與專業感。</p><p class="" dir="auto" id="421ff76c-5e2e-80fc-abc9-c1376ef6e011"><strong>Typography｜字體排印</strong></p><p class="" dir="auto" id="421ff76c-5e2e-803a-a07d-d4d8311f097d">字體不只是閱讀工具，也會影響品牌性格與情緒。</p><p class="" dir="auto" id="421ff76c-5e2e-80d7-8d69-e2bcb4a3b54d"><strong>White Space｜留白</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8020-aa5c-e4036a15313e">留白應用來組織資訊、強調重點，而不是單純增加空白。</p><p class="" dir="auto" id="421ff76c-5e2e-805b-b95b-d6c70ffdaa25"><strong>Consistency｜一致性</strong></p><p class="" dir="auto" id="421ff76c-5e2e-800c-bb2f-cee36c3b2c42">按鈕、卡片、圖片、間距與字級應遵循共同的設計系統。</p><p class="" dir="auto" id="421ff76c-5e2e-8003-b030-e89bc2647fa7"><strong>Visual Storytelling｜視覺敘事</strong></p><p class="" dir="auto" id="421ff76c-5e2e-809d-9156-db11b22e6e78">透過照片、文字、圖表與版面順序，引導使用者理解個人故事。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80bb-a2ba-f0a529d734f3">2.3 核心學習觀點</h3><blockquote class="" dir="auto" id="421ff76c-5e2e-8073-a5a1-d9703e404a59">好的網站設計，不只是讓畫面變漂亮，而是讓視覺元素幫助使用者理解資訊。</blockquote><p class="" dir="auto" id="421ff76c-5e2e-80a5-aa60-cd679145e1ce">因此，設計每個元素時，都應思考：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8059-bcbd-e43eaf472a7e"><li style="list-style-type:disc">為什麼需要這個元素？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808f-b25b-fe9a5eb44c34"><li style="list-style-type:disc">它希望使用者注意什麼？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801a-b180-da20875e2904"><li style="list-style-type:disc">它是否有助於資訊理解？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b0-be98-c6c4651445db"><li style="list-style-type:disc">它是否增加不必要的操作負擔？</li></ul><hr dir="auto" id="421ff76c-5e2e-80cb-9aa7-d03cfb31b53e"/><h2 class="" dir="auto" id="421ff76c-5e2e-80d4-a671-d0026703d49c">三、網站視覺定位</h2><h3 class="" dir="auto" id="421ff76c-5e2e-80a4-b73c-c3d6f2529a25">3.1 設計風格</h3><p class="" dir="auto" id="421ff76c-5e2e-802b-8a75-fe76f5a8bf86"><strong>Editorial Minimalism × Modern Corporate</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8060-aac3-ea4ceabff74c">結合兩種設計語言：</p><p class="" dir="auto" id="421ff76c-5e2e-80ce-aff1-cf65d74495e2"><strong>Editorial Minimalism（編輯式極簡）</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8037-9211-c9cdeb5244be"><li style="list-style-type:disc">大型標題</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801f-9b78-f28f8563ce52"><li style="list-style-type:disc">優雅的襯線字體</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e2-b8f2-f44cf2a6c266"><li style="list-style-type:disc">非對稱但有秩序的構圖</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80da-8cd8-ff1499955ec8"><li style="list-style-type:disc">細緻留白</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8093-bbf2-e1dbd84bf0c8"><li style="list-style-type:disc">高品質影像</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ef-8508-fdc8c1b5b4f7"><li style="list-style-type:disc">雜誌式閱讀節奏</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80cb-bb52-cbd4eeebf102"><strong>Modern Corporate（現代商務）</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f7-b6bf-ea11a9d89f39"><li style="list-style-type:disc">嚴謹的網格系統</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-804c-9cb5-d6d8d2e79bc8"><li style="list-style-type:disc">清楚的資訊層級</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8050-8a87-f12c038bc265"><li style="list-style-type:disc">專業且易讀的字體</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f4-a87d-ed287fe41b39"><li style="list-style-type:disc">數據與成果展示</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80df-ba7a-c5da966e29aa"><li style="list-style-type:disc">一致的元件設計</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8043-a3a9-f35f3caf34e0"><li style="list-style-type:disc">高效率的導覽方式</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-80da-9525-f2b0f109fd43">3.2 視覺設計比例</h3><p class="" dir="auto" id="421ff76c-5e2e-8007-846d-f23fe6431e01">概念上可分為：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-806e-97ca-c52e108e4759"><li style="list-style-type:disc">45% 專業秩序</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8034-bf00-e516d7035fb1"><li style="list-style-type:disc">35% 編輯美學</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803d-a8bc-d0cd1798a7ec"><li style="list-style-type:disc">20% 個人特色</li></ul><p class="" dir="auto" id="421ff76c-5e2e-8040-92d7-c202e1625519">這是設計方向的概念比例，並非實際畫面面積。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80e4-814e-e21f24600c53">3.3 色彩系統</h3><p class="" dir="auto" id="421ff76c-5e2e-803a-85ec-d4ad4315a24c">採用 Warm Editorial 配色。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8013-a036-d33f1d101d9e"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8021-8763-e244a5f79d24"><th class="simple-table-header-color simple-table-header" id="XYPC">顏色</th><th class="simple-table-header-color simple-table-header" id="W{@b">色碼</th><th class="simple-table-header-color simple-table-header" id="YFUg">用途</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8044-9b9d-dec8d1bfe12b"><td class="" id="XYPC">Warm Ivory</td><td class="" id="W{@b"><code>#F6F3ED</code></td><td class="" id="YFUg">網站主要背景</td></tr><tr dir="ltr" id="421ff76c-5e2e-800c-9cdd-ed8ef6a396ec"><td class="" id="XYPC">Charcoal</td><td class="" id="W{@b"><code>#252525</code></td><td class="" id="YFUg">標題與主要文字</td></tr><tr dir="ltr" id="421ff76c-5e2e-80e9-8cdf-fd728653656b"><td class="" id="XYPC">Taupe</td><td class="" id="W{@b"><code>#A59A89</code></td><td class="" id="YFUg">次要資訊與裝飾</td></tr><tr dir="ltr" id="421ff76c-5e2e-807e-97dd-fb09efcc0ea4"><td class="" id="XYPC">Terracotta</td><td class="" id="W{@b"><code>#8B463E</code></td><td class="" id="YFUg">按鈕、連結與重點</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-80bc-a183-e8283b1cbfb9">色彩應以低彩度、中性色為主，避免過度搶走作品內容的視覺焦點。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80c3-a8d3-c81f08d8e29f">3.4 字體系統</h3><p class="" dir="auto" id="421ff76c-5e2e-808f-aa89-cc4b55bc1e57">建議使用 Serif 與 Sans-serif 的組合。</p><p class="" dir="auto" id="421ff76c-5e2e-802c-9793-f3d6bbf1230a"><strong>Serif：</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8056-b1b6-f064d2cf53f0"><li style="list-style-type:disc">Cormorant Garamond</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8073-87d2-e0412a7e01a3"><li style="list-style-type:disc">DM Serif Display</li></ul><p class="" dir="auto" id="421ff76c-5e2e-8082-a589-f36de660dacb">適用於大型標題、個人標語與編輯式文字。</p><p class="" dir="auto" id="421ff76c-5e2e-80c9-8ac6-fd1ad899cb21"><strong>Sans-serif：</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b3-8524-e08831f8b6d7"><li style="list-style-type:disc">Inter</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80c3-9993-e3da4d22d977"><li style="list-style-type:disc">Manrope</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80fc-8442-c92c70e85da4">適用於內文、導覽、按鈕、專案資訊與數據。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8030-b454-d2b273c8374b">3.5 視覺設計限制</h3><p class="" dir="auto" id="421ff76c-5e2e-80cd-84cf-c6b8566d23f9">避免：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8055-ad6b-cab9efa88979"><li style="list-style-type:disc">過度使用漸層</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80d0-bfbd-dafd46f635f0"><li style="list-style-type:disc">大量陰影與玻璃擬態</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b9-89f2-d1492733d8d0"><li style="list-style-type:disc">不必要的裝飾圖示</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b5-9140-edc424dcc4f9"><li style="list-style-type:disc">過度複雜的轉場動畫</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a1-b7cd-d86b235ad6d3"><li style="list-style-type:disc">缺乏資訊目的的留白</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-800e-ab74-f7b0ae9c6332"><li style="list-style-type:disc">通用且沒有個人特色的 Bootstrap 模板</li></ul><hr dir="auto" id="421ff76c-5e2e-8067-871a-f4e25b2049a7"/><h2 class="" dir="auto" id="421ff76c-5e2e-806a-b352-c60278e28556">四、履歷內容如何轉換成網站</h2><h3 class="" dir="auto" id="421ff76c-5e2e-8050-a045-cef498c11f5b">4.1 從履歷分類轉換成能力主軸</h3><p class="" dir="auto" id="421ff76c-5e2e-804e-81c2-c5a322dda186">傳統履歷通常以 Education、Experience、Activities、Skills 等分類呈現。</p><p class="" dir="auto" id="421ff76c-5e2e-80a3-892f-c108b9dea71c">個人網站則更適合以能力與敘事重新組織內容。</p><p class="" dir="auto" id="421ff76c-5e2e-809c-ac38-dc6d00fab9ee">本次歸納出三個主要面向：</p><p class="" dir="auto" id="421ff76c-5e2e-8041-b858-eb6986e07430"><strong>Strategy</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805c-8ab4-f3ec72dd4f9d"><li style="list-style-type:disc">品牌研究</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8067-aa59-d5b4647d8cbe"><li style="list-style-type:disc">消費者洞察</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8024-86d7-c0f975d387e0"><li style="list-style-type:disc">市場分析</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808e-bf05-fcdc086840c8"><li style="list-style-type:disc">行銷策略</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80d7-8513-d53a000076a6"><strong>Creativity</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8013-b562-c457e39e9272"><li style="list-style-type:disc">視覺傳達</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8032-a4bb-e02055acc98c"><li style="list-style-type:disc">創意企劃</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b4-921e-dc1e02005e5f"><li style="list-style-type:disc">社群內容</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802a-b9a1-d74374aa570d"><li style="list-style-type:disc">品牌溝通</li></ul><p class="" dir="auto" id="421ff76c-5e2e-808b-a676-d930d0a4c7d2"><strong>Leadership</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b9-8ece-f33fd19fde31"><li style="list-style-type:disc">專案管理</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a2-a47d-d5b2cf915049"><li style="list-style-type:disc">活動統籌</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8031-8616-cc93292e2052"><li style="list-style-type:disc">團隊合作</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8064-b8b6-e2fc72c6553b"><li style="list-style-type:disc">跨部門協調</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-8022-9a57-eaafc7b442d4">4.2 網站資訊架構（Sitemap）</h3><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" id="421ff76c-5e2e-80fb-8e55-d1fe114d3243"><code style="white-space:pre-wrap;word-break:break-all">Personal Website
+│
+├── Home
+│   ├── Hero Section
+│   ├── Selected Projects
+│   ├── About Preview
+│   ├── Selected Impact
+│   └── Contact CTA
+│
+├── About
+│   ├── Personal Introduction
+│   ├── Education
+│   ├── Interests
+│   └── Personal Philosophy
+│
+├── Works
+│   ├── Brand Research
+│   ├── Marketing Campaigns
+│   ├── Corporate Communication
+│   └── Project Leadership
+│
+├── Experience
+│   ├── Internship
+│   ├── Leadership
+│   └── Activities
+│
+└── Contact
+    ├── Email
+    ├── LinkedIn
+    ├── Portfolio Website
+    └── Download CV</code></pre><p class="" dir="auto" id="421ff76c-5e2e-80c1-b266-d66e9bf7df81">建議採用「長頁式首頁＋獨立專案詳細頁」的混合架構。</p><hr dir="auto" id="421ff76c-5e2e-8017-8f2f-dde7ceec427a"/><h2 class="" dir="auto" id="421ff76c-5e2e-80e7-a097-d58297475029">五、首頁配置設計</h2><h3 class="" dir="auto" id="421ff76c-5e2e-80ff-9171-fbe2580d74c9">5.1 Navigation Bar</h3><p class="" dir="auto" id="421ff76c-5e2e-8095-98b9-c19d8a54b6f7">內容：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802b-856a-ee1c37367e56"><li style="list-style-type:disc">Terry Wang</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-806f-b69c-c8f159b80330"><li style="list-style-type:disc">About</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8070-b200-f816be3d29eb"><li style="list-style-type:disc">Work</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ae-941b-c464881cd24c"><li style="list-style-type:disc">Experience</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8044-9fe1-c611fd854347"><li style="list-style-type:disc">Contact</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80a7-b15b-ee63cabc4893">設計要求：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80eb-97bf-d08edd7cbf9e"><li style="list-style-type:disc">清楚的導覽層級</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8032-bda8-eb4096e6c856"><li style="list-style-type:disc">簡潔的 Hover 效果</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-800b-b6db-f92ac20ad09b"><li style="list-style-type:disc">Sticky Navigation</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-804d-977c-c9961a441ffa"><li style="list-style-type:disc">手機版折疊選單</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-805d-942e-d3cea0c93240">5.2 Hero Section</h3><p class="" dir="auto" id="421ff76c-5e2e-80cb-a919-f3012cae0aa0">採用左右分欄。</p><p class="" dir="auto" id="421ff76c-5e2e-8056-920a-fd912e2f63a1"><strong>左側：約 55%</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f4-a03b-d2e0643d52fe"><li style="list-style-type:disc">姓名</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803e-9863-d356402b8b14"><li style="list-style-type:disc">個人定位</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807a-918c-cbf24eb1dba4"><li style="list-style-type:disc">英文標語</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8019-a32c-dfc0e4d16252"><li style="list-style-type:disc">簡短介紹</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807d-91e0-c42becc4b7b8"><li style="list-style-type:disc">Explore My Work 按鈕</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80ad-9487-c92a35ec4fa6"><strong>右側：約 45%</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8058-b731-ff4e59dce8b6"><li style="list-style-type:disc">正式形象照</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807d-ac6d-ee45dabfed68"><li style="list-style-type:disc">保留原始照片的深灰背景</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ce-b322-cbc7da479a05"><li style="list-style-type:disc">避免過度修圖與裝飾</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80e6-bc6f-ca0379f8de12">建議標語：</p><blockquote class="" dir="auto" id="421ff76c-5e2e-800a-b505-f9bd3f8c12f8">Where Strategy Meets Creativity.</blockquote><p class="" dir="auto" id="421ff76c-5e2e-8041-a6f7-ec4aae55cfd5">簡介方向：</p><blockquote class="" dir="auto" id="421ff76c-5e2e-802a-b218-f1140f0c64d3">Exploring the intersection of business, marketing, and creative thinking.</blockquote><h3 class="" dir="auto" id="421ff76c-5e2e-8026-9ac1-d1c2d2114a0f">5.3 Selected Projects</h3><p class="" dir="auto" id="421ff76c-5e2e-802e-b410-c2af0dd1141a">展示 2–4 個代表性專案。</p><p class="" dir="auto" id="421ff76c-5e2e-8001-84dc-cf6ab264913c">每張卡片包含：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a8-a82e-d0ed97375e84"><li style="list-style-type:disc">專案圖片</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808a-8f06-e131c1a1cee8"><li style="list-style-type:disc">專案名稱</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805d-92fd-fe87852acc40"><li style="list-style-type:disc">類別</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8061-ab45-f12329a86161"><li style="list-style-type:disc">個人角色</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8064-80ff-ed975caa9450"><li style="list-style-type:disc">View Project 連結</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-80df-8302-fcde65c54182">5.4 Selected Impact</h3><p class="" dir="auto" id="421ff76c-5e2e-8008-ab67-e7699f9a9d1d">利用量化成果增加可信度。</p><p class="" dir="auto" id="421ff76c-5e2e-809e-83f6-d7dc7fae3d3a">例如：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a6-a9b9-fb02628cc0f0"><li style="list-style-type:disc">109 Companies — NCCU Career Month</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8027-90f5-e11d2f5bfcc5"><li style="list-style-type:disc">3,000+ Students — Career Expo</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8028-8cad-fb1eeba51de0"><li style="list-style-type:disc">238 Responses — Brand Research</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80fe-9600-d7c6e982c427"><li style="list-style-type:disc">1,160+ Employees — Corporate Communication</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80b8-84c4-c78a20ce1455">數據應與實際專案連結，不能脫離背景單獨展示。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8077-a15c-f42a7d04e0bd">5.5 About Preview</h3><p class="" dir="auto" id="421ff76c-5e2e-8084-ac8f-e3f2b80d8fb2">透過簡短文字呈現個人背景與興趣，並引導訪客進入 About 頁面。</p><h3 class="" dir="auto" id="421ff76c-5e2e-807a-a01d-dc7a8bee32f5">5.6 Contact Footer</h3><p class="" dir="auto" id="421ff76c-5e2e-8013-b636-f2daf7b28338">使用深色背景與簡潔文字。</p><p class="" dir="auto" id="421ff76c-5e2e-8093-88c9-d9f8e38dbc3e">內容包括：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802b-848a-c3a91cf7ed12"><li style="list-style-type:disc">Email</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f0-8ff1-e055ef440aa3"><li style="list-style-type:disc">LinkedIn</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ac-87dc-f6024582be06"><li style="list-style-type:disc">GitHub Pages</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e6-93ff-efa4b1789254"><li style="list-style-type:disc">Download CV</li></ul><hr dir="auto" id="421ff76c-5e2e-80ff-aa7e-ca45c11ccdc9"/><h2 class="" dir="auto" id="421ff76c-5e2e-8089-9ca4-dfce3ec257b5">六、專案作品集規劃</h2><h3 class="" dir="auto" id="421ff76c-5e2e-80d1-94c7-fedf41ff5385">6.1 代表性專案</h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80c4-a83e-e5ce6266664b"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80c9-a4a6-f3d63a600434"><th class="simple-table-header-color simple-table-header" id="`~?=">專案</th><th class="simple-table-header-color simple-table-header" id="XwP{">核心能力</th><th class="simple-table-header-color simple-table-header" id="I}:=">建議視覺素材</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-808c-a6b6-ce627dd74abb"><td class="" id="`~?=">一沐日品牌盤查</td><td class="" id="XwP{">品牌研究、消費者洞察</td><td class="" id="I}:=">問卷圖表、品牌元素、競品分析</td></tr><tr dir="ltr" id="421ff76c-5e2e-804a-992f-e039c91aa9bb"><td class="" id="`~?=">DBS Bank Internship</td><td class="" id="XwP{">企業溝通、視覺內容</td><td class="" id="I}:=">eDM、設計過程</td></tr><tr dir="ltr" id="421ff76c-5e2e-8078-8a96-fea3593ab00c"><td class="" id="`~?=">NCCU Arts Festival</td><td class="" id="XwP{">社群行銷、創意敘事</td><td class="" id="I}:=">IG 貼文、宣傳素材</td></tr><tr dir="ltr" id="421ff76c-5e2e-803c-8c35-e758264dd051"><td class="" id="`~?=">NCCU Career Month</td><td class="" id="XwP{">專案管理、領導</td><td class="" id="I}:=">活動照片、團隊合照</td></tr><tr dir="ltr" id="421ff76c-5e2e-80b4-8364-ffeb2422c6ab"><td class="" id="`~?=">Tripodking Marketing</td><td class="" id="XwP{">數位行銷、競品研究</td><td class="" id="I}:=">聲量分析、行銷企劃</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-806b-9e49-c8961bc4881d">6.2 Case Study 架構</h3><p class="" dir="auto" id="421ff76c-5e2e-8007-8386-fe39a08096d3">每個專案建議使用：</p><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80b6-b3b1-cd44c8b1894c" start="1" type="1"><li><strong>Context</strong> — 專案背景</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-807a-a9b8-caac55ce691f" start="2" type="1"><li><strong>Challenge</strong> — 問題與挑戰</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-801b-8aa0-de08c37035ab" start="3" type="1"><li><strong>My Role</strong> — 個人職責</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80cc-a7a5-ceaaaf956197" start="4" type="1"><li><strong>Approach</strong> — 分析或設計方法</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-801f-8538-dfb8cfcadbbc" start="5" type="1"><li><strong>Key Insights</strong> — 重要洞察</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80bb-b892-c111ad4ce605" start="6" type="1"><li><strong>Outcome</strong> — 成果與影響</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8008-a968-c88be7d385dc" start="7" type="1"><li><strong>Reflection</strong> — 個人反思</li></ol><p class="" dir="auto" id="421ff76c-5e2e-8094-9827-f4470c249ba8">重點是呈現思考過程，而不只是最後的成果。</p><hr dir="auto" id="421ff76c-5e2e-803a-b43f-d81b8f6e22e3"/><h2 class="" dir="auto" id="421ff76c-5e2e-80ff-b9c4-d2e1400833de">七、照片與視覺素材配置</h2><h3 class="" dir="auto" id="421ff76c-5e2e-80c0-85e9-e135998886c2">7.1 已提供的照片</h3><p class="" dir="auto" id="421ff76c-5e2e-80b8-9534-e24bd5762ca7"><strong>照片一：正式形象照</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80c3-8a27-fe53ab33af54"><li style="list-style-type:disc">深灰背景</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802a-8b0f-c408094b627a"><li style="list-style-type:disc">黑色西裝</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8081-8df4-d577b435c304"><li style="list-style-type:disc">專業商務形象</li></ul><p class="" dir="auto" id="421ff76c-5e2e-804d-838f-d3333aed4b5d">建議放置：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807e-83c0-f3d149cf8f00"><li style="list-style-type:disc">Home Hero</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e3-9b73-e54de174b3b6"><li style="list-style-type:disc">About Me</li></ul><p class="" dir="auto" id="421ff76c-5e2e-806e-af01-dab24f3649b1"><strong>照片二：徵才月現場照片</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ee-ae33-ed9fa4a187ec"><li style="list-style-type:disc">個人與活動攤位</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ad-b36b-d8928e4649c0"><li style="list-style-type:disc">真實工作情境</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8098-8bcc-d7ef9b6e1c36"><li style="list-style-type:disc">活動識別與現場氛圍</li></ul><p class="" dir="auto" id="421ff76c-5e2e-8050-ad1c-d236c6b64ba7">建議放置：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-806b-b2d6-ffd3aaccc291"><li style="list-style-type:disc">Experience</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8050-b1ac-dadca3208e8b"><li style="list-style-type:disc">Career Month Case Study</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80ee-8788-d2a4970e1b63"><strong>照片三：徵才月團隊合照</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8093-8139-f67222152e0c"><li style="list-style-type:disc">團隊成員</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8080-9a33-c5683d916d83"><li style="list-style-type:disc">活動主視覺</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a7-b8f4-f7bf2a6363fb"><li style="list-style-type:disc">專案合作氛圍</li></ul><p class="" dir="auto" id="421ff76c-5e2e-8075-8884-f5ca96827654">建議放置：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8071-af15-c0d8ef436fc8"><li style="list-style-type:disc">Career Month Case Study</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8068-933a-cd3eb6ff1f27"><li style="list-style-type:disc">Leadership Section</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-8049-8a2f-d1b7e7af144a">7.2 後續可補充的素材</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8096-a9a7-d7e4e421720e"><li style="list-style-type:disc">自然生活照</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-804f-9778-f98100182c55"><li style="list-style-type:disc">一沐日研究簡報與圖表</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8038-b538-d64bdd990633"><li style="list-style-type:disc">藝術季社群宣傳作品</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8056-b819-d6fcdbd02e42"><li style="list-style-type:disc">DBS eDM 成品</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80aa-b6f6-e58cd974d66e"><li style="list-style-type:disc">徵才月活動全景</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ca-b8ea-e75dace671e6"><li style="list-style-type:disc">企劃草稿與設計過程</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a2-ba5b-ee9e0c789f3d"><li style="list-style-type:disc">攝影、展覽與旅行紀錄</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-8032-b900-c941cee74802">7.3 素材使用原則</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8031-a7ec-ff6270925f96"><li style="list-style-type:disc">優先使用真實照片與作品。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8089-841a-ffb3f2718f75"><li style="list-style-type:disc">避免用通用商務素材代替實際經歷。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809f-9520-e50fe08f4224"><li style="list-style-type:disc">作品圖片應保留適當比例。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8093-a483-c42c2eaea146"><li style="list-style-type:disc">照片裁切不能破壞重要的活動資訊。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f4-b969-dfc0702570c4"><li style="list-style-type:disc">企業內部素材公開前需確認使用權與保密限制。</li></ul><hr dir="auto" id="421ff76c-5e2e-80f0-afdb-e4a1b282d395"/><h2 class="" dir="auto" id="421ff76c-5e2e-808b-b493-d83b84e17148">八、互動設計規劃</h2><h3 class="" dir="auto" id="421ff76c-5e2e-80ff-98a0-d00ff068351f">8.1 Navigation</h3><p class="" dir="auto" id="421ff76c-5e2e-807b-b615-d654b8f4cebc"><strong>觸發：</strong> 點擊導覽項目</p><p class="" dir="auto" id="421ff76c-5e2e-80e3-bfde-f1722e1d50c2"><strong>回饋：</strong> 平滑捲動至對應區塊，並顯示目前所在位置。</p><p class="" dir="auto" id="421ff76c-5e2e-80d3-aa47-e6f04640cb29"><strong>目的：</strong> 提高資訊搜尋效率。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80d2-9a80-cd9128976df7">8.2 Project Hover</h3><p class="" dir="auto" id="421ff76c-5e2e-80ef-bb13-f9fd3c0ab123"><strong>觸發：</strong> 滑鼠移入專案卡片</p><p class="" dir="auto" id="421ff76c-5e2e-8065-846d-d04be732db90"><strong>回饋：</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80d5-aa12-f2e283c6812b"><li style="list-style-type:disc">圖片輕微放大</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805e-ac61-d5e43b926fcb"><li style="list-style-type:disc">顯示 View Project</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801f-81b8-df70b51f5a79"><li style="list-style-type:disc">箭頭或文字變化</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80a9-ab3e-c5ef231661e1"><strong>目的：</strong> 提示卡片可以點擊。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80fd-9de9-f471a3e41d3e">8.3 Scroll Reveal</h3><p class="" dir="auto" id="421ff76c-5e2e-80f8-8459-eb1cc228cc00"><strong>觸發：</strong> 內容進入可視範圍</p><p class="" dir="auto" id="421ff76c-5e2e-80c4-b105-d5b5f2bc3f0d"><strong>回饋：</strong></p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8004-8eb6-e69009de79ec"><li style="list-style-type:disc">淡入</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809a-83ec-df84ebd48704"><li style="list-style-type:disc">微幅向上移動</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80fd-97a3-d8ed087e7dbe"><li style="list-style-type:disc">約 400–600ms 動畫</li></ul><p class="" dir="auto" id="421ff76c-5e2e-803c-bd6b-d5466b559f48"><strong>目的：</strong> 建立自然的閱讀節奏。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80da-be36-e70e5a460505">8.4 Project Navigation</h3><p class="" dir="auto" id="421ff76c-5e2e-80a0-8ac9-fcc3280d3e99"><strong>觸發：</strong> 點擊專案卡片</p><p class="" dir="auto" id="421ff76c-5e2e-8084-b5f5-c6db6ca935a3"><strong>回饋：</strong> 進入完整 Case Study。</p><p class="" dir="auto" id="421ff76c-5e2e-80e4-ad10-c63077a42d4a">詳細頁應提供：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8083-aa05-edb5d83a6d78"><li style="list-style-type:disc">Back to Works</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803b-b93b-c0644767d7df"><li style="list-style-type:disc">Next Project</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-8008-872d-fa1c41643ded">8.5 Responsive Navigation</h3><p class="" dir="auto" id="421ff76c-5e2e-80b0-9dd9-fe37a551811c">手機版應採用可展開的選單，點擊後能正常收合。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80d7-867a-ea793a11a6d3">8.6 互動設計限制</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b6-82f9-e3d630ee6b0f"><li style="list-style-type:disc">不使用過度複雜的 Parallax。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e4-b3dc-cd5cb61bd568"><li style="list-style-type:disc">不讓動畫阻礙閱讀。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8076-8a9d-db254776b5dd"><li style="list-style-type:disc">所有按鈕必須具有實際功能。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8012-8813-fe7cb95c81dc"><li style="list-style-type:disc">支援鍵盤操作。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b0-b194-cff59395a6c3"><li style="list-style-type:disc">提供明確的 Focus State。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8058-b7f0-cc12a3c0346c"><li style="list-style-type:disc">支援 <code>prefers-reduced-motion</code>。</li></ul><hr dir="auto" id="421ff76c-5e2e-80ab-8ed4-defe55f851ac"/><h2 class="" dir="auto" id="421ff76c-5e2e-80dc-929b-da2204275372">九、Responsive Web Design</h2><h3 class="" dir="auto" id="421ff76c-5e2e-808a-9371-e25adad3bb5b">9.1 主要裝置尺寸</h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8010-859b-f858dfe42650"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-803d-86ad-d5bddcd06db6"><th class="simple-table-header-color simple-table-header" id="LVcK">裝置</th><th class="simple-table-header-color simple-table-header" id="u]Q&gt;">參考寬度</th><th class="simple-table-header-color simple-table-header" id="WndJ">設計方向</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8077-adeb-dbc681ded958"><td class="" id="LVcK">Desktop</td><td class="" id="u]Q&gt;">1440px</td><td class="" id="WndJ">多欄、編輯式排版</td></tr><tr dir="ltr" id="421ff76c-5e2e-80d0-94c7-e2756801f4ee"><td class="" id="LVcK">Tablet</td><td class="" id="u]Q&gt;">768px</td><td class="" id="WndJ">減少欄位、調整間距</td></tr><tr dir="ltr" id="421ff76c-5e2e-8098-bd28-dba2c3b2dada"><td class="" id="LVcK">Mobile</td><td class="" id="u]Q&gt;">375px</td><td class="" id="WndJ">單欄、清楚的閱讀順序</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-808f-a1f0-e7e0f681b257">9.2 響應式設計重點</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b0-8314-e89696198169"><li style="list-style-type:disc">使用 Bootstrap Grid。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8042-bf84-e3849b8b40ca"><li style="list-style-type:disc">手機版重新安排資訊順序。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802e-b3ad-e4753f5d9a60"><li style="list-style-type:disc">圖片不可變形。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f4-b9a0-ccd4346e8433"><li style="list-style-type:disc">文字不可溢出容器。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a6-8e2f-c9139fe4cbe3"><li style="list-style-type:disc">避免水平捲動。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8010-88f1-f40ca42d1a2a"><li style="list-style-type:disc">按鈕與選單需容易點擊。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8073-9ac1-d83a3560e387"><li style="list-style-type:disc">不應直接將桌面版縮小成手機版。</li></ul><hr dir="auto" id="421ff76c-5e2e-802d-b01e-cebae6983709"/><h2 class="" dir="auto" id="421ff76c-5e2e-80d6-ac2d-fe76c3afebca">十、Bootstrap 與技術規格</h2><h3 class="" dir="auto" id="421ff76c-5e2e-8062-8325-eb287d51bd50">10.1 開發技術</h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8095-b297-f19f9d914577"><li style="list-style-type:disc">HTML5</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8061-ae02-cecddcfb37e6"><li style="list-style-type:disc">CSS3</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805a-bddd-e04bc0513eef"><li style="list-style-type:disc">JavaScript</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8068-82f6-c9417393c001"><li style="list-style-type:disc">Bootstrap 5</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809b-b015-c083c0047b32"><li style="list-style-type:disc">Google Fonts</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8029-b64f-c0cdae66366c"><li style="list-style-type:disc">Semantic HTML</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80de-ba74-cee94371b597"><li style="list-style-type:disc">Basic SEO</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80e2-bb6d-e28ebc890223">不需要後端即可完成靜態個人網站。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80f3-8cd0-d8a7cbd7818e">10.2 建議檔案結構</h3><pre class="code code-wrap" id="421ff76c-5e2e-80a7-ad08-ceb7912f98cc"><code style="white-space:pre-wrap;word-break:break-all">1117/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── assets/
+│   ├── images/
+│   │   ├── portrait.jpg
+│   │   ├── career-event.jpg
+│   │   └── career-team.jpg
+│   └── Terry_Wang_CV.pdf
+└── README.md</code></pre><h3 class="" dir="auto" id="421ff76c-5e2e-80a8-a187-e9e3620e7082">10.3 GitHub Pages 部署</h3><p class="" dir="auto" id="421ff76c-5e2e-8037-bfea-de7dfa5bd00c">網站網址：</p><p class="" dir="auto" id="421ff76c-5e2e-8042-98d3-ca9a1d8b0e79"><a href="https://terrywang1225.github.io/1117/">https://terrywang1225.github.io/1117/</a></p><p class="" dir="auto" id="421ff76c-5e2e-8006-9eac-f832d11a682c">Repository：</p><p class="" dir="auto" id="421ff76c-5e2e-8019-859e-ea6b6ff3ba10"><a href="https://github.com/terrywang1225/1117">https://github.com/terrywang1225/1117</a></p><p class="" dir="auto" id="421ff76c-5e2e-8086-9367-dc86420169f8">部署設定：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ab-8322-f127658ac53f"><li style="list-style-type:disc">Settings → Pages</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807d-91a1-e6f895fa85dd"><li style="list-style-type:disc">Deploy from a branch</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8026-83de-f7edd8c4ab97"><li style="list-style-type:disc">Branch：main</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8069-87dc-c1c26b3d85bf"><li style="list-style-type:disc">Folder：/(root)</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-800e-bc9e-cc9a20d4dd9c">10.4 曾遇到的問題</h3><p class="" dir="auto" id="421ff76c-5e2e-80b2-9611-c254c642f435">網站上線後只有文字，沒有 CSS 樣式與照片。</p><p class="" dir="auto" id="421ff76c-5e2e-80f8-87b1-ebc147786ff9"><strong>原因：</strong></p><p class="" dir="auto" id="421ff76c-5e2e-804e-82f2-c457fbe2a814">實際上傳的 CSS、JavaScript、圖片全部位於 Repository 根目錄，但 HTML 原本使用子資料夾路徑。</p><p class="" dir="auto" id="421ff76c-5e2e-80e7-9e79-d28cca8a7273">例如：</p><pre class="code code-wrap" id="421ff76c-5e2e-80b3-94dd-db1593ff7d2b"><code style="white-space:pre-wrap;word-break:break-all">&lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;img src="assets/portrait.jpg"&gt;</code></pre><p class="" dir="auto" id="421ff76c-5e2e-8086-b9e3-deea475b7375">實際檔案卻位於：</p><pre class="code code-wrap" id="421ff76c-5e2e-8070-bc4f-fad4abe7e277"><code style="white-space:pre-wrap;word-break:break-all">1117/
+├── index.html
+├── style.css
+├── portrait.jpg
+└── main.js</code></pre><h3 class="" dir="auto" id="421ff76c-5e2e-8031-915f-c4477a74e26d">10.5 修正方法</h3><p class="" dir="auto" id="421ff76c-5e2e-80c5-b683-c49fed3452b2">方案 A：調整 HTML 路徑。</p><pre class="code code-wrap" id="421ff76c-5e2e-80d9-9109-dc7c7d6acbee"><code style="white-space:pre-wrap;word-break:break-all">&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;img src="portrait.jpg"&gt;
+&lt;script src="main.js"&gt;&lt;/script&gt;</code></pre><p class="" dir="auto" id="421ff76c-5e2e-8032-bd5c-f033671820c2">方案 B：重新整理資料夾，讓實際結構符合 HTML。</p><p class="" dir="auto" id="421ff76c-5e2e-808b-9acb-e12db8658617"><strong>核心原則：</strong></p><blockquote class="" dir="auto" id="421ff76c-5e2e-80f8-b913-cca97141bf6e">網站資源的相對路徑必須與實際部署後的資料夾結構一致。</blockquote><hr dir="auto" id="421ff76c-5e2e-8097-ae4f-daf578007bca"/><h2 class="" dir="auto" id="421ff76c-5e2e-80b4-9954-f71734d878e8">十一、如何向 AI 描述網頁設計需求</h2><h3 class="" dir="auto" id="421ff76c-5e2e-8025-aa90-f83732063c07">11.1 六大提示詞構面</h3><p class="" dir="auto" id="421ff76c-5e2e-8091-90dd-cbb9bd27fcba"><strong>1. Purpose</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8009-9cce-ed95045a245f">描述網站目的、定位與目標受眾。</p><p class="" dir="auto" id="421ff76c-5e2e-80ca-8826-e8a71e3e5c58"><strong>2. Visual Identity</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80b0-ac40-c38b003f006e">描述色彩、字體、視覺風格與設計限制。</p><p class="" dir="auto" id="421ff76c-5e2e-8089-b500-c2ef84df1581"><strong>3. Layout</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8008-a7ba-fd2b076ac4ec">描述資訊架構、區塊順序、版面比例與網格。</p><p class="" dir="auto" id="421ff76c-5e2e-8097-8db0-f7bcb172c67d"><strong>4. Content</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8043-a124-c29a5688b1b7">提供真實文字、照片、履歷與專案成果。</p><p class="" dir="auto" id="421ff76c-5e2e-80ea-99e4-c283e1bd8ddf"><strong>5. Interaction</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80c8-afea-d99ef6588b5d">描述觸發條件、系統回饋與使用者體驗目的。</p><p class="" dir="auto" id="421ff76c-5e2e-804b-b2c0-dd4c0f809297"><strong>6. Technical Requirements</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8014-b5f2-faf9346799d6">描述開發技術、響應式設計、檔案結構與部署方式。</p><h3 class="" dir="auto" id="421ff76c-5e2e-804b-922d-dadf3b01205b">11.2 避免模糊的提示詞</h3><p class="" dir="auto" id="421ff76c-5e2e-806a-88b5-e92fc1652ee6">不建議：</p><blockquote class="" dir="auto" id="421ff76c-5e2e-80e8-9f06-e89ab8637407">幫我做一個漂亮、專業、有質感的個人網站。</blockquote><p class="" dir="auto" id="421ff76c-5e2e-8099-abc3-f795d7d1441e">建議：</p><blockquote class="" dir="auto" id="421ff76c-5e2e-8030-8c62-cbcef1662883">請設計一個 Editorial Minimalism × Modern Corporate 風格的個人網站，採用暖白背景、深灰文字、低彩度重點色、襯線標題與無襯線內文。<p class="" dir="auto" id="421ff76c-5e2e-808f-9817-dc07acf35898">首頁使用 12 欄網格，Hero 左側約 55% 放置個人介紹，右側約 45% 放置正式形象照。</p><p class="" dir="auto" id="421ff76c-5e2e-80ea-9d9b-ebdca15553c7">作品區以編輯式卡片呈現，搭配輕微 Hover 效果，並連結至完整 Case Study。</p><p class="" dir="auto" id="421ff76c-5e2e-800e-b2ca-e392d47826ed">整體需兼顧視覺質感、商業可信度與資訊可讀性。</p></blockquote><h3 class="" dir="auto" id="421ff76c-5e2e-80aa-b658-cf5bff534bca">11.3 互動需求的描述公式</h3><p class="" dir="auto" id="421ff76c-5e2e-80f1-bcf7-db64c0758eb2"><strong>Trigger → Feedback → Purpose</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80d6-b9a7-eaba279acf9c">也就是：</p><p class="" dir="auto" id="421ff76c-5e2e-8010-a076-e4c12c38537b"><strong>觸發條件 → 系統回饋 → 使用目的</strong></p><p class="" dir="auto" id="421ff76c-5e2e-801a-bb3a-e1f5936b9937">例如：</p><blockquote class="" dir="auto" id="421ff76c-5e2e-80aa-b08f-ddbcc17a8668">當使用者將滑鼠移至作品卡片時，圖片應微幅放大並出現 View Project 箭頭，以提示使用者可以點擊進入詳細頁面。</blockquote><p class="" dir="auto" id="421ff76c-5e2e-80bb-ad88-eb38916a16d8">這比單純要求「加入 Hover 動畫」更具體。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80b2-89ff-c1f8b6d5c9e5">11.4 內容真實性要求</h3><p class="" dir="auto" id="421ff76c-5e2e-80fe-91ba-fe523cc725dc">AI 應遵守：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8058-b6fb-edbbf6cb9514"><li style="list-style-type:disc">不自行虛構經歷。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8077-97b3-ec50aed58ffc"><li style="list-style-type:disc">不自行生成未提供的成果數字。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807a-b007-cce53ecf7f77"><li style="list-style-type:disc">不任意更換真實照片。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8032-884c-fbfefd4d0f1d"><li style="list-style-type:disc">缺少資料時使用 Placeholder。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8065-9721-dde8e6926e05"><li style="list-style-type:disc">所有職稱、日期與成果應依照提供的履歷確認。</li></ul><hr dir="auto" id="421ff76c-5e2e-8013-889a-d58b8dd1884e"/><h2 class="" dir="auto" id="421ff76c-5e2e-80fa-83a6-cfde30207c78">十二、建議的 AI 網頁製作流程</h2><h3 class="" dir="auto" id="421ff76c-5e2e-8093-a9fa-e93664e7342d">Phase 1 — Strategy &amp; Information Architecture</h3><p class="" dir="auto" id="421ff76c-5e2e-80e6-944c-cfdd84c5a023">先確定：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801f-ac5c-d0bea84fe953"><li style="list-style-type:disc">網站目的</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8074-b024-e8fe5cbc1e18"><li style="list-style-type:disc">目標使用者</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803f-bc2c-c9804afe43b9"><li style="list-style-type:disc">個人品牌定位</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8008-81b9-e072efb02cc8"><li style="list-style-type:disc">Sitemap</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f9-ba73-cc78f32ed67b"><li style="list-style-type:disc">內容優先順序</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-804f-a101-fc5af618f524">Phase 2 — Wireframe</h3><p class="" dir="auto" id="421ff76c-5e2e-8006-adb5-e28c58b6569d">設計：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8081-b327-c9279f8daf98"><li style="list-style-type:disc">首頁結構</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80c9-8871-f9e03e4fade1"><li style="list-style-type:disc">區塊順序</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808e-9308-cf827bed797d"><li style="list-style-type:disc">圖文比例</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8027-b9c4-d8b477f58ce6"><li style="list-style-type:disc">導覽方式</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805f-a2b4-c56a80f3a369"><li style="list-style-type:disc">作品卡片配置</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80bc-b8cf-ca89a9d6f258">先確認資訊邏輯，再處理裝飾。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80f0-a088-c723a3d41288">Phase 3 — Design System</h3><p class="" dir="auto" id="421ff76c-5e2e-805d-b782-ce0c9be8da79">建立：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a4-86b0-ca2ca04bed10"><li style="list-style-type:disc">Color Tokens</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808d-b49a-e4be1fa013b1"><li style="list-style-type:disc">Typography Scale</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8037-b42e-f25685fd3eba"><li style="list-style-type:disc">Spacing System</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e8-85e4-f7be5552b942"><li style="list-style-type:disc">Grid</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8088-aba9-c2d363b1dfdb"><li style="list-style-type:disc">Buttons</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a5-af75-ff52a6b6ab2c"><li style="list-style-type:disc">Cards</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8066-a047-ed91352a940d"><li style="list-style-type:disc">Image Ratios</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80fd-99c7-e20a32b5a738"><li style="list-style-type:disc">Interaction States</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-8042-bfba-c90941bc577c">Phase 4 — Prototype</h3><p class="" dir="auto" id="421ff76c-5e2e-80f7-8638-f534be6fea5a">先完成首頁 Prototype。</p><p class="" dir="auto" id="421ff76c-5e2e-8054-9642-e4cfa22d5f20">檢查：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805d-a416-c0e8f7dc5ddd"><li style="list-style-type:disc">第一印象</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80cb-995a-d46afbb80a2a"><li style="list-style-type:disc">視覺焦點</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a7-8f5d-fa6f89087aba"><li style="list-style-type:disc">資訊層級</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b6-afb2-e1d5556c4206"><li style="list-style-type:disc">作品展示</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8075-a1e3-d93699214a70"><li style="list-style-type:disc">導覽操作</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8043-b583-e100df6e29e0"><li style="list-style-type:disc">手機版配置</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-801f-afd5-fb6120e3ce29">Phase 5 — Development</h3><p class="" dir="auto" id="421ff76c-5e2e-8017-8064-d47cb1a9ad14">使用 Bootstrap、HTML、CSS、JavaScript 開發完整網站。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8075-9ddf-d67a0aba7e60">Phase 6 — Testing &amp; Deployment</h3><p class="" dir="auto" id="421ff76c-5e2e-8080-b8ce-d67bfe16d97f">測試：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8004-91a5-e4e2c39f9689"><li style="list-style-type:disc">CSS 是否成功載入</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80d7-8a21-fd47dfb72bdf"><li style="list-style-type:disc">圖片是否正常顯示</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-806d-a91a-ff25e287678a"><li style="list-style-type:disc">導覽是否運作</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8070-b775-f1e5da47f5ba"><li style="list-style-type:disc">按鈕與連結是否有效</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a0-89fd-def9ed302fa2"><li style="list-style-type:disc">手機版是否正常</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809f-bad1-d3c615491d14"><li style="list-style-type:disc">GitHub Pages 是否成功部署</li></ul><hr dir="auto" id="421ff76c-5e2e-8077-8910-c16e49c50423"/><h2 class="" dir="auto" id="421ff76c-5e2e-80bd-83cf-ec224b9eca60">十三、整體設計反思與學習重點</h2><h3 class="" dir="auto" id="421ff76c-5e2e-804d-b7bb-fffdf38b6481">13.1 網頁設計不等於平面設計</h3><p class="" dir="auto" id="421ff76c-5e2e-80e2-aebf-daa3ddf3e7cb">平面設計主要處理固定畫面中的視覺傳達。</p><p class="" dir="auto" id="421ff76c-5e2e-8046-b225-f70811e54110">網頁設計除了視覺表現，還必須考慮：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8009-90f0-fb36c133f153"><li style="list-style-type:disc">使用者操作</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80ea-8143-f4dbb8aa7e58"><li style="list-style-type:disc">資訊搜尋</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-802d-877c-e93bb4746f25"><li style="list-style-type:disc">不同螢幕尺寸</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8035-8b5e-fdfea498344a"><li style="list-style-type:disc">互動回饋</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8084-9a0e-c85cd5f53fbf"><li style="list-style-type:disc">內容更新</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f3-8a7d-defdac02ceb3"><li style="list-style-type:disc">技術實現</li></ul><p class="" dir="auto" id="421ff76c-5e2e-800a-9c1c-c8868404e53f">因此，網頁設計是一種動態、具有使用情境的視覺傳達。</p><h3 class="" dir="auto" id="421ff76c-5e2e-803c-8115-d18936ab68b2">13.2 個人網站不等於線上履歷</h3><p class="" dir="auto" id="421ff76c-5e2e-80c8-8324-ebbf674e61c0">履歷強調資訊濃縮與快速篩選。</p><p class="" dir="auto" id="421ff76c-5e2e-8005-98ab-c109d80cc481">個人網站則可以透過：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801c-8717-fff34550b358"><li style="list-style-type:disc">視覺敘事</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8089-81d9-dd60efca5522"><li style="list-style-type:disc">作品展示</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-808d-9c68-ec2f1d5fc513"><li style="list-style-type:disc">專案過程</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80dc-bade-cfc6dd3f1e87"><li style="list-style-type:disc">個人理念</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80d7-96cb-fcd272df52fd"><li style="list-style-type:disc">互動體驗</li></ul><p class="" dir="auto" id="421ff76c-5e2e-8034-b6ed-d9c8be9c7be4">建立更完整的個人形象。</p><h3 class="" dir="auto" id="421ff76c-5e2e-801f-b329-e3a3641a2dfb">13.3 設計感不等於大量裝飾</h3><p class="" dir="auto" id="421ff76c-5e2e-8043-9523-fd42f9d9ced8">精緻感往往來自：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80cd-a449-eba13039f6e3"><li style="list-style-type:disc">精確的對齊</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803e-87bf-e48c089bff92"><li style="list-style-type:disc">一致的間距</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809d-9157-e5da9ff721d8"><li style="list-style-type:disc">良好的字體搭配</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80fa-9804-c2feb1e69fdb"><li style="list-style-type:disc">清楚的資訊層級</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80e1-8365-da8175c48bbf"><li style="list-style-type:disc">適當的留白</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80cf-a214-edddbb4f36a2"><li style="list-style-type:disc">高品質且有意義的影像</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-804d-af39-f8f6740ff08c">13.4 AI 是設計執行工具，不是設計判斷的替代品</h3><p class="" dir="auto" id="421ff76c-5e2e-805b-811e-d828adafa0f5">使用 AI 製作網站時，設計者仍需要決定：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-800e-b56c-e573060036a2"><li style="list-style-type:disc">要傳達什麼？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8057-80d9-cd768f8cca71"><li style="list-style-type:disc">哪些資訊最重要？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-801a-8134-ca7fc27b06e7"><li style="list-style-type:disc">使用者應該如何閱讀？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8052-8025-fffbb6c27fe0"><li style="list-style-type:disc">互動是否有意義？</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b3-93c9-d1ccb3bd8bac"><li style="list-style-type:disc">視覺風格是否符合個人品牌？</li></ul><p class="" dir="auto" id="421ff76c-5e2e-804c-b3b5-ed9579f646ec">越清楚地描述設計目的與限制，AI 越容易產出符合期待的成果。</p><hr dir="auto" id="421ff76c-5e2e-806c-8c5e-f28068601102"/><h2 class="" dir="auto" id="421ff76c-5e2e-80bd-83db-e80160bef45c">十四、最終設計原則</h2><p class="" dir="auto" id="421ff76c-5e2e-8008-b08a-d15f3b0fa15f">本次個人網站的設計可以總結為三個核心價值：</p><h3 class="" dir="auto" id="421ff76c-5e2e-80f6-8194-efc7bd9c35fe">Visual Sophistication</h3><p class="" dir="auto" id="421ff76c-5e2e-80ff-abb8-d6ec0463fd21">透過字體、色彩、網格、留白與影像，建立成熟且精緻的個人品牌識別。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80fb-a1eb-d74fb5725b3e">Professional Credibility</h3><p class="" dir="auto" id="421ff76c-5e2e-8057-9adc-dba1ae123271">透過真實履歷、專案內容、量化成果與完整 Case Study，建立專業說服力。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80df-b066-e6c9cb562e1d">Usability</h3><p class="" dir="auto" id="421ff76c-5e2e-8044-b85e-fe594b705e5c">透過清楚的資訊架構、直覺導覽、適當互動與響應式設計，提供良好的使用體驗。</p><p class="" dir="auto" id="421ff76c-5e2e-80b2-9bc3-e7f59b19e55c"><strong>最終核心概念：</strong></p><blockquote class="" dir="auto" id="421ff76c-5e2e-8020-a647-e3723184dc8b">Design should not merely decorate information. It should give information meaning, structure, and direction.</blockquote><p class="" dir="auto" id="421ff76c-5e2e-809c-bb35-d8a54a1d238a">設計不只是裝飾資訊，而是賦予資訊意義、結構與方向。</p></div></article></main><nav class="worknav"><a href="work7.html">← 上一份作業</a><a href="work9.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

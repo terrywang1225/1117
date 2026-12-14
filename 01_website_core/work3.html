@@ -1,0 +1,876 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>字體與配色 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 03 / DESIGN PORTFOLIO</p><h1>字體與配色</h1><article class="page sans" id="3e9ff76c-5e2e-809d-8a67-d289e93e2205"><header><h1 class="page-title" dir="auto"><strong>作業3｜與AI共學：字體與配色</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="3e9ff76c-5e2e-8018-9f06-f36f94a07eb2">對話連結：<a href="https://chatgpt.com/share/6abaab45-35e0-83ee-b41a-d79d0394ce93">辰宇落雁體與勃根地紅討論</a></p><p class="" dir="auto" id="3e9ff76c-5e2e-803e-8ce5-de8a575e47a4">共學心得：這次跟AI討論了我之前被老師推薦使用的辰宇落雁體還有我自己很喜歡的沈穩的勃根地紅，也討論了關於字體和配色背後的使用原理。我覺得目前為止，我的ai被我訓練成蠻能從設計的角度做分析的，就不只是單純的討論跟分析資料，而能從設計的角度來解讀這些元素。目前最大困境在於ChatGPT免費版的額度有限，討論一點點就會進入限制模式，可能之後要拉長討論的天數才不會還沒討論很深入就被限制。</p><p class="" dir="auto" id="3e9ff76c-5e2e-803c-9e7e-d10529e9c059">討論圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD3%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/Gemini_Generated_Image_fkd7k1fkd7k1fkd7.jpg" dir="ltr" id="3e9ff76c-5e2e-80d7-bafb-c777fcd44318"><a href="assets/work3/asset01.jpg"><img loading="lazy" src="assets/work3/asset01.jpg" style="width:2816px"/></a></figure><p class="" dir="auto" id="3e9ff76c-5e2e-8019-b22e-f89a485dac17">
+</p><h1 class="" dir="auto" id="3e9ff76c-5e2e-80d4-84ee-d330e5633637">字體、辰宇落雁體與勃根地紅</h1><h2 class="" dir="auto" id="3e9ff76c-5e2e-80de-b756-c9f88a2ce4b3">視覺傳達與設計邏輯整理</h2><hr dir="auto" id="3e9ff76c-5e2e-8064-b8a7-d455b20a8423"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-801a-935e-fb07946c4f6a">一、字體不只是文字，而是一種視覺語言</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80cf-93e8-e62518dc3dde">在視覺傳達設計中，字體不只是負責「把文字寫出來」，也會影響觀者對訊息的第一印象。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8070-a596-e2c59825d7aa">同一句話使用不同字體，可能產生完全不同的情緒：</p><table class="simple-table" dir="ltr" id="3e9ff76c-5e2e-800d-8708-df8db9e5b56c"><thead class="simple-table-header"><tr dir="ltr" id="3e9ff76c-5e2e-80a2-8da5-e5092804445b"><th class="simple-table-header-color simple-table-header" id="XjRb">字體類型</th><th class="simple-table-header-color simple-table-header" id="xpJp">常見視覺印象</th></tr></thead><tbody><tr dir="ltr" id="3e9ff76c-5e2e-80a6-b9c0-fc6ddcd5c8bd"><td class="" id="XjRb">明體／宋體</td><td class="" id="xpJp">傳統、正式、文學、典雅</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-8000-97f8-f9237bb99130"><td class="" id="XjRb">黑體／無襯線</td><td class="" id="xpJp">現代、理性、簡潔、科技</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-801f-b2c3-ed21cd2535b8"><td class="" id="XjRb">手寫字體</td><td class="" id="xpJp">親切、個人、生活感、情緒</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-8049-bf32-f2ae0dcef9eb"><td class="" id="XjRb">幾何字體</td><td class="" id="xpJp">年輕、理性、現代、設計感</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-806a-9090-f1e503c5a953"><td class="" id="XjRb">高對比襯線體</td><td class="" id="xpJp">精品、時尚、優雅</td></tr></tbody></table><p class="" dir="auto" id="3e9ff76c-5e2e-80e5-ad07-d6ee5a35080f">因此：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8034-9cc6-d52d1dd9d168"><strong>字體本身就是品牌與訊息的一部分，而不是單純的裝飾。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-800f-ac3a-d377cc1631b0"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80b6-b20c-ea681cd11e39">二、辰宇落雁體</h1><h2 class="" dir="auto" id="3e9ff76c-5e2e-8074-8efb-f879d84cac32">1. 基本概念</h2><p class="" dir="auto" id="3e9ff76c-5e2e-80ce-ab39-da0c75847b81">「辰宇落雁體」是一套以<strong>個人手寫字體</strong>為核心發展的中文字體。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80d1-806e-c80ff938c868">它有趣的地方並不只是「字寫得像手寫」，而是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8065-81f2-eef3f393f466"><strong>把一個人的書寫風格，轉換成可以在電腦中被重複使用的字體系統。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8002-b6ca-f93d20bbf1e7">因此可以把它理解成：</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" id="3e9ff76c-5e2e-8039-b58a-cac507a744c4"><code style="white-space:pre-wrap;word-break:break-all">個人手寫
+↓
+大量字形
+↓
+數位化與整理
+↓
+統一字形風格
+↓
+建立字庫
+↓
+字體檔案
+↓
+任何人都可以使用</code></pre><p class="" dir="auto" id="3e9ff76c-5e2e-80a1-9867-dabb3c0c3efb">這個過程其實就是把「個人特徵」轉換成「設計系統」。</p><hr dir="auto" id="3e9ff76c-5e2e-8085-9c79-dca175789717"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80ea-96e6-c30f94d26114">三、為什麼手寫字體很有個人感？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80ca-8c14-dfc7ab574c1c">手寫字與電腦字體最大的差異之一，是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-807e-98eb-f1277a7a3e47"><strong>手寫本身帶有人的痕跡。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8055-9b11-d40682e536e1">例如：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-807c-b130-cbed5c4a99b4"><li style="list-style-type:disc">筆畫粗細可能有微小變化</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8013-9c35-eaeb03b39e4e"><li style="list-style-type:disc">筆畫方向不完全一致</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80f9-aef7-d4667715c081"><li style="list-style-type:disc">字的大小略有差異</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-803c-a759-e5d9293eb9bd"><li style="list-style-type:disc">重心不一定完全置中</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d6-a727-d97cb84f4d26"><li style="list-style-type:disc">某些字會有特殊寫法</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80ff-9751-c08a6aaf72e6"><li style="list-style-type:disc">筆畫之間會產生自然的不規則</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-8010-ab12-ddd4181f9223">這些「不完全一致」反而會讓文字看起來比較像：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8058-a664-da4f06b67ee1"><strong>一個人在跟你說話。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8088-a782-ddd94c8b527a">因此手寫字體經常被用在需要情緒與親近感的設計。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80d7-bc4e-c3d55bb283ac">例如：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d4-9133-f2c021ab36e8"><li style="list-style-type:disc">生活品牌</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8080-933e-e881ace78e4a"><li style="list-style-type:disc">飲料／咖啡</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80b5-b00d-c242f5b71127"><li style="list-style-type:disc">旅遊</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8094-a77e-e89228df406e"><li style="list-style-type:disc">禮品</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c0-8ac5-f20991f51589"><li style="list-style-type:disc">文創</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8051-973d-cc0fe6b9e13f"><li style="list-style-type:disc">展覽</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-802a-9cdc-f3f05a2a3a31"><li style="list-style-type:disc">社群內容</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-801c-9ccb-e251a9046890"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8003-9487-e50f649a5118"><li style="list-style-type:disc">個人品牌</li></ul><hr dir="auto" id="3e9ff76c-5e2e-80dc-b1d7-c65cd61f1292"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8054-ae4c-d9e732d037a9">四、辰宇落雁體的設計價值</h1><p class="" dir="auto" id="3e9ff76c-5e2e-8076-9c71-e21343fdd5cf">如果從視覺傳達的角度來看，它值得研究的地方不是「這套字很好看」，而是：</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-80f9-8061-d1ff9326a1d9">① 把個人 handwriting 變成 visual identity</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8012-8e0c-e3c1edf1fb01">一般人的手寫只存在於：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80fb-b21c-df67ebf9968e">紙張、筆記、卡片</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8048-9677-d3d6b88f158e">但字體可以讓同一種書寫風格：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-802d-9bea-f4f334672179">出現在手機、海報、社群、包裝、網站……</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f3-a279-cb0fd49c2d9e">因此：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8097-b6bd-e2582351f54b"><strong>個人的手寫風格被轉換成可以大量複製的視覺識別。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-80fc-bcfc-d0389fa58b5f"/><h3 class="" dir="auto" id="3e9ff76c-5e2e-801d-a52c-c126f6e6019b">② 「不規則」也可以成為規則</h3><p class="" dir="auto" id="3e9ff76c-5e2e-808e-9ca3-ca8f52a6d135">這是一個很有意思的設計概念。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8087-80ec-c75b9ca5dba7">手寫看起來好像沒有規則，但當它被製作成字體之後，其實必須建立：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8054-869b-e5ed9ca97d72"><li style="list-style-type:disc">筆畫風格</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8004-941a-f57f37dcc436"><li style="list-style-type:disc">字形比例</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80b4-a719-f6bfef13f884"><li style="list-style-type:disc">重心</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80df-a33f-faf256038349"><li style="list-style-type:disc">字面大小</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a1-bfc4-f1692d27d244"><li style="list-style-type:disc">部件關係</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8025-8b38-ff986f190214"><li style="list-style-type:disc">字距</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c7-9627-d278ddbc7695"><li style="list-style-type:disc">行距</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-8031-a5a1-c40ef2124391">所以：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8066-bdb7-e502ece5a34e"><strong>真正的手寫字體不是把手寫掃描進電腦，而是把「手寫的特徵」整理成一套可以持續使用的系統。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-8042-8596-db6825087193"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80f5-8b52-ee0bc53f4051">五、手寫中文字體是不是每個字都要寫？</h1><h3 class="" dir="auto" id="3e9ff76c-5e2e-8081-8425-cfd3fb8e794d">基本上需要大量製作，但不一定每個字都從零開始。</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8070-b32f-d57b41ff22f0">可以有三種方式：</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8049-a6d4-c00b98a14b13">方法一：每個字都手寫</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8092-b686-fd16df73aed4">最能保留原始書寫特色。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8013-9bf3-c1d3aaa5ef4c">但問題是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80ae-a822-ce934b62241d">中文字實在太多。</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8033-a2d5-cd31bce67ee2">如果要製作完整字庫，工作量非常巨大。</p><hr dir="auto" id="3e9ff76c-5e2e-80d6-bd2b-faff8f79e596"/><h3 class="" dir="auto" id="3e9ff76c-5e2e-8021-a096-e51f83d048ce">方法二：利用字根／部件建立系統</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8067-8b7a-d767956d4d95">例如：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-805a-9691-fad6a348d1c1">木 → 林 → 森 → 杯 → 校 → 機</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8028-92d1-fc2e689cf3ea">可以利用相同部件建立基礎規則。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80b4-aaf9-f13072f3c910">但不能完全複製貼上。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8072-9d16-cbe8ec264748">因為「木」在不同位置需要重新調整：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80db-981d-e5f93fab2e9a"><li style="list-style-type:disc">大小</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d4-abfb-c8d57615d76f"><li style="list-style-type:disc">寬度</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a4-8695-ff0ea725722c"><li style="list-style-type:disc">比例</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8017-9b1b-c76853f134e3"><li style="list-style-type:disc">筆畫</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8086-bf7a-dda710937afa"><li style="list-style-type:disc">空間</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80a1-b47c-c105777ab38f">因此比較接近：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80df-86b2-d2b83abcd774"><strong>模組化＋人工修正</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f9-a39d-eb80885c5cb0">而不是單純複製。</p><hr dir="auto" id="3e9ff76c-5e2e-80e2-ac06-d9887efc3848"/><h3 class="" dir="auto" id="3e9ff76c-5e2e-8052-9ab9-e4240aab8567">方法三：字體軟體協助</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8004-8bb6-ea780c16f308">透過字體設計軟體進行：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-804f-a354-fbeab771bffd"><li style="list-style-type:disc">字形管理</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-806c-8592-ffd6de71756b"><li style="list-style-type:disc">部件組合</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a6-8d65-ca807e7c4f80"><li style="list-style-type:disc">字距調整</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c6-ad44-fec04d43435e"><li style="list-style-type:disc">編碼</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-807d-99d9-c6cf8a45a1b0"><li style="list-style-type:disc">OpenType 設定</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8065-9f8f-c221fc9e647b"><li style="list-style-type:disc">字體輸出</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-804a-83d0-d0e369fab394">讓大量中文字的製作與管理更有效率。</p><hr dir="auto" id="3e9ff76c-5e2e-802b-b129-fbbf6f960a21"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80bc-a749-c2f98c7b06a7">六、為什麼手寫中文字體很容易缺字？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80f1-a07a-e7bcf4802320">這是中文字體設計最大的挑戰之一。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80b4-af7e-ceee8c04b0e9">因為：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80ed-a6ec-d512472b207d"><strong>字體作者沒有設計那個字 ≠ 設計失敗</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-800f-82b6-f90869e7d8db">可能只是這套字體的字庫範圍有限。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8045-ba26-cfff54db2e1c">例如常見字：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-808e-9070-f769272f59da">我、你、愛、茶、吃、喝</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f8-b51f-c8d7e93e5859">可能全部都有。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8015-a2e1-ca35b6538e94">但比較罕見的：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-805b-ad72-fa957ffdeb9b">龘、爨、髹</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80d0-bcab-dd132e3ba2f5">就可能沒有。</p><p class="" dir="auto" id="3e9ff76c-5e2e-803c-9d51-c325e381056c">因此輸入時可能看到：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-805a-ae2e-d1e624002d21">今天喝茶很開心 □</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f1-98e1-efa099bec875">這個 <code>□</code> 就可能代表字體沒有對應 glyph。</p><hr dir="auto" id="3e9ff76c-5e2e-801a-9ede-d885e86e5cee"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80f1-b840-c5207e130c11">七、為什麼不能直接把中文字「拼起來」？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80e8-9354-ed6e832474a6">中文字有大量共用部件。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8092-aae8-dd16a81fe457">例如：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80e4-a2d9-fdceff9726b6">明＝日＋月</blockquote><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8007-a825-dc36a6f56fbb">林＝木＋木</blockquote><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80f4-ad08-d4a1d67fa343">森＝木＋木＋木</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8080-99b6-dba9d1d82507">看起來好像可以把既有部件直接組合。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8056-b418-d5924f73020e">但真正的字體設計還要處理：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80cd-9026-f0e87a1d94e3"><li style="list-style-type:disc">部件比例</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8058-ba57-e9ecde6b13f9"><li style="list-style-type:disc">字面寬度</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80dd-ab31-d75dc4f055e0"><li style="list-style-type:disc">筆畫交接</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8042-b071-fa512ce4d84d"><li style="list-style-type:disc">視覺重心</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80cb-8cf7-d485ae2f3bff"><li style="list-style-type:disc">留白</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8047-ad3d-d0e037cf6d2c"><li style="list-style-type:disc">筆畫粗細</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8021-87c5-cf1306a72814"><li style="list-style-type:disc">整體平衡</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-802f-abd9-d94a695b5ef5">所以：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80b7-9b06-d26cd26bfec7"><strong>中文字體可以模組化，但不能完全機械化。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8017-960e-f0cbd23e867f">這也是中文字體設計和一般英文字母設計很不一樣的地方。</p><hr dir="auto" id="3e9ff76c-5e2e-8048-944b-f51cd52ff2de"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80ab-915f-e174bf0697c2">八、缺字其實反映了字體設計的「系統性」</h1><p class="" dir="auto" id="3e9ff76c-5e2e-8072-8542-f7f2e25549e6">一套中文字體真正困難的地方不是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-808c-9c63-d9c85606266e">「設計一個漂亮的字」</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f7-9ab8-f250b463c870">而是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8065-a0b2-c2010f8aad7a"><strong>設計幾千個字，而且讓它們看起來像同一套字。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80e2-9752-f01bd7da8b97">因此字體設計需要建立：</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-809b-88e1-dce99ec85fd3">筆畫規則</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8015-aaca-e09dd8dc2e08"><li style="list-style-type:disc">粗細</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80e6-aaac-f616b207bc54"><li style="list-style-type:disc">起筆</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a6-96c7-e96145ad4097"><li style="list-style-type:disc">收筆</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d9-ac4a-d7f997f2bc63"><li style="list-style-type:disc">轉折</li></ul><h3 class="" dir="auto" id="3e9ff76c-5e2e-80c5-9e36-e11a0dbb808a">結構規則</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-808d-8d72-e98f4a0ac0fd"><li style="list-style-type:disc">字面比例</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8013-b37d-d7b2e374368c"><li style="list-style-type:disc">重心</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c7-91ed-da1ee17a6bcc"><li style="list-style-type:disc">左右比例</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a9-88d2-df08b0129b8f"><li style="list-style-type:disc">上下比例</li></ul><h3 class="" dir="auto" id="3e9ff76c-5e2e-8094-9162-cb68c5464b18">部件規則</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8059-8713-c13fb31e912c"><li style="list-style-type:disc">相同部件的基本形</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d9-a03d-d32f7271191e"><li style="list-style-type:disc">不同位置的變化</li></ul><h3 class="" dir="auto" id="3e9ff76c-5e2e-8032-bab0-fd7da384461a">空間規則</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8044-bc7c-dcbb38c63517"><li style="list-style-type:disc">字距</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-801d-95b1-d231daf5089c"><li style="list-style-type:disc">行距</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-800b-8ff4-c59f46d50b42"><li style="list-style-type:disc">留白</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80ad-a3b9-f4d723750181">因此：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8086-9559-e24ec0d7a16c"><strong>字體其實是一套視覺規則，而不是一堆獨立的字。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-8002-b6d1-d73ba3766d4a"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8061-a516-e24d465b835b">九、廣告中為什麼會使用手寫字體？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-803a-9381-cda74d248b68">手寫字體特別適合傳達「人」的感覺。</p><p class="" dir="auto" id="3e9ff76c-5e2e-800a-a287-f89888845441">因為它和一般電腦字體相比，具有比較明顯的：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80fb-b276-c553ebbc5ed1"><strong>個人痕跡</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-806f-a92b-f80dcb252357">因此容易產生：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-800b-b87b-eb8a0c7fb4eb"><li style="list-style-type:disc">親切</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-802f-b661-f0b9d5675436"><li style="list-style-type:disc">溫暖</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80a1-bf40-ec7862c342e1"><li style="list-style-type:disc">真實</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8003-992b-e1579ab44b78"><li style="list-style-type:disc">生活感</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80cf-aa16-cbfc4bb4ef4f"><li style="list-style-type:disc">情緒</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-800e-bc72-ed850fade73a"><li style="list-style-type:disc">手作感</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80cb-83fe-ed3aca53159e"><li style="list-style-type:disc">文藝感</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80c6-9ea3-cfeb268a1168">但手寫字體不適合所有資訊。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8073-876c-c78bedad7f28">例如：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80d5-a721-daa10f299ef5">「限時優惠至9月30日」</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-808c-baee-fab606e82f6c">如果整段都使用非常自由的手寫字體，可能會降低資訊閱讀效率。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8032-899a-ef73c1389ad0">因此廣告常見的策略是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80d1-896b-e748c14d57a5"><strong>情緒文字 → 手寫字體</strong><p class="" dir="auto" id="3e9ff76c-5e2e-80b7-9641-ddd300c797f5"><strong>重要資訊 → 清楚的黑體／無襯線體</strong></p></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80fb-9180-c0c370bac31f">也就是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8094-ac88-e1d5f88fb2ea"><strong>用手寫字承載情緒，用功能性字體承載資訊。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-801b-a2b4-df98eaddd9cc"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8053-8e7a-ea313a22a173">十、字體選擇的五個基本原則</h1><h3 class="" dir="auto" id="3e9ff76c-5e2e-806d-997a-fe6202ea6fd3">1. 符合品牌</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8024-869a-df7f58500827">品牌是：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d9-b430-ca21b709eca5"><li style="list-style-type:disc">科技？</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8052-b223-c43f43359fa1"><li style="list-style-type:disc">復古？</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8051-b9d6-f98278e65de2"><li style="list-style-type:disc">高級？</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8064-8e31-cace3ca1f4cc"><li style="list-style-type:disc">親切？</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-807c-b6d7-f2979a0a25a3"><li style="list-style-type:disc">年輕？</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80f2-b068-d1baa81492ef">字體要跟品牌個性一致。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8018-a90a-e51ce46f5cbd">2. 符合受眾</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80ea-b002-f7527d1a56bb">不同族群對字體的視覺聯想不同。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8001-9f3a-ec7c168b7d68">3. 符合訊息語氣</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8093-bc59-f11629e70420">同一句話換字體，語氣可能完全不同。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8078-b488-f95a7f28cae4">4. 建立資訊層級</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80b5-996f-e2b1d45c4932">例如：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8004-9fce-d0deb041b41a">主標題<p class="" dir="auto" id="3e9ff76c-5e2e-80aa-b140-ff56068d72ef">↓</p><p class="" dir="auto" id="3e9ff76c-5e2e-80af-8378-f45f1b441160">副標題</p><p class="" dir="auto" id="3e9ff76c-5e2e-80bb-b29b-ecde23ee1ec2">↓</p><p class="" dir="auto" id="3e9ff76c-5e2e-806b-a36b-f79237fd963c">內文</p><p class="" dir="auto" id="3e9ff76c-5e2e-8065-829f-fcd17aa60cb6">↓</p><p class="" dir="auto" id="3e9ff76c-5e2e-8057-80de-ead380b2e211">CTA</p></blockquote><h3 class="" dir="auto" id="3e9ff76c-5e2e-8091-81f5-cd04c0f2cfc3">5. 可讀性優先</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80dc-8218-de23e3e23a42">漂亮的字體不一定適合所有資訊。</p><hr dir="auto" id="3e9ff76c-5e2e-8005-a5d3-db24440d321c"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80bd-a450-f7f9741ac8e9">十一、什麼是襯線？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-8011-a16b-f8da86e37746">Serif = 襯線。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8004-84f8-ee6617983a15">指英文字母筆畫末端的小裝飾性線條。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8068-996d-f54abace4999">Serif</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80db-81fb-d1b568a21c62">通常較容易產生：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-809b-a4f3-f5b1193dd1e5">傳統、正式、文學、典雅</blockquote><h3 class="" dir="auto" id="3e9ff76c-5e2e-80e7-9df9-e9a70501208a">Sans Serif</h3><p class="" dir="auto" id="3e9ff76c-5e2e-804d-8d5e-d0caf6bd654f">Sans 在法文中有「沒有」的意思。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8075-afe0-d61cddb3fec5">因此 Sans Serif：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8052-893c-eb1b1dd8cf05">沒有襯線</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80c7-8779-e745e7d1977b">通常較容易產生：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-807d-a86f-e64c485094c2">現代、乾淨、理性、科技</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80a2-84fd-c8fc2ce2d8f4">中文明體／宋體與西文 Serif 有部分相似的視覺特徵；黑體則與 Sans Serif 在視覺語氣上比較接近，但並不是完全一對一的分類。</p><hr dir="auto" id="3e9ff76c-5e2e-80cf-93b9-e4dbfe4dc2ed"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80b8-affe-f8edcbbf90eb">十二、Burgundy／勃根地紅</h1><h2 class="" dir="auto" id="3e9ff76c-5e2e-8049-a1b0-c35dda010784">1. Burgundy 是什麼？</h2><p class="" dir="auto" id="3e9ff76c-5e2e-80ef-8edc-f091cd24139a">Burgundy 中文常稱：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80e3-95ca-d90b1e4405b5">勃根地紅／勃艮第紅</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80e0-a82f-e2e7e9e45621">通常是一種：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-808a-b1de-dfdf878c3cea"><strong>深紅、低明度，帶有些微紫調的紅色。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8067-b57d-d3c6f054dcca">常見的代表色值之一：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80e2-b4d5-c345bcedc557"><code>#800020</code></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80a8-a194-f237f8f24af1">RGB：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8081-9401-e10b6fd6fc98"><code>128 / 0 / 32</code></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8071-8d91-dfcf767144c5">但這不是全世界唯一的 Burgundy。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80b2-b400-d2bef08f83df">不同色彩系統可以有不同定義。</p><hr dir="auto" id="3e9ff76c-5e2e-80bb-b5d5-dcc9198f08ce"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80b7-b6d0-fdd1e63b4368">十三、Red Wine 和 Burgundy 一樣嗎？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80d8-8f99-df5e2bb745ae">不完全一樣。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8008-9870-ef33e27b20dc">Red Wine</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80d4-82d6-c37403fe2420">比較像一個廣泛的描述：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8035-8a6e-c3e68c11efc5">「像紅酒的紅色」</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80e5-a43e-cba78cb2fd55">因此範圍較寬。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-804d-897c-dc44a49f577b">Burgundy</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80fc-a0fe-d63cceb5578d">則是比較具體的色彩名稱。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80c2-a720-e2be95fc0597">可以簡單理解：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80d7-bb8e-f59fa3af0d04"><strong>Burgundy 是 Red Wine 概念中一種典型的深紅紫色調。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8006-90f0-dae5c7649556">因此：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80e5-b0ef-c4ba5da21ceb">Red Wine ≠ Burgundy</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8087-9293-c8192b881dab">但兩者在日常設計語境中常常被混用。</p><hr dir="auto" id="3e9ff76c-5e2e-8060-918f-c69656b9a095"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8031-ac9c-dc47fc549f7f">十四、Burgundy 這個名字怎麼來的？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-8004-be5b-e1d381de4f5f">Burgundy 原本不是顏色，而是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80f9-90b8-d4ad62b9760b"><strong>法國勃根地地區（Burgundy／Bourgogne）</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80dd-af33-f985f6bf9576">勃根地以葡萄酒文化聞名。</p><p class="" dir="auto" id="3e9ff76c-5e2e-801e-b164-ce3b035c6953">因此形成：</p><pre class="code code-wrap" id="3e9ff76c-5e2e-80ef-bb7a-fb9aa23e6a77"><code style="white-space:pre-wrap;word-break:break-all">勃根地地區
+↓
+勃根地葡萄酒
+↓
+葡萄酒的深紅色
+↓
+Burgundy 成為顏色名稱</code></pre><p class="" dir="auto" id="3e9ff76c-5e2e-8033-9406-dfc94c12f1e7">所以它是一個典型的：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80d7-a14c-fe9a7a8ecfad"><strong>地名 → 產品 → 顏色</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-802e-9344-dbeaa82b81b7">的命名方式。</p><hr dir="auto" id="3e9ff76c-5e2e-809e-a9aa-d1bab4aa6f75"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-801c-9910-fbc52c8b4790">十五、既然勃根地紅酒本身有色差，Burgundy 怎麼被定義？</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80fd-a76f-d256a4271a06">這是色彩命名很重要的問題。</p><p class="" dir="auto" id="3e9ff76c-5e2e-809c-a2d1-c15c43a5c19c">實際的勃根地葡萄酒會受到：</p><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-808a-8ab6-f8611623ee64"><li style="list-style-type:disc">葡萄品種</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-802d-8ed8-cfcb745db85a"><li style="list-style-type:disc">年份</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d7-aaf0-dd63bfbc0bba"><li style="list-style-type:disc">釀造方式</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80b7-88ac-c90da3b237cd"><li style="list-style-type:disc">陳年</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c3-bc24-e6dbc67f05c1"><li style="list-style-type:disc">氧化程度</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8040-bf8f-f936811de606"><li style="list-style-type:disc">酒款</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80f7-b194-c1795ac87b6b">等因素影響。</p><p class="" dir="auto" id="3e9ff76c-5e2e-802d-9591-c25cf02c3c0a">因此最初的 Burgundy 並不是一個精確的 RGB 數值。</p><p class="" dir="auto" id="3e9ff76c-5e2e-8054-a666-e7b30d205147">它比較接近：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-801f-ab67-eaf356c52e3f"><strong>「像勃根地紅酒的深紅色」</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-801f-9161-cb8a78f3aff7">後來色彩辭典與色彩系統才把這個概念轉換成具體的色樣。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80e8-b41f-e49a3058022c">因此：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-808a-81e7-d2cc8e960262"><strong>色名 ≠ 天然物件唯一的物理顏色</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80ec-8d9f-fddb049a2fa3">而是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80bc-be17-d050b72297ce">天然物件 → 顏色概念 → 命名 → 色票 → 數值化</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8031-b55c-ead627124009">這也是為什麼今天可以看到不同系統對 Burgundy 有不同的色值。</p><hr dir="auto" id="3e9ff76c-5e2e-80a8-9df6-d98fd2fcb1fa"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80a7-af93-c6c4a909e64a">十六、Burgundy 最常使用在哪裡？</h1><table class="simple-table" dir="ltr" id="3e9ff76c-5e2e-80c8-8d7c-c03d9f1ecf6c"><thead class="simple-table-header"><tr dir="ltr" id="3e9ff76c-5e2e-80e6-88e0-d57158d7603e"><th class="simple-table-header-color simple-table-header" id="_=BE">領域</th><th class="simple-table-header-color simple-table-header" id="g=&lt;O">常見視覺聯想</th></tr></thead><tbody><tr dir="ltr" id="3e9ff76c-5e2e-8066-a811-f9b535822ddf"><td class="" id="_=BE">葡萄酒</td><td class="" id="g=&lt;O">醇厚、品味、傳統</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-806b-b727-eb040bdb1f97"><td class="" id="_=BE">時尚</td><td class="" id="g=&lt;O">成熟、優雅</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-804d-91f5-cc414a2740bf"><td class="" id="_=BE">美妝</td><td class="" id="g=&lt;O">濃郁、神秘</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-804c-b873-e8bd81d8af1f"><td class="" id="_=BE">室內設計</td><td class="" id="g=&lt;O">溫暖、深度、奢華</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-8045-a670-d519d4f23afc"><td class="" id="_=BE">包裝</td><td class="" id="g=&lt;O">精緻、正式</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-8034-a195-f850c7184c8e"><td class="" id="_=BE">餐飲</td><td class="" id="g=&lt;O">歐洲、成熟、品味</td></tr><tr dir="ltr" id="3e9ff76c-5e2e-80c8-b33c-fbced26a0647"><td class="" id="_=BE">生活品牌</td><td class="" id="g=&lt;O">復古、自然、質感</td></tr></tbody></table><p class="" dir="auto" id="3e9ff76c-5e2e-80f7-ae78-c86bb41c893c">共同點是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80be-ae2c-c3cb9cd12e26"><strong>Burgundy 通常不是單純在傳達「紅色」，而是在傳達一個比較成熟、濃郁、有文化聯想的紅。</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-8078-8735-e3b0c188f08e"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8016-affa-e124ff413711">十七、Burgundy 常見配色</h1><h2 class="" dir="auto" id="3e9ff76c-5e2e-80c8-9c8d-ef85b258fac0">Burgundy × Cream</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-80c0-8eae-f9fd14a4e782">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80df-8edb-c00a9724916c"><li style="list-style-type:disc">優雅</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80b1-9bd5-e5c9602ecec9"><li style="list-style-type:disc">溫暖</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-807e-b0d1-fcb84ec21927"><li style="list-style-type:disc">復古</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-809d-8263-eadb8aa3cd1a"><li style="list-style-type:disc">文藝</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-809c-a31c-e776f77f4374">適合：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80ef-8880-ebda356f6297">酒類、餐飲、出版、生活品牌、婚禮</blockquote><hr dir="auto" id="3e9ff76c-5e2e-80a6-85c0-da7aaaab2365"/><h2 class="" dir="auto" id="3e9ff76c-5e2e-8097-aebc-ee3c3db65817">Burgundy × Black</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-8031-a5de-cb12172ba9e0">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-808d-9ab1-f810d17a9151"><li style="list-style-type:disc">神秘</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8086-9046-eee7c363685a"><li style="list-style-type:disc">性感</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80d9-b711-d4277699e6e4"><li style="list-style-type:disc">強烈</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80b7-b39d-ce8f85414ad0"><li style="list-style-type:disc">高級</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80e7-b75e-e9f79c8af2e2">適合：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8045-b8ea-ee278c38fc2b">時尚、美妝、香氛</blockquote><hr dir="auto" id="3e9ff76c-5e2e-80a5-b180-cf09ca494633"/><h2 class="" dir="auto" id="3e9ff76c-5e2e-802f-b28f-c32ff67b1a4b">Burgundy × Gold</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-8078-94d5-cc47731a98ec">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8044-b009-ea174f5655f8"><li style="list-style-type:disc">奢華</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8081-99b6-f48411a1d5b2"><li style="list-style-type:disc">正式</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80bf-97f3-df66b412ae5b"><li style="list-style-type:disc">精品</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80fd-8a16-ec6d4945b23a">比較適合：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8095-9f3c-da0378aaadc2">Burgundy 大面積<p class="" dir="auto" id="3e9ff76c-5e2e-802a-a42e-ee8f21055ca5">Cream／Black 輔助</p><p class="" dir="auto" id="3e9ff76c-5e2e-8021-ad35-c5e989533126">Gold 少量點綴</p></blockquote><hr dir="auto" id="3e9ff76c-5e2e-8041-b5eb-eaf312e26cf5"/><h2 class="" dir="auto" id="3e9ff76c-5e2e-8063-b8db-c1a1734e0a22">Burgundy × Gray</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-806a-90b6-f19b7751071d">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8031-9bc6-eb33a0a35475"><li style="list-style-type:disc">現代</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-805e-9998-f25e2c1704aa"><li style="list-style-type:disc">冷靜</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8035-9b6b-f0926a837ef7"><li style="list-style-type:disc">理性</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-806f-b7bf-d11ba0d1838a">可以降低 Burgundy 原本比較復古、濃郁的感覺。</p><hr dir="auto" id="3e9ff76c-5e2e-8063-9afb-dea7d3b94828"/><h2 class="" dir="auto" id="3e9ff76c-5e2e-8064-aded-d8bd634c49d7">Burgundy × Dark Green</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-8028-b25b-e48440753dac">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8028-8cdc-e0fe9236a5b1"><li style="list-style-type:disc">復古</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80fd-99ec-cd9f0d3ec738"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8053-92f0-c8737be96baa"><li style="list-style-type:disc">沉穩</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8073-bb22-ffa53e141834"><li style="list-style-type:disc">秋冬</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-8079-a332-d590dbbb38f4">例如：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8077-88d5-dd1114926c3f">Burgundy ＋ Forest Green ＋ Cream</blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8055-ab4f-eec96bdb3baa">會形成很強烈的復古生活風格。</p><hr dir="auto" id="3e9ff76c-5e2e-80c6-bfd5-e8276c8d57e3"/><h2 class="" dir="auto" id="3e9ff76c-5e2e-8011-ab0f-e6db28851932">Burgundy × Dusty Pink</h2><h3 class="" dir="auto" id="3e9ff76c-5e2e-80c6-9246-e316186cba54">感覺</h3><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80c3-acc5-c3aa3a4cfabd"><li style="list-style-type:disc">浪漫</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80e4-b3b2-cbe1f4c13e2e"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-8028-98e2-f98a06881421"><li style="list-style-type:disc">時尚</li></ul><ul class="bulleted-list" dir="auto" id="3e9ff76c-5e2e-80db-88c0-e20c205bb8d5"><li style="list-style-type:disc">生活感</li></ul><p class="" dir="auto" id="3e9ff76c-5e2e-80d7-8ced-f6c9a4746c1a">利用深色 Burgundy 與低飽和粉色形成對比。</p><hr dir="auto" id="3e9ff76c-5e2e-80ed-ba68-c4add9894ac4"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-805d-bac6-f5c559dbe141">十八、Burgundy 的配色邏輯</h1><p class="" dir="auto" id="3e9ff76c-5e2e-8094-b3fb-c128bd241dfa">Burgundy 本身已經是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-802d-a8a9-d517006cd332"><strong>低明度＋高存在感</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-80f3-8ecc-e7d0510cfb77">因此不一定需要很多顏色。</p><p class="" dir="auto" id="3e9ff76c-5e2e-80d3-9c66-c4f3f3a2e1f3">可以建立：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80e6-b0f6-f5a847bbee9b"><strong>主色 → 輔助色 → 強調色</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-808d-acfc-d1d42ab8ccfd">例如：</p><pre class="code code-wrap" id="3e9ff76c-5e2e-80f4-aa9a-d6a20d6dae20"><code style="white-space:pre-wrap;word-break:break-all">Burgundy 60%
+Cream 35%
+Gold 5%</code></pre><p class="" dir="auto" id="3e9ff76c-5e2e-8091-9259-c4c82d3f7dfa">這不是固定規則，而是一種建立視覺層級的方法。</p><hr dir="auto" id="3e9ff76c-5e2e-8079-a2ea-f5491ae0cc6b"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-801d-860d-f5485a45ef63">十九、字體與色彩其實有相同的設計邏輯</h1><p class="" dir="auto" id="3e9ff76c-5e2e-80ff-9b66-e81914bcbfe7">這次從字體談到 Burgundy，看似是兩個完全不同的主題，但背後其實有共同的設計邏輯。</p><h2 class="" dir="auto" id="3e9ff76c-5e2e-80cd-bc62-cec5c9236631">字體</h2><pre class="code code-wrap" id="3e9ff76c-5e2e-803a-a29a-ffb041aa2479"><code style="white-space:pre-wrap;word-break:break-all">手寫
+↓
+像人的筆跡
+↓
+個人感
+↓
+親切、生活感</code></pre><h2 class="" dir="auto" id="3e9ff76c-5e2e-808b-b320-f1d176629e44">Burgundy</h2><pre class="code code-wrap" id="3e9ff76c-5e2e-8042-a58a-d5953f1a5dbd"><code style="white-space:pre-wrap;word-break:break-all">深紅紫
+↓
+聯想到紅酒
+↓
+勃根地葡萄酒文化
+↓
+歷史、品味、成熟
+↓
+高級／精緻的視覺聯想</code></pre><p class="" dir="auto" id="3e9ff76c-5e2e-8085-b31b-c3c104d494e5">兩者都是：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8022-88d4-c2d719d5c46d"><strong>視覺形式 → 聯想 → 情緒 → 品牌意義</strong></blockquote><hr dir="auto" id="3e9ff76c-5e2e-8066-aa32-cb6b51e78a01"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-8066-aaab-dfd346e19a9d">二十、目前最重要的視覺傳達觀念</h1><h3 class="" dir="auto" id="3e9ff76c-5e2e-808f-8587-d3f665dd7438">① 字體是一套視覺系統</h3><p class="" dir="auto" id="3e9ff76c-5e2e-807c-abb1-f9bf5014d005">不是單獨設計幾個漂亮的字，而是建立可以延伸到大量文字的規則。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-80f5-93e0-f37a7086d0eb">② 缺字反映中文字體的系統性</h3><p class="" dir="auto" id="3e9ff76c-5e2e-80a0-ab07-f3cd063c5217">中文字數量龐大，因此完整字庫需要大量時間與資源。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8065-8d42-cee4b1d3a671">③ 手寫字體是「個人特徵的系統化」</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8058-879c-e8bfc6733b2c">不是單純把手寫掃描進電腦，而是把：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-80c9-8e90-d11db7b0d50e"><strong>手寫的特徵 → 整理成可重複使用的視覺規則</strong></blockquote><h3 class="" dir="auto" id="3e9ff76c-5e2e-809c-868b-f18b914926a5">④ 色彩名稱不一定等於精確色值</h3><p class="" dir="auto" id="3e9ff76c-5e2e-8065-9e72-e186574d773a">Burgundy 原本是文化與物件產生的顏色概念，後來才被不同色彩系統轉換成具體色樣。</p><h3 class="" dir="auto" id="3e9ff76c-5e2e-8062-93c2-d6c670913f72">⑤ 色彩與字體都可以成為文化符號</h3><pre class="code code-wrap" id="3e9ff76c-5e2e-80f9-ae15-ec149558a4ff"><code style="white-space:pre-wrap;word-break:break-all">視覺形式
+↓
+文化／物件聯想
+↓
+情緒
+↓
+品牌意義</code></pre><hr dir="auto" id="3e9ff76c-5e2e-80d1-90d4-eae6fc9e38df"/><h1 class="" dir="auto" id="3e9ff76c-5e2e-80f0-9e4a-eb25de6d9359">二十一、兩個案例的共同視覺邏輯</h1><h2 class="" dir="auto" id="3e9ff76c-5e2e-809d-94e0-ca7eeac0dd80">辰宇落雁體</h2><pre class="code code-wrap" id="3e9ff76c-5e2e-80d1-aa4c-fef4059dc279"><code style="white-space:pre-wrap;word-break:break-all">個人書寫
+↓
+提取筆畫與結構特徵
+↓
+大量字形
+↓
+建立一致性
+↓
+形成字體
+↓
+成為視覺語言</code></pre><h2 class="" dir="auto" id="3e9ff76c-5e2e-800d-be18-cf0def156dd9">Burgundy</h2><pre class="code code-wrap" id="3e9ff76c-5e2e-80b8-a544-ef6a0ae77c80"><code style="white-space:pre-wrap;word-break:break-all">勃根地葡萄酒
+↓
+提取顏色特徵
+↓
+形成色彩概念
+↓
+命名 Burgundy
+↓
+色票／數值化
+↓
+成為視覺語言</code></pre><p class="" dir="auto" id="3e9ff76c-5e2e-80a1-975a-e4c0ad014621">兩者最後都在做同一件事情：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-807b-8bfc-d158f0f6194c"><strong>把原本存在於現實世界中的某種特徵，抽象化、系統化，再轉換成可以被設計使用的視覺符號。</strong></blockquote><p class="" dir="auto" id="3e9ff76c-5e2e-8026-be10-f6c94c922827">這也可以作為這次研究最核心的一句話：</p><blockquote class="" dir="auto" id="3e9ff76c-5e2e-8050-bf5b-c844c9de32c0"><strong>設計不是把「好看的東西」放在一起，而是把某種視覺特徵整理成一套可以被理解、複製與使用的語言。</strong></blockquote></div></article></main><nav class="worknav"><a href="work2.html">← 上一份作業</a><a href="work4.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

@@ -1,0 +1,816 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大茗品牌視覺分析 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 02 / DESIGN PORTFOLIO</p><h1>大茗品牌視覺分析</h1><article class="page sans" id="3e2ff76c-5e2e-80bb-83c9-d7f60ed76939"><header><h1 class="page-title" dir="auto"><strong>作業2｜與AI共學：台灣手搖飲料店視覺風格的設計思考</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="3e2ff76c-5e2e-8049-9c8b-d78e7703a160">
+</p><p class="" dir="auto" id="3e2ff76c-5e2e-806f-8068-c433f9d8000f">對話連結：<a href="https://chatgpt.com/share/6ab17286-30a4-83e9-b3c0-8b738391d81f">大茗視覺設計思考</a></p><p class="" dir="auto" id="3e2ff76c-5e2e-8029-9eb8-eadee2f51e50">共學心得：這次跟ai討論了大茗的明星產品以及品牌設計概念，也以我最喜歡他們的玉露奶青做進一步的討論，試圖從中找到品牌的關聯及背後意涵。我覺得這次使用ai共學的體驗跟上次差不多，很好的地方是就算我試圖從其他角度切入設計理念，它還是能很敏銳的提出背後不一定有實際的關聯性。而不好的地方則是每次給的資訊都有點太龐雜了，很像是把同一件事情用不同說法推砌而成，也許之後能試著在下prompt的時候讓ai更精簡內容，才不會讓回應太發散。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8054-8ba6-f122ecb00c20">現場實拍：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD2%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E5%8F%B0%E7%81%A3%E6%89%8B%E6%90%96%E9%A3%B2%E6%96%99%E5%BA%97%E8%A6%96%E8%A6%BA%E9%A2%A8%E6%A0%BC%E7%9A%84%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/IMG_4993.jpeg" dir="ltr" id="3e2ff76c-5e2e-8089-b895-ffc1e6132430"><a href="assets/work2/asset01.jpeg"><img loading="lazy" src="assets/work2/asset01.jpeg" style="width:528px"/></a></figure><p class="" dir="auto" id="3e2ff76c-5e2e-80d6-8485-fa3fd749a045">討論圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD2%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E5%8F%B0%E7%81%A3%E6%89%8B%E6%90%96%E9%A3%B2%E6%96%99%E5%BA%97%E8%A6%96%E8%A6%BA%E9%A2%A8%E6%A0%BC%E7%9A%84%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8822%E6%97%A5_%E4%B8%8A%E5%8D%8802_06_05.png" dir="ltr" id="3e2ff76c-5e2e-8088-acdc-f7ba7759d07b"><a href="assets/work2/asset02.png"><img loading="lazy" src="assets/work2/asset02.png" style="width:703.9921875px"/></a></figure><h1 class="" dir="auto" id="3e2ff76c-5e2e-8082-9793-c87d0d2b8af6">大茗本位製茶堂品牌分析</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-8064-aa2b-dfba98102984">——以視覺傳達設計角度探討茶文化、產品創新與品牌識別</h2><hr dir="auto" id="3e2ff76c-5e2e-802b-a6c8-c2d8a96a1ffb"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-80da-803b-f2cb02dd268d">一、研究核心問題</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8064-9a18-d94da569d890">大茗本位製茶堂是一個同時強調「茶文化」與「產品創新」的茶飲品牌。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8005-ab72-c4ead6050fde">一方面，品牌透過「大茗本位製茶堂」、「嚴選茗茶」及經營理念，傳達對茶葉品質、傳統製茶工藝與茶文化的重視；另一方面，品牌又透過酪梨奶蓋、奶茶、茶點、茶調酒及跨界聯名等產品與活動，將茶延伸至更多元的飲品與生活情境。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80dd-ad57-fe7e2ea6fcf7">因此，從視覺傳達設計的角度來看，值得探討的核心問題是：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80d6-a886-f2bcc49aeef7">大茗如何透過品牌命名、視覺符號、產品設計與行銷溝通，將「茶文化」這個較抽象的理念，轉化為消費者能夠辨識、記憶與聯想的品牌形象？</blockquote><hr dir="auto" id="3e2ff76c-5e2e-80fa-88a7-c2ee749fa875"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-806f-9562-cdabb92f27fb">二、品牌核心定位</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-8001-ba43-d35682cfaa97">2.1 傳統茶文化與現代產品創新的結合</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80ab-8a7e-fe28868e2958">根據大茗官方經營理念與品牌文字，可以整理出以下關鍵概念：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8035-9d23-e5ac47c8efe0"><li style="list-style-type:disc">茶葉品質</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804a-bce7-d05da6c530b1"><li style="list-style-type:disc">傳統製茶工藝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8063-83bb-e0d86db1acf7"><li style="list-style-type:disc">茶文化傳播與推廣</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ca-be5c-d834e69dac5d"><li style="list-style-type:disc">茶葉培訓與文化交流</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d9-84da-d9b93763a4b4"><li style="list-style-type:disc">消費者需求</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b5-8eec-ea23ea87a398"><li style="list-style-type:disc">多樣化產品研發</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8082-94ad-f86e589f3d01"><li style="list-style-type:disc">創新與改進</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80cb-b840-c0fae4af8cc6">大茗的品牌路線可以分成兩個主要方向。</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-80f1-ac19-e034bd54e457">A. 茶文化與品質路線</h3><p class="" dir="auto" id="3e2ff76c-5e2e-808c-bbfa-c910772423c8">茶葉品質</p><p class="" dir="auto" id="3e2ff76c-5e2e-80fb-a799-da161938946f">→ 製茶工藝</p><p class="" dir="auto" id="3e2ff76c-5e2e-803f-9fc8-d60cb7e8661f">→ 茶文化</p><p class="" dir="auto" id="3e2ff76c-5e2e-8068-910e-e5f515a50489">→ 茶葉培訓與推廣</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-80b7-aeb5-f3c6fbbafcaa">B. 產品創新與生活化路線</h3><p class="" dir="auto" id="3e2ff76c-5e2e-8027-818e-c45ca7cbc361">茶飲</p><p class="" dir="auto" id="3e2ff76c-5e2e-80f8-ba46-ddcc16f426ea">→ 酪梨奶蓋</p><p class="" dir="auto" id="3e2ff76c-5e2e-801b-b58b-ed26e3428582">→ 茶點、調酒等延伸產品</p><p class="" dir="auto" id="3e2ff76c-5e2e-80e2-a411-e4630dad242c">→ 跨界聯名與活動</p><p class="" dir="auto" id="3e2ff76c-5e2e-80a9-8c30-eac86fcb5496">兩條路線最後可以由品牌標語「不止於茶」串聯：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8007-aaee-c52a7a02fd54">以茶作為核心，延伸更多元的產品與消費體驗。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-800b-a099-e9fd04cf295a"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-807b-adbd-eb27eddf5469">2.2 品牌定位的可能特徵</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8072-af43-cfcea419b499">大茗的品牌定位並不是非常明確地聚焦於某一種茶樹品種、產地或製茶技術，而是將「茶」作為較上位的品牌概念。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8042-969d-d1d28de87040">因此，大茗的茶定位可以理解為：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80ee-bb1c-f2f6b1286c67">以茶文化與製茶理念作為品牌基礎，再透過多樣化的產品創新，拓展茶飲的可能性。</blockquote><p class="" dir="auto" id="3e2ff76c-5e2e-80df-b6ba-e81714090559">這種定位具有開放性，可以容納不同茶底與產品形式；但相對地，也可能使品牌的茶專業缺乏明確且容易辨識的差異化。</p><hr dir="auto" id="3e2ff76c-5e2e-80bc-b3a7-c2065c40bbf7"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-803a-9416-f9a403c427d6">三、品牌名稱與文字識別分析</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80a9-93ea-e5e2c4bbcfef">3.1 「大茗本位製茶堂」的語意結構</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8048-b97c-c2577c877c27">品牌名稱可以拆成三個部分：</p><table class="simple-table" dir="ltr" id="3e2ff76c-5e2e-808c-a186-d91381331991"><thead class="simple-table-header"><tr dir="ltr" id="3e2ff76c-5e2e-8059-bb2b-e2d364439267"><th class="simple-table-header-color simple-table-header" id="n@@q">名稱元素</th><th class="simple-table-header-color simple-table-header" id="=byU">可能傳達的意義</th><th class="simple-table-header-color simple-table-header" id="DQ&lt;&gt;">品牌與視覺效果</th></tr></thead><tbody><tr dir="ltr" id="3e2ff76c-5e2e-80fb-99a1-f9547fb42270"><td class="" id="n@@q">大茗</td><td class="" id="=byU">「茗」是茶的雅稱，具有品茶與茶品的語感</td><td class="" id="DQ&lt;&gt;">建立茶文化與品質聯想</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8060-88b3-d7a88cdca496"><td class="" id="n@@q">本位</td><td class="" id="=byU">強調以某項核心為中心</td><td class="" id="DQ&lt;&gt;">暗示茶是品牌的根本</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-800f-a6e4-e0586a099dc5"><td class="" id="n@@q">製茶堂</td><td class="" id="=byU">讓人聯想到製茶場所、工藝與專業</td><td class="" id="DQ&lt;&gt;">增加傳統、職人與茶文化的形象</td></tr></tbody></table><p class="" dir="auto" id="3e2ff76c-5e2e-80e4-a546-f0cadb0b3106">「茗」並不是一種特定茶類，也不代表某個固定的茶樹品種。</p><p class="" dir="auto" id="3e2ff76c-5e2e-804a-9ee0-d140b0c9508b">因此：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8008-9aaa-d603b2452661"><li style="list-style-type:disc">茗茶不等於某一種茶。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ee-8ee8-c0b772f6a131"><li style="list-style-type:disc">茗茶不等於烏龍茶。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d1-95bc-d8641bdd9fce"><li style="list-style-type:disc">茗茶不等於綠茶。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80bc-8cb8-d1918076d4e6"><li style="list-style-type:disc">「茗」比較偏向茶的雅稱與品牌語言。</li></ul><hr dir="auto" id="3e2ff76c-5e2e-80d8-8864-c3218c16b03b"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-80c2-9d29-e62b881380f6">3.2 「嚴選茗茶」的品牌語意</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80f7-87f5-eca1311c3505">「嚴選茗茶」主要是在傳達：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-806f-beed-d31a762b954e"><li style="list-style-type:disc">重視茶葉選擇</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b2-80bd-de94bfd3cc67"><li style="list-style-type:disc">強調茶品品質</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e3-a69d-d527b64a6390"><li style="list-style-type:disc">建立品茶與茶文化的聯想</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8031-a9f9-d8091b142e65"><li style="list-style-type:disc">使品牌語氣更具有精緻感與專業感</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-8007-a202-c7793d9eeadb">然而，「嚴選茗茶」本身並沒有直接說明：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80cf-b87b-ef7d0235cbf4"><li style="list-style-type:disc">使用哪一種茶樹品種</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a0-a237-c3d0f210a399"><li style="list-style-type:disc">茶葉來自哪個產區</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8047-afc2-c6abb149bc18"><li style="list-style-type:disc">採用什麼製茶工藝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f0-8d06-cc43eae1b40d"><li style="list-style-type:disc">與其他茶飲品牌相比有什麼具體差異</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80a6-9350-e6693ecebd7e">因此，「嚴選茗茶」比較接近一種品牌品質主張，而不是明確的茶種定位。</p><hr dir="auto" id="3e2ff76c-5e2e-8044-b103-c0e4dc379df1"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-802f-99d4-cb1c719b8a83">3.3 名稱帶來的品牌期待</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80f3-8f56-f66b2599fd68">「本位製茶堂」容易讓消費者期待品牌具備：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8015-8260-e43a8ef2155e"><li style="list-style-type:disc">明確的茶葉來源</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8026-8a1f-df50a51e539d"><li style="list-style-type:disc">特定茶種專業</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ab-99b9-d567e6450062"><li style="list-style-type:disc">可辨識的製茶工藝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f7-ba39-e7501c5c1f85"><li style="list-style-type:disc">茶葉品質的具體證據</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809d-b6b3-e4fa9f2506e2"><li style="list-style-type:disc">傳統茶文化知識</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80ff-93b6-e9ada20d70ac">但大茗目前較常以「茶文化」、「嚴選茗茶」及「傳統製茶工藝」等較上位的概念進行溝通。</p><p class="" dir="auto" id="3e2ff76c-5e2e-802b-850b-e86568e27994">因此，可以提出以下設計分析問題：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8040-b6bf-d295037acd06">品牌名稱所建立的「製茶專業」期待，是否有透過具體的茶葉資訊、製程敘事與視覺設計被充分呈現？</blockquote><p class="" dir="auto" id="3e2ff76c-5e2e-8023-b0c5-d4f594a0353f">這並不代表大茗沒有茶專業，而是指出品牌名稱與實際溝通內容之間值得進一步比較。</p><hr dir="auto" id="3e2ff76c-5e2e-806a-9dde-c0cddb2bafc7"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-801c-a146-f5634a96d3a0">四、大茗的茶文化定位</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-807d-8dfd-de96690018b3">4.1 茶定位為什麼可能顯得抽象？</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80bf-bca3-fc23ed0539e2">大茗的產品包含不同茶底，例如：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8008-95ee-da2776a70f09"><li style="list-style-type:disc">青茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f2-a465-d1bfb6b71076"><li style="list-style-type:disc">玉露青茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e6-99d8-d0cf7fcd7566"><li style="list-style-type:disc">桂花青茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8089-a8b0-fb826801954b"><li style="list-style-type:disc">炭燒青茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ff-ab5a-e499cf55a07c"><li style="list-style-type:disc">鐵觀音等</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-802b-b101-f512ffc74e9b">品牌也提到茶葉品質、傳統製茶工藝與茶文化推廣。</p><p class="" dir="auto" id="3e2ff76c-5e2e-802f-8f5f-e1a44b053020">然而，目前公開品牌溝通中，較少看到以下內容被明確塑造成品牌核心：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8063-85ce-f99dc76fbbdb"><li style="list-style-type:disc">某個主要茶樹品種</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8058-86a7-dde4994323a3"><li style="list-style-type:disc">某個固定茶葉產區</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8073-b1eb-cc04a2398661"><li style="list-style-type:disc">一套獨特且具體的製茶技術</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f4-901b-ef3ed7cfdb80"><li style="list-style-type:disc">某一種固定的茶葉風味標準</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f0-99dc-c539de81492c"><li style="list-style-type:disc">可被消費者直接辨識的茶葉專業符號</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80ff-b15e-c239db0a101f">因此，大茗的「茶」比較接近：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8058-90d5-f6fa493fe200">品牌母題（Brand Theme）或價值主張，而不是單一茶種定位。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-804c-be04-daea36bff7ec"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-803a-b5a2-cf3905c94729">4.2 品牌母題與產品差異化的區別</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-80e3-92bd-ea70cfd589f8">品牌母題</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f3-b080-ecc2e8e7815b"><li style="list-style-type:disc">茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a4-be90-d7ccdeb4bd24"><li style="list-style-type:disc">茶文化</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b1-82fc-c3460b5110dd"><li style="list-style-type:disc">製茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8050-a928-d485d032c9cf"><li style="list-style-type:disc">茶葉品質</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8052-8a32-ca9241db0d46"><li style="list-style-type:disc">傳統與傳承</li></ul><h3 class="" dir="auto" id="3e2ff76c-5e2e-807a-8544-e7dc8eb18848">產品差異化</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-801b-bb73-de3e55e83e60"><li style="list-style-type:disc">酪梨奶蓋</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8049-8fb0-c1aa6ad5714b"><li style="list-style-type:disc">玉露奶青</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ba-9f7e-d17695047097"><li style="list-style-type:disc">不同茶底的產品組合</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-800c-82ed-c642b48a7a27"><li style="list-style-type:disc">茶點</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ec-b62d-ead07abf8788"><li style="list-style-type:disc">茶調酒</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8051-b2db-e4c8582da235"><li style="list-style-type:disc">跨界聯名</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-802e-83c8-fcf6c38d96b1">因此，大茗可能不是透過某一種獨有茶種建立品牌，而是：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80d7-a6d7-f07682c290fe">以茶作為品牌核心，將茶重新組合、轉化並延伸成不同的產品與生活體驗。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-807e-918f-f4daa3d3e571"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-8024-9c40-f36b5a6cea6a">五、茶類知識與產品命名</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80c8-bf91-cc1b81c63408">5.1 綠茶、烏龍茶與紅茶的差異</h2><p class="" dir="auto" id="3e2ff76c-5e2e-801b-9c3a-f6d64b92342c">三者的差異主要來自茶葉氧化程度、製茶工藝、茶樹品種與產地等因素。</p><table class="simple-table" dir="ltr" id="3e2ff76c-5e2e-806a-b8b3-e65bf5e34f5c"><thead class="simple-table-header"><tr dir="ltr" id="3e2ff76c-5e2e-80d8-b11e-f42110525b2d"><th class="simple-table-header-color simple-table-header" id="zHPo">茶類</th><th class="simple-table-header-color simple-table-header" id="hZCp">常見製程特徵</th><th class="simple-table-header-color simple-table-header" id="|viu">常見風味</th><th class="simple-table-header-color simple-table-header" id="dH_r">搭配奶精後的可能風味</th></tr></thead><tbody><tr dir="ltr" id="3e2ff76c-5e2e-809e-8865-d992919f8e9f"><td class="" id="zHPo">綠茶</td><td class="" id="hZCp">氧化程度低，通常較早殺青</td><td class="" id="|viu">清新、鮮爽、植物感</td><td class="" id="dH_r">淡雅、清爽，但茶味可能被奶香遮蓋</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8000-b5cf-c09eea34b0bd"><td class="" id="zHPo">烏龍茶／青茶</td><td class="" id="hZCp">部分氧化，程度依茶種與製程而異</td><td class="" id="|viu">花香、果香、茶韻、焙火香</td><td class="" id="dH_r">可清香柔和，也可濃厚醇潤</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8094-bf18-c6713b81b72c"><td class="" id="zHPo">紅茶</td><td class="" id="hZCp">通常經較充分氧化</td><td class="" id="|viu">麥芽、熟果、蜂蜜、醇厚感</td><td class="" id="dH_r">茶味較明顯，常呈現經典濃郁奶茶風味</td></tr></tbody></table><p class="" dir="auto" id="3e2ff76c-5e2e-80c8-9eb9-d65e31ce50c5">以上為常見風味方向，並不代表每一款茶都具有相同的特徵。</p><hr dir="auto" id="3e2ff76c-5e2e-8087-a0a0-d84f1f17d6d0"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-801d-8ed8-fe5a19a3510e">5.2 青茶不等於綠茶</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80ca-9afa-f598e9eb5d5d">在台灣手搖飲市場的語境中，「青茶」通常與烏龍茶類有關，但不能只憑商品名稱，就確定茶葉的具體品種與製程。</p><p class="" dir="auto" id="3e2ff76c-5e2e-808f-b5a3-fab9b45566cb">簡單來說：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c1-bcca-cbe11300a670"><li style="list-style-type:disc">綠茶：通常是不發酵茶。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-802e-aeaf-c1e3cae173ee"><li style="list-style-type:disc">青茶／烏龍茶：通常是部分發酵茶。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8057-bdca-dd8bd517b40b"><li style="list-style-type:disc">紅茶：通常是較充分氧化的茶類。</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-804d-8800-ee513492c0cb">部分低氧化程度的烏龍茶，在風味上可能接近綠茶，但茶類分類與製程仍然不同。</p><hr dir="auto" id="3e2ff76c-5e2e-80b5-b150-fbb61c181840"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8043-b8d5-c4468a6e624d">5.3 大茗「玉露青茶」的分析</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8072-ae91-e2f247fdfd8e">大茗產品名稱中的「玉露青茶」，目前可以從以下方向理解：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e0-ad37-d608aeee69bc"><li style="list-style-type:disc">「青茶」可能與台灣飲品市場常見的青茶／烏龍茶語境有關。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f1-a8a7-cc9692cf21d5"><li style="list-style-type:disc">目前不能僅憑名稱確認具體茶樹品種。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e0-9e89-eed68305e444"><li style="list-style-type:disc">不能因為名稱有「玉露」，就直接認定它使用日本傳統玉露。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8082-b676-f941ceb540a9"><li style="list-style-type:disc">是否採用遮光栽培、哪種製茶方式，以及實際茶底規格，需要品牌資料進一步確認。</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-803c-a35b-d764a4abe39b">日本傳統玉露通常與遮光栽培及特定製茶工藝相關，是一種茶類，而不是單一茶樹品種。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80a6-8666-cb4fa5aa8408">因此，報告中可以採用以下表述：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-806f-acec-fecfa08a7f7a">大茗玉露奶青所使用的「玉露青茶」可能與台灣常見的青茶或烏龍茶類相關，但目前公開資料尚不足以確認其具體茶樹品種與製茶工藝，也不能直接將其等同於日本傳統玉露。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-800c-abc8-c57d3a6d5516"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80df-a805-e7e0dc2138b5">六、奶蓋的產品與視覺意義</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80ba-ab06-f375d952ba1e">6.1 奶蓋是什麼？</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8054-8497-ff890179bdfa">奶蓋是加在茶飲上方的一層奶泡或奶霜，通常具有：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8089-976f-cd7dc4226c74"><li style="list-style-type:disc">奶香</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8030-b438-c2b9dcf376b5"><li style="list-style-type:disc">鹹甜味</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b0-8bb2-dd7fdf4bcce6"><li style="list-style-type:disc">濃稠度</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8074-a87a-d92c62e2da30"><li style="list-style-type:disc">滑順感</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8059-8d1e-e270d0b6a923"><li style="list-style-type:disc">一定的厚度與空氣感</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-803d-8c04-d685c368daee">奶蓋與奶茶的主要差異在於：</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-803d-b7bf-e912f3ec34bd">奶茶</h3><p class="" dir="auto" id="3e2ff76c-5e2e-809a-ac33-d148dacda356">茶與奶類成分直接混合，整杯呈現較一致的奶茶風味。</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-80f5-b98a-c9dd21979296">奶蓋茶</h3><p class="" dir="auto" id="3e2ff76c-5e2e-80f6-8835-d4269ea828eb">茶飲與上方奶蓋形成上下層次，飲用時會同時感受到：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a2-b0d7-eea794868ecc"><li style="list-style-type:disc">奶蓋的濃郁與滑順</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804f-9427-e611eb45709e"><li style="list-style-type:disc">茶飲的清爽與茶韻</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80e5-b563-c14646265146">奶蓋的特色不只是增加奶味，而是製造味覺與口感的對比。</p><hr dir="auto" id="3e2ff76c-5e2e-8066-a8d5-c4678b546fbc"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-804c-8deb-fa8b23a881a2">6.2 奶蓋的味覺對比</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8051-ad0b-ee4786709ca1">奶蓋飲品常見的風味對比包括：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8073-9206-e641794feab8"><li style="list-style-type:disc">清爽 × 濃郁</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80fe-a899-ddb49b4f5946"><li style="list-style-type:disc">苦澀 × 鹹甜</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8005-ab31-cc35363b3918"><li style="list-style-type:disc">茶香 × 奶香</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ca-afec-fea42d1c48cc"><li style="list-style-type:disc">液體 × 奶霜</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a0-8356-db50358f3635"><li style="list-style-type:disc">輕盈 × 厚實</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-804a-8bbb-cb5a25421680">因此，奶蓋可以被視為一種產品體驗設計，而不只是單純的配料。</p><hr dir="auto" id="3e2ff76c-5e2e-80c3-82cd-f3c94b00e7cb"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-80b9-b866-c79d25509dde">6.3 奶蓋的視覺語言</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80cd-a1fe-e5ec3de51c86">奶蓋的產品特徵可以轉化為以下視覺元素：</p><table class="simple-table" dir="ltr" id="3e2ff76c-5e2e-8071-9462-e6274a662b6c"><thead class="simple-table-header"><tr dir="ltr" id="3e2ff76c-5e2e-80c0-9266-c960ed26835a"><th class="simple-table-header-color simple-table-header" id="P;Sx">產品特徵</th><th class="simple-table-header-color simple-table-header" id="Ki]~">可轉化的視覺語言</th></tr></thead><tbody><tr dir="ltr" id="3e2ff76c-5e2e-806c-936b-ec4666c6f795"><td class="" id="P;Sx">上下分層</td><td class="" id="Ki]~">畫面分區、上下色塊、層次構圖</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-801d-9470-e03ac588d98c"><td class="" id="P;Sx">奶霜厚度</td><td class="" id="Ki]~">柔軟曲線、圓潤輪廓、立體陰影</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8000-b25a-d1fd869a52b3"><td class="" id="P;Sx">滑順口感</td><td class="" id="Ki]~">流動線條、柔和漸層、細膩材質</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8078-9e9f-e083a25d6e92"><td class="" id="P;Sx">茶與奶的對比</td><td class="" id="Ki]~">深淺色彩對比、透明度與材質差異</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8031-8cba-c7ffecc9a373"><td class="" id="P;Sx">奶蓋覆蓋茶湯</td><td class="" id="Ki]~">覆蓋、堆疊與包覆的構圖概念</td></tr></tbody></table><p class="" dir="auto" id="3e2ff76c-5e2e-80d5-9c10-cbe63fe98949">這些元素可以應用於：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8088-885e-da2fcfdb3262"><li style="list-style-type:disc">包裝設計</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8023-974c-dd6ec7bd67f4"><li style="list-style-type:disc">海報</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8034-8fca-efc1978e2c22"><li style="list-style-type:disc">社群宣傳</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b9-9757-ebe434d5f0ce"><li style="list-style-type:disc">產品攝影</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-807b-a0d2-c9ee202720b4"><li style="list-style-type:disc">動態影像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-800c-9dfc-e8b668358b97"><li style="list-style-type:disc">門市視覺</li></ul><hr dir="auto" id="3e2ff76c-5e2e-80e2-83e3-d7576689f6ce"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-8016-b2ee-d03c3ded76fa">七、酪梨奶蓋：大茗的產品差異化</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80a3-9f81-f322dc238fd8">7.1 「全球首創」是品牌主張</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8080-bd84-fa67d8d38982">大茗官方以「全球首創酪梨奶蓋」作為品牌產品溝通內容。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8000-ac84-cceacb185d84">分析時應區分：</p><table class="simple-table" dir="ltr" id="3e2ff76c-5e2e-80d1-881b-ddc96a0f3109"><thead class="simple-table-header"><tr dir="ltr" id="3e2ff76c-5e2e-80e5-b449-dd90ea6d0782"><th class="simple-table-header-color simple-table-header" id="n^nY">說法</th><th class="simple-table-header-color simple-table-header" id="PA_=">研究上的處理方式</th></tr></thead><tbody><tr dir="ltr" id="3e2ff76c-5e2e-80da-8948-c1598333dd85"><td class="" id="n^nY">大茗官方主張全球首創酪梨奶蓋</td><td class="" id="PA_=">可以作為品牌主張記錄</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80df-bd43-fc3593e9de31"><td class="" id="n^nY">大茗確實是全世界第一個發明酪梨奶蓋的品牌</td><td class="" id="PA_=">需要完整的歷史與市場資料證明</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80a1-a84a-fcb8891c512d"><td class="" id="n^nY">酪梨奶蓋是大茗的重要產品識別</td><td class="" id="PA_=">可從官方溝通與產品延伸進行分析</td></tr></tbody></table><p class="" dir="auto" id="3e2ff76c-5e2e-8077-8d32-c8f860ec32d6">較嚴謹的說法是：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-802e-9fda-fbe51627a84d">大茗官方將酪梨奶蓋定位為「全球首創」的創新飲品，並透過酪梨奶蓋系列建立品牌產品辨識度。至於其是否具有全球市場上的絕對首創性，仍須進一步確認相關歷史與市場證據。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-8013-9dfc-ec9003dbeef3"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8045-bd84-ea813d8e6518">7.2 大茗的創新不一定在奶蓋本身</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8010-8eaa-ce6ebaee1943">奶蓋本身已是手搖飲市場中常見的產品形式。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80dc-bdc6-c2af06da862e">因此，大茗值得研究的不是它是否創造了「奶蓋」這個概念，而是如何將以下元素結合：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8052-a2ee-dc21c3d99f26">茶＋奶蓋＋酪梨</blockquote><p class="" dir="auto" id="3e2ff76c-5e2e-80af-b479-d8a8f627dd05">形成：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-801e-8c16-cb206a088451">酪梨奶蓋</blockquote><p class="" dir="auto" id="3e2ff76c-5e2e-8042-a279-d8ed87448d24">這種產品創新可以理解為：</p><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-808d-b3d6-c313d7c87066" start="1" type="1"><li>使用市場中已存在的茶飲。</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80d6-8e47-df7feb6ba162" start="2" type="1"><li>結合已存在的奶蓋形式。</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80a9-95f1-cdc5e444d842" start="3" type="1"><li>加入具有辨識度的酪梨元素。</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80f6-92d8-e8328d4fd952" start="4" type="1"><li>透過持續的產品與視覺溝通，建立品牌聯想。</li></ol><p class="" dir="auto" id="3e2ff76c-5e2e-8070-93be-ec23b8c1de2b">因此，大茗的產品差異化可能建立在：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80ff-90bc-cfa6652b44a9">「酪梨＋奶蓋＋茶」的產品組合，以及品牌如何將此組合轉化為消費者記憶。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-8035-87cb-f4984799ab23"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80f1-a3ff-c676ba23fc4d">八、酪梨作為品牌視覺資產</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80df-a6ba-fcdea3fc47dd">8.1 從產品元素到品牌符號</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8099-ac8c-d0d3aed0e201">酪梨在大茗的品牌中，可能不只是飲品配方，也可能逐漸成為品牌視覺資產。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8081-9ec8-fc48465602fe">其轉化過程可以整理為：</p><p class="" dir="auto" id="3e2ff76c-5e2e-80b6-b160-f98b8bb7a78c">產品層</p><p class="" dir="auto" id="3e2ff76c-5e2e-8030-8ed4-f481a6c2192f">→ 酪梨奶蓋作為特色飲品</p><p class="" dir="auto" id="3e2ff76c-5e2e-80e6-961f-d3149324ee4b">符號層</p><p class="" dir="auto" id="3e2ff76c-5e2e-8020-8401-e7b7f14f9da0">→ 酪梨圖像、色彩、插畫與視覺元素</p><p class="" dir="auto" id="3e2ff76c-5e2e-8099-9a15-c45d1453a94b">識別層</p><p class="" dir="auto" id="3e2ff76c-5e2e-803f-a9f8-defea55cfe87">→ 酪梨與大茗品牌建立固定聯想</p><p class="" dir="auto" id="3e2ff76c-5e2e-8086-96f0-e82cca16d4c9">延伸層</p><p class="" dir="auto" id="3e2ff76c-5e2e-80b8-9a94-c4a4a8a41345">→ 酪梨元素應用於周邊、聯名、活動與不同媒介</p><p class="" dir="auto" id="3e2ff76c-5e2e-8079-b802-cb5b33c4e39a">這是一條可能的品牌資產化路徑，但是否已形成穩定的消費者聯想，仍需要透過訪談、問卷或品牌辨識測試確認。</p><hr dir="auto" id="3e2ff76c-5e2e-8066-bf5b-f6f0d55efe9d"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8042-83f2-c49d1a018760">8.2 酪梨的視覺特質</h2><p class="" dir="auto" id="3e2ff76c-5e2e-804a-bf39-e58e4d38d4dd">酪梨本身具備容易轉化為視覺符號的特徵：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f1-98fd-f738c01cb7f8"><li style="list-style-type:disc">形狀：橢圓或水滴狀外輪廓</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d5-a20e-da3ea0db6d34"><li style="list-style-type:disc">色彩：綠色外皮、淺綠果肉與深色果核</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8085-ac99-fbc35cdb13dd"><li style="list-style-type:disc">質感：外皮粗糙與果肉柔滑的對比</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80db-b643-c7b84c297e9d"><li style="list-style-type:disc">聯想：水果、自然、奶油感、創意飲品與年輕化產品</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-8055-a2bb-ff80cf2ca3b8">可以觀察大茗是否將這些特徵發展成一致的：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809d-aefd-fd14f4e6d15c"><li style="list-style-type:disc">Logo 或圖像符號</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80cc-ab0d-fb93ab9254ef"><li style="list-style-type:disc">插畫風格</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b5-80ff-ffdfe65e4e30"><li style="list-style-type:disc">色彩系統</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8088-9697-caf9ea9876f4"><li style="list-style-type:disc">杯套與包裝設計</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-806d-b6af-e2fc9e90c636"><li style="list-style-type:disc">聯名視覺</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c1-9374-c0fecd028572"><li style="list-style-type:disc">社群內容</li></ul><hr dir="auto" id="3e2ff76c-5e2e-806a-8a83-c6a206143122"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80f8-bce1-f2de808e4041">九、品牌視覺識別分析</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-8006-a04c-e93d8dfd75b4">9.1 視覺識別不只是 Logo</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80dd-ab49-f35e1c1c16f0">品牌識別可以拆分為以下幾個層面：</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-8061-b4f1-c08eee5678a5">文字識別</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8084-b03d-d029e9704ae6"><li style="list-style-type:disc">品牌名稱</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80aa-9f64-e4a7f4253335"><li style="list-style-type:disc">標語</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c9-bcee-fa3a97b81de1"><li style="list-style-type:disc">產品命名</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f1-87f8-f13f5263cc7b"><li style="list-style-type:disc">品牌語氣</li></ul><h3 class="" dir="auto" id="3e2ff76c-5e2e-8043-8a0b-ef3eb4b2831d">圖像與符號</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-808e-8ce6-f00b74385b0b"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f6-8b78-ef73f976be4e"><li style="list-style-type:disc">酪梨圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-805a-8a52-c6e20c956873"><li style="list-style-type:disc">茶葉圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8079-a181-d988246f6b0f"><li style="list-style-type:disc">奶蓋與產品符號</li></ul><h3 class="" dir="auto" id="3e2ff76c-5e2e-8015-9032-fe8b57e1f2fa">色彩系統</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804e-a481-c01a51805b91"><li style="list-style-type:disc">品牌主色</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8032-a70f-fba8bbe7cfd3"><li style="list-style-type:disc">茶色</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804a-83b8-d48d24bfca20"><li style="list-style-type:disc">酪梨綠</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d1-a877-ecfaa3c29443"><li style="list-style-type:disc">不同產品線的色彩區隔</li></ul><h3 class="" dir="auto" id="3e2ff76c-5e2e-80cf-95ec-eaac83b6eae8">產品與包裝</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8007-9caf-d8ec7a0956cb"><li style="list-style-type:disc">杯身</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80df-8cf4-c80960bb9415"><li style="list-style-type:disc">杯套</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80bd-8b80-ce69fa994919"><li style="list-style-type:disc">封膜</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8042-9032-e94ecf81cf02"><li style="list-style-type:disc">飲品分層</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804a-96fa-c9be251d1006"><li style="list-style-type:disc">產品外觀</li></ul><h3 class="" dir="auto" id="3e2ff76c-5e2e-803e-8e40-f84f8a10e54f">行銷與跨媒介應用</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8006-9183-f1adecdb2672"><li style="list-style-type:disc">社群貼文</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8013-88e6-f9b923bc7974"><li style="list-style-type:disc">聯名活動</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-802c-811f-d150f9bafdf8"><li style="list-style-type:disc">周邊商品</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804e-85da-fc6a7497157d"><li style="list-style-type:disc">門市設計</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f3-b273-f84535018584"><li style="list-style-type:disc">線上宣傳</li></ul><hr dir="auto" id="3e2ff76c-5e2e-80b5-960d-df8995a5b623"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8011-87bb-e54e409a016c">9.2 大茗可能的識別層次</h2><table class="simple-table" dir="ltr" id="3e2ff76c-5e2e-80e5-ab80-ffa7d4e201d3"><thead class="simple-table-header"><tr dir="ltr" id="3e2ff76c-5e2e-8053-961f-d5a4ccb52e3f"><th class="simple-table-header-color simple-table-header" id="~qHq">層次</th><th class="simple-table-header-color simple-table-header" id="J:aD">可能使用的元素</th><th class="simple-table-header-color simple-table-header" id="nWKC">設計分析重點</th></tr></thead><tbody><tr dir="ltr" id="3e2ff76c-5e2e-8054-ad2e-dafff9a3f55e"><td class="" id="~qHq">核心品牌</td><td class="" id="J:aD">大茗、製茶堂、茶文化</td><td class="" id="nWKC">是否傳達專業、傳統與品質</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80a3-b2af-f0022686767f"><td class="" id="~qHq">產品品牌</td><td class="" id="J:aD">酪梨奶蓋、玉露奶青</td><td class="" id="nWKC">是否具備明確產品記憶點</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80a4-a000-cbd62d44b33e"><td class="" id="~qHq">圖像資產</td><td class="" id="J:aD">酪梨、茶葉等</td><td class="" id="nWKC">是否形成可重複使用的符號</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80a5-b8ba-d1d3f7acc6e8"><td class="" id="~qHq">產品包裝</td><td class="" id="J:aD">杯身、杯套、封膜</td><td class="" id="nWKC">是否使品牌與產品特色一致</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-80a6-adb5-f809edae2ed6"><td class="" id="~qHq">聯名視覺</td><td class="" id="J:aD">美妝、甜點、酒類、時尚</td><td class="" id="nWKC">品牌核心是否能在合作中被保留</td></tr><tr dir="ltr" id="3e2ff76c-5e2e-8004-ad31-eaa82c0eb104"><td class="" id="~qHq">整體識別</td><td class="" id="J:aD">色彩、字體、版面與語氣</td><td class="" id="nWKC">不同產品之間是否具有一致性</td></tr></tbody></table><p class="" dir="auto" id="3e2ff76c-5e2e-805c-bba0-edec457c243d">以上是可用於研究的分析架構，不代表每個項目都已證實具有完整且一致的設計系統。</p><hr dir="auto" id="3e2ff76c-5e2e-805d-88c2-d79f38934b10"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80e9-96bf-ea2bda70e992">十、品牌理念與消費者印象的差異</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-8022-bfbd-d2aa5d3cab0f">10.1 品牌自我敘述</h2><p class="" dir="auto" id="3e2ff76c-5e2e-806e-9089-feb3b5acb54b">大茗官方強調：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8009-8dd9-e14f1890f4bc"><li style="list-style-type:disc">嚴選茗茶</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c6-b6d0-cb27d16b027e"><li style="list-style-type:disc">茶葉品質</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8084-9f8a-dada9f33dc95"><li style="list-style-type:disc">傳統製茶工藝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8047-89ff-f2141a297da2"><li style="list-style-type:disc">茶文化傳承與推廣</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c0-b2db-c981b2032b34"><li style="list-style-type:disc">茶葉培訓與交流</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-804d-8b4f-d7dbad2c22fe"><li style="list-style-type:disc">產品創新</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b7-a5f6-f85ab50d8c62"><li style="list-style-type:disc">不止於茶</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-8079-a882-e0c3777e6b0c">這些內容構成品牌希望傳達的價值。</p><hr dir="auto" id="3e2ff76c-5e2e-8060-b1e0-e07da30ce7c1"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8088-bb34-d6475d2e3cd6">10.2 消費者可能接觸到的品牌印象</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80fb-a00c-c2f9ae58868a">消費者實際接觸品牌時，可能先注意到：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80aa-9fcf-c443c3ef6eef"><li style="list-style-type:disc">酪梨奶蓋</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80b6-a710-ff19a77180dc"><li style="list-style-type:disc">特色奶蓋飲品</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-802a-bc8e-e13fd2fccb82"><li style="list-style-type:disc">玉露奶青</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8094-a0ee-f7e26e51e9b5"><li style="list-style-type:disc">酪梨圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80c6-84bc-edf182092edc"><li style="list-style-type:disc">跨界聯名</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8032-8f93-c279e38028c5"><li style="list-style-type:disc">特色口味</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-800f-9441-c5e6941f2931"><li style="list-style-type:disc">活動與產品體驗</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80c9-90ff-dc3222d8c6d9">但這些只是待驗證的研究假設，不能直接視為所有消費者的共同印象。</p><hr dir="auto" id="3e2ff76c-5e2e-80d3-b54b-cbe0668bb442"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8033-97e9-cb0b37393425">10.3 品牌自我定位與消費者印象的對比</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-8081-aa20-ce20f030a11a">品牌想傳達的內容</h3><p class="" dir="auto" id="3e2ff76c-5e2e-80e9-90d5-c065305159dd">茶文化、茶葉品質、製茶工藝與產品創新。</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-8076-b328-efbf9be40303">消費者實際接觸的媒介</h3><p class="" dir="auto" id="3e2ff76c-5e2e-8028-992a-fb975c7cc01b">產品名稱、門市、杯身、社群貼文、聯名活動與飲用體驗。</p><h3 class="" dir="auto" id="3e2ff76c-5e2e-800a-b6be-d1592553dc94">可能形成的品牌印象</h3><p class="" dir="auto" id="3e2ff76c-5e2e-8043-a2d3-edbfe8e84236">茶飲品牌、酪梨奶蓋、特色風味或跨界創新。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80fd-aa90-fb03edc0c1c3">因此，可以提出以下核心研究問題：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80c2-b6d5-d3abaa2fa6b7">大茗希望透過「茶文化」建立品牌深度，但消費者是否主要透過酪梨奶蓋等產品記住品牌？這兩種印象是互相支持，還是存在溝通落差？</blockquote><hr dir="auto" id="3e2ff76c-5e2e-801a-82ba-f7e35f52171e"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80f2-8bf7-c2be58e10cd2">十一、品牌理念到視覺傳達的完整邏輯</h1><p class="" dir="auto" id="3e2ff76c-5e2e-805c-bf77-df08dff59c86">大茗的品牌傳達架構可以整理如下：</p><p class="" dir="auto" id="3e2ff76c-5e2e-8057-84af-c368f716aee4">品牌理念</p><p class="" dir="auto" id="3e2ff76c-5e2e-8052-9b95-f2eaa33f2e5c">→ 茶文化、茶葉品質、傳統製茶工藝</p><p class="" dir="auto" id="3e2ff76c-5e2e-802e-a3b4-d486987345e6">品牌文字</p><p class="" dir="auto" id="3e2ff76c-5e2e-8016-9971-d6275a7cd53a">→ 大茗本位製茶堂、嚴選茗茶、不止於茶</p><p class="" dir="auto" id="3e2ff76c-5e2e-804c-a07e-e4b6f6c238b3">產品策略</p><p class="" dir="auto" id="3e2ff76c-5e2e-80a6-9520-c0b15bdec8d4">→ 不同茶底、奶蓋、酪梨奶蓋、茶點與跨界產品</p><p class="" dir="auto" id="3e2ff76c-5e2e-8038-bfbc-fc6a99e88556">視覺與體驗</p><p class="" dir="auto" id="3e2ff76c-5e2e-8076-89b1-c2c6cba07a14">→ Logo、酪梨符號、包裝、社群、聯名與門市</p><p class="" dir="auto" id="3e2ff76c-5e2e-8004-8b9c-caca05cd6183">品牌認知</p><p class="" dir="auto" id="3e2ff76c-5e2e-80e2-807a-edc28de331f2">→ 消費者如何理解「大茗」與它的特色</p><p class="" dir="auto" id="3e2ff76c-5e2e-8083-b375-f1b3e66b3d41">這個架構可以協助分析每個設計元素在品牌溝通中扮演的角色，而不只是描述 Logo 或產品外觀。</p><hr dir="auto" id="3e2ff76c-5e2e-80c0-871a-c73ef5497a26"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-802a-a7d0-e84886830fd7">十二、視覺傳達設計的主要研究面向</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80d3-b159-db3cc903fbb0">12.1 品牌識別的明確性</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-80b7-b2fb-ed2e52965a59">研究問題</h3><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80d1-9457-cfdaae024c36">大茗的品牌名稱與茶文化語言，是否能讓消費者清楚理解其核心特色？</blockquote><h3 class="" dir="auto" id="3e2ff76c-5e2e-8067-947b-dcf0a3bb2374">可觀察項目</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8091-931f-f73d36772447"><li style="list-style-type:disc">「本位製茶堂」是否傳達茶專業？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809e-8e46-f1b396c32a96"><li style="list-style-type:disc">「嚴選茗茶」是否有具體品質證據或茶葉資訊支持？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80fd-8a9f-c4a62e314205"><li style="list-style-type:disc">品牌是否有容易辨認的茶種、產地或製程符號？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-802f-83fe-c4d8764da75d"><li style="list-style-type:disc">消費者是否能區分大茗與其他茶飲品牌？</li></ul><hr dir="auto" id="3e2ff76c-5e2e-801f-ad88-fde641c9e0ad"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8052-a878-f0636aac9259">12.2 產品符號如何轉化為品牌資產</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-801f-844e-e7bc17817ed9">研究問題</h3><blockquote class="" dir="auto" id="3e2ff76c-5e2e-803a-8ad4-fb523d0bf5c4">酪梨奶蓋如何從單一產品，轉化為可延伸的品牌視覺符號？</blockquote><h3 class="" dir="auto" id="3e2ff76c-5e2e-803c-89d1-d31ce607aa43">可觀察項目</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8030-a0ef-de2895cffec3"><li style="list-style-type:disc">酪梨圖像是否具有固定造型？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8000-b085-cab76f50294f"><li style="list-style-type:disc">色彩與插畫是否一致？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80dc-ae97-c4e462114bba"><li style="list-style-type:disc">酪梨是否出現在杯身、杯套、社群與聯名中？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-802f-a7d5-c139e9115358"><li style="list-style-type:disc">消費者是否能將酪梨圖像與大茗連結？</li></ul><hr dir="auto" id="3e2ff76c-5e2e-8063-b767-c97a054899cd"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-804e-81d4-e13e089bb731">12.3 傳統與創新的視覺平衡</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-80e3-914c-d565c448d7d3">研究問題</h3><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8085-8799-d04ab561e519">大茗如何在茶文化的傳統感與創新飲品的現代感之間取得平衡？</blockquote><h3 class="" dir="auto" id="3e2ff76c-5e2e-804c-97a3-e992998d91fd">可觀察項目</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8095-a713-c0fe03790649"><li style="list-style-type:disc">品牌字體與 Logo 偏向傳統還是現代？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8036-8710-d5a6416b1199"><li style="list-style-type:disc">茶葉、茶具等元素如何與酪梨、奶蓋等元素並置？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8031-9675-f4cfcb7ce005"><li style="list-style-type:disc">聯名設計是否保留品牌核心識別？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e2-93f3-c0a4dadb6c1c"><li style="list-style-type:disc">創新產品是否仍能被理解為「茶」的延伸？</li></ul><hr dir="auto" id="3e2ff76c-5e2e-807c-baf8-fb6aa0d73552"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-809a-8a43-f7ccb8de837b">12.4 品牌主張與實際溝通的落差</h2><h3 class="" dir="auto" id="3e2ff76c-5e2e-8011-a451-ed70089c4490">研究問題</h3><blockquote class="" dir="auto" id="3e2ff76c-5e2e-808f-a4b6-faa37399528d">「茶文化推廣」是否透過具體的設計與活動被消費者看見？</blockquote><h3 class="" dir="auto" id="3e2ff76c-5e2e-8025-9aee-dbda1611f17a">可觀察項目</h3><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80df-905b-d88b7a9faeaa"><li style="list-style-type:disc">是否有茶葉產地與製程資訊？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8041-8354-fb9d0fdc42ca"><li style="list-style-type:disc">是否有茶葉品鑑、茶文化教育或交流活動的公開紀錄？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e1-a528-dbe6f70c151f"><li style="list-style-type:disc">茶文化內容是否出現在包裝與社群？</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8084-ae8f-c6804c35c1aa"><li style="list-style-type:disc">品牌是否只在文字理念中提到茶文化，還是有轉化成可體驗的內容？</li></ul><hr dir="auto" id="3e2ff76c-5e2e-80bb-b728-e9c128fabcfa"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80b0-9d70-df5fcc632a77">十三、研究方法建議</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-80b6-89d5-f91f1a68746f">13.1 品牌內容分析</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80f6-8bb3-ea8b7226c587">蒐集以下資料：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809a-bfe8-c9cfa5be33c7"><li style="list-style-type:disc">官方網站</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-805f-8a1d-d2265d5e0ff0"><li style="list-style-type:disc">官方社群</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80cf-90e2-f66358bcfc63"><li style="list-style-type:disc">杯套與包裝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-803c-af5b-fcc0b35f2b65"><li style="list-style-type:disc">產品照片</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8051-bd49-d3e67910b90a"><li style="list-style-type:disc">聯名主視覺</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80ef-8214-e2664045c979"><li style="list-style-type:disc">品牌宣傳文案</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-8005-883e-e9423c8b6727">分析品牌反覆使用的：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8001-927e-cf37f7c41353"><li style="list-style-type:disc">文字</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8006-9627-d235705d799b"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-806d-88ad-dcb56ca16771"><li style="list-style-type:disc">圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a8-8dae-c1bf68b205e2"><li style="list-style-type:disc">版面</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8020-ab51-c5f17e4cc779"><li style="list-style-type:disc">產品敘事</li></ul><hr dir="auto" id="3e2ff76c-5e2e-8072-b2b2-c5b9eb3053a3"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8077-9cb5-d7d4bedab734">13.2 視覺元素歸納</h2><p class="" dir="auto" id="3e2ff76c-5e2e-80cd-aa62-e9b4e06d27c7">比較不同媒介中的：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-801e-a1e2-f5c82434c95f"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8092-8971-eae40b8c8ee3"><li style="list-style-type:disc">酪梨圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e5-9e05-f2d0e513ff7e"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-803a-8cf9-d8b4597efaff"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809d-b078-c550c0c05505"><li style="list-style-type:disc">構圖</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8093-a68e-d10b075091e2"><li style="list-style-type:disc">插畫風格</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8093-8b8f-c9e7ddc9187d"><li style="list-style-type:disc">產品線視覺一致性</li></ul><hr dir="auto" id="3e2ff76c-5e2e-80b8-927b-cbcd91b4a202"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8045-bb20-ec0dd737b4b0">13.3 消費者訪談</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8033-88f1-f094757becf7">可以詢問消費者：</p><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-803c-b9d7-fff863747bdb" start="1" type="1"><li>想到大茗時，第一個聯想到什麼？</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-8037-93fa-cd4a342e3261" start="2" type="1"><li>你會把大茗與茶文化聯想到一起嗎？</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-8071-ab64-da95354c5a05" start="3" type="1"><li>你是否知道大茗的酪梨奶蓋？</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80fa-924a-d41cbe1ad596" start="4" type="1"><li>看到酪梨圖像時，會想到哪些品牌？</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80f2-b770-f7f9b6c15250" start="5" type="1"><li>你認為大茗與其他手搖飲品牌有什麼不同？</li></ol><ol class="numbered-list" dir="auto" id="3e2ff76c-5e2e-80b1-9018-da756ef15049" start="6" type="1"><li>你是否能說出大茗使用的茶種或製茶特色？</li></ol><hr dir="auto" id="3e2ff76c-5e2e-80bd-925c-e3938bbdf6b3"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8010-9dd8-c7e5e4b45f95">13.4 品牌辨識度問卷</h2><p class="" dir="auto" id="3e2ff76c-5e2e-808e-9248-ed824d09f2ec">可以讓受訪者辨認：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80bb-9ba4-c9b0b7e2a6e0"><li style="list-style-type:disc">酪梨圖像</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-805d-86c7-c073511f65cb"><li style="list-style-type:disc">杯套</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80da-9f5e-e0712f9ad3de"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d2-8843-cc0a2f7157af"><li style="list-style-type:disc">產品照片</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8015-8cbb-e4002364f9ba"><li style="list-style-type:disc">聯名主視覺</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80a1-946c-f432462b6ad8">觀察品牌符號與大茗之間的連結程度。</p><hr dir="auto" id="3e2ff76c-5e2e-8050-979c-c96b760ad895"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-8037-ab57-f75fe6737198">13.5 同業比較</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8062-90f0-d5b4ac142917">比較其他茶飲品牌如何處理：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80f2-a630-c6ad3b1ce804"><li style="list-style-type:disc">茶種</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80e8-8767-e7df8aa7521d"><li style="list-style-type:disc">產地</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8096-b2cc-d8951fddc10a"><li style="list-style-type:disc">製茶工藝</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-803b-81cd-c39be049fb55"><li style="list-style-type:disc">產品創新</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8082-98b3-e0f33af97bf9"><li style="list-style-type:disc">品牌視覺識別</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d2-9119-ca4a581af41a"><li style="list-style-type:disc">茶文化溝通</li></ul><p class="" dir="auto" id="3e2ff76c-5e2e-80d2-a976-dfeb71d55f0f">藉此判斷大茗的定位是較偏向茶專業、特色產品，還是兩者的整合。</p><hr dir="auto" id="3e2ff76c-5e2e-8074-b24d-f3b5e585f7cf"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80ae-b6e0-d25a903746d5">十四、整體分析結論</h1><h2 class="" dir="auto" id="3e2ff76c-5e2e-806f-b132-c67cb16f9cba">14.1 「茶」是品牌核心敘事，但不一定是單一茶種定位</h2><p class="" dir="auto" id="3e2ff76c-5e2e-804b-be78-ff772afe8d74">大茗透過「本位製茶堂」、「嚴選茗茶」及茶文化理念，建立茶專業與文化傳承的形象。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8044-8287-d79e288747b7">然而，目前較難從品牌公開溝通中辨認出一個絕對核心的茶樹品種、產地或製茶工藝。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8070-aabb-df1ce905ab5d">因此，茶對大茗而言可能更接近：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8070-b68b-debc79a05485">品牌母題與價值主張。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-80fc-ac97-d029855a1729"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-80c4-b0d3-cd91bee9fac5">14.2 酪梨奶蓋是重要的產品差異化案例</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8043-a8dc-d34143a0ad97">奶蓋本身是市場中已存在的飲品形式，大茗則透過酪梨、奶蓋與茶的組合，將特色風味發展為品牌重要的產品溝通主張。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80de-809f-f0b799423cbe">值得研究的不是單純「是否發明奶蓋」，而是：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-8073-ac62-f1aab2a02104">大茗如何透過酪梨與奶蓋的組合，建立產品記憶點，並將產品元素延伸成視覺與品牌資產。</blockquote><hr dir="auto" id="3e2ff76c-5e2e-8034-9b60-f709bb7ca823"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-80a6-93e7-ed2480ce1eba">14.3 「不止於茶」連結傳統與創新</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8039-9e09-f936cf523ef3">大茗一方面強調茶葉、製茶工藝與茶文化，另一方面發展特色飲品、茶點、調酒與跨界聯名。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80a8-b684-dc374abda1c3">「不止於茶」可以被理解為品牌試圖將茶從傳統飲用形式延伸到更多生活情境的概念。</p><p class="" dir="auto" id="3e2ff76c-5e2e-802b-acf0-e62699a0685c">但其是否能在視覺上形成一致且清楚的品牌系統，仍需要進一步觀察。</p><hr dir="auto" id="3e2ff76c-5e2e-807d-aec2-e631d659742e"/><h2 class="" dir="auto" id="3e2ff76c-5e2e-806c-8044-e48bc194f91f">14.4 品牌設計課題是將抽象理念轉化成具體識別</h2><p class="" dir="auto" id="3e2ff76c-5e2e-8056-b47f-cab6674ffcbe">茶文化、品質與製茶工藝都是較抽象的品牌概念。</p><p class="" dir="auto" id="3e2ff76c-5e2e-8064-b9e4-c96fab67c049">視覺傳達設計的任務，是將這些概念轉化為消費者能夠看見、理解與記住的形式。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80ab-9d50-f4cd5236fbf4">例如：</p><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-809b-a560-c05d16adeb65"><li style="list-style-type:disc">透過茶葉產地與製程資訊傳達專業。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80a2-8200-d0a5d81e0388"><li style="list-style-type:disc">透過字體與版面建立茶文化的品牌語氣。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-80d6-9bd2-fec506f4d2ae"><li style="list-style-type:disc">透過酪梨圖像建立產品辨識度。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-808c-926c-d6a000370f84"><li style="list-style-type:disc">透過包裝與社群維持品牌一致性。</li></ul><ul class="bulleted-list" dir="auto" id="3e2ff76c-5e2e-8000-b253-fe6f250dba3b"><li style="list-style-type:disc">透過聯名將核心符號延伸至不同情境。</li></ul><hr dir="auto" id="3e2ff76c-5e2e-807e-9c04-c64f05fad695"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-8086-8aac-e0295a2e090a">十五、可直接用於報告的統整段落</h1><p class="" dir="auto" id="3e2ff76c-5e2e-8072-9ece-df60c2feb423">大茗本位製茶堂以茶葉品質、傳統製茶工藝與茶文化推廣作為品牌理念，同時透過多元產品研發與跨界合作，將茶延伸至不同的飲品與生活情境。從品牌名稱「大茗本位製茶堂」及「嚴選茗茶」等文字來看，品牌試圖建立茶專業、品質與文化傳承的形象。然而，目前其茶的定位較偏向上位的品牌理念，並未明確聚焦於單一茶樹品種、產地或獨特製茶工藝，因此在具體茶專業的辨識度上，仍有進一步分析的空間。</p><p class="" dir="auto" id="3e2ff76c-5e2e-80bc-ab3e-e04a3139f477">相較之下，酪梨奶蓋是大茗較具辨識度的產品案例。奶蓋本身已是手搖飲市場中常見的產品形式，而大茗則透過酪梨、奶蓋與茶的組合，將特色風味發展為品牌重要的產品溝通主張。若進一步觀察酪梨圖像、產品包裝、聯名活動與宣傳設計，便可以探討酪梨是否從產品元素轉化為具有品牌識別功能的視覺資產。</p><p class="" dir="auto" id="3e2ff76c-5e2e-805a-8869-c42ae6488616">因此，大茗的視覺傳達設計課題，並不只是如何呈現茶或設計具有吸引力的飲品，而是如何在「茶文化」與「產品創新」之間建立清楚且一致的品牌形象。品牌需要將茶葉品質、製茶工藝等抽象理念，透過文字、圖像、色彩、包裝與活動體驗轉化為具體的視覺語言；同時，也需要讓酪梨奶蓋等創新產品與品牌的茶文化核心產生關聯。透過品牌內容分析與消費者研究，可以進一步了解大茗所主張的品牌定位，是否與消費者實際形成的品牌印象一致。</p><hr dir="auto" id="3e2ff76c-5e2e-807a-ade6-ffe27198767d"/><h1 class="" dir="auto" id="3e2ff76c-5e2e-80d5-afff-cdfab5defe33">十六、最核心的研究觀點</h1><blockquote class="" dir="auto" id="3e2ff76c-5e2e-80c5-9592-cb1ae810860e">大茗的品牌特色，可能不在於它是否擁有一種獨有的茶，而在於它如何以「茶」作為品牌母題，將傳統茶文化與創新飲品結合，再透過酪梨奶蓋等產品元素建立可辨識的視覺與品牌資產。</blockquote><p class="" dir="auto" id="3e2ff76c-5e2e-8071-994e-d6e69d6fe283">從視覺傳達設計的角度來看，真正值得深入探討的問題是：</p><blockquote class="" dir="auto" id="3e2ff76c-5e2e-803d-928c-fc8da5cc20ca">品牌所宣稱的茶文化，是否已經被轉化成具體、持續且容易被消費者辨識的視覺系統？以及酪梨奶蓋所帶來的產品記憶，如何與品牌原本的茶專業形象整合？</blockquote></div></article></main><nav class="worknav"><a href="work1.html">← 上一份作業</a><a href="work3.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

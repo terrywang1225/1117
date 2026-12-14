@@ -1,0 +1,815 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台灣設計展 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 04 / DESIGN PORTFOLIO</p><h1>台灣設計展</h1><article class="page sans" id="3feff76c-5e2e-8088-87e4-c12d303c2905"><header><h1 class="page-title" dir="auto">作業4</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="3feff76c-5e2e-80c8-badd-d42ca999030c">對話連結：<a href="https://chatgpt.com/share/6ad62d9c-a234-83ee-9991-9f0b6270cd09">2026台灣設計展：好市有戲</a></p><p class="" dir="auto" id="3feff76c-5e2e-808a-afa8-d65edc56a1f9">看展與討論心得：</p><p class="" dir="auto" id="3feff76c-5e2e-8039-8a10-c211000e1198">在去看展之前和ai的討論都比較侷限，比如說可能只會有展覽概要、交通方式等等，那些從網站上抓出來的資訊，比較難很深入跟透徹的了解這次展覽背後的種種，會缺乏脈絡性。在實地觀展後，我選了青埔展區我印象較深的一個作品叫「好市有戲」來跟ai討論。在我丟我自己的觀察跟資料前，ai給我的資訊也還是比較淺層沒有實際內容的東西。但在我給ai觀展的照片並用一些我自己觀察得出的問題討論後，就比較能更深入的分析跟了解展覽，我覺得我從這次討論有更深刻的感受到和ai共學要實作和驗證的重要性。像是我在提供我自己的觀點前，ai一直從他既有的資料在談論展覽中「菜籃」這個符號的意義。但我在觀展後覺得很有趣的是展覽其實是從每個商圈原本的樣貌、傾聽商圈客人、進入改造前的流程設計、中間遇到的困難到最後的成品或藍圖這樣的脈絡性在敘事的。所以我就一一給ai這些資訊，也提出了我之前上課學到的「設計思考」的概念。在一番討論之後，我們就比較有聚焦在設計與背後的意義，了解到設計過程中的妥協也不一定代表失敗，當新的資訊出現，設計師願意重新檢視原本的假設，可能讓最後的方案更符合需求。設計是可以改變的，但每一次改變都應該有理由，也應該能說明它對地方與使用者造成了什麼影響。</p><p class="" dir="auto" id="3feff76c-5e2e-8047-9794-d90c9119db7d">看展照片：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5289.heic" dir="ltr" id="3feff76c-5e2e-80db-90eb-c40520290ef4"><a href="assets/work4/asset01.jpg"><img loading="lazy" src="assets/work4/asset01.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5290.heic" dir="ltr" id="3feff76c-5e2e-808f-8b5a-e4a55e08cf97"><a href="assets/work4/asset02.jpg"><img loading="lazy" src="assets/work4/asset02.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5291.heic" dir="ltr" id="3feff76c-5e2e-80f2-b6f0-c0f88945649b"><a href="assets/work4/asset03.jpg"><img loading="lazy" src="assets/work4/asset03.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5292.heic" dir="ltr" id="3feff76c-5e2e-80f7-8944-ce59ad802d3c"><a href="assets/work4/asset04.jpg"><img loading="lazy" src="assets/work4/asset04.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5295.heic" dir="ltr" id="3feff76c-5e2e-8036-aba5-c2addd6e16de"><a href="assets/work4/asset05.jpg"><img loading="lazy" src="assets/work4/asset05.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5296_2.heic" dir="ltr" id="3feff76c-5e2e-80de-b6c2-f547a8780de7"><a href="assets/work4/asset06.jpg"><img loading="lazy" src="assets/work4/asset06.jpg" style="width:432px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/IMG_5300.heic" dir="ltr" id="3feff76c-5e2e-80e2-ad85-e304e48fedf9"><a href="assets/work4/asset07.jpg"><img loading="lazy" src="assets/work4/asset07.jpg" style="width:432px"/></a></figure><p class="" dir="auto" id="3feff76c-5e2e-8007-b356-d10f8153fab4">討論圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD4/%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E5%9C%B0%E6%96%B9%E5%89%B5%E7%94%9F%E5%88%86%E6%9E%90%E6%B5%B7%E5%A0%B1.png" dir="ltr" id="3feff76c-5e2e-8034-a40f-de709f492f3f"><a href="assets/work4/asset08.png"><img loading="lazy" src="assets/work4/asset08.png" style="width:703.9921875px"/></a></figure><h1 class="" dir="auto" id="3feff76c-5e2e-8050-a722-e44a27ab7648">2026 台灣設計展《好市有戲》：從視覺傳達到地方設計思考</h1><h2 class="" dir="auto" id="3feff76c-5e2e-805f-85b1-d5f56c8f7947">目錄</h2><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80f0-b309-f9bfb2d89902" start="1" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">展覽背景與核心問題</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8004-aa7d-e3979cc92479" start="2" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">從視覺成果轉向設計思考</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8090-b5ea-ee28ac78297d" start="3" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">聲音故事卡：使用者經驗如何影響設計</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-805a-8c5c-c6ba770dcd7b" start="4" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">設計流程展板：從理解地方到實際改造</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8033-acd0-fd084f6a3254" start="5" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">改造現場：設計如何面對現實限制</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8043-85b1-cde588ea69a8" start="6" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">妥協、溝通與設計成果的偏離</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80b7-bbd4-f01949562b2a" start="7" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">三個商圈案例的初步分析</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-802b-ab6c-ceb67a4d362e" start="8" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">設計是否破壞原有社區脈絡</a></li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8022-b4e5-f251127eab06" start="9" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">綜合分析：如何判斷設計是否真正解決問題</a></li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="3feff76c-5e2e-80dc-b393-c39da200a8aa" start="10" type="1"><li><a href="https://app.notion.com/p/4-3feff76c5e2e808887e4c12d303c2905?pvs=21">後續研究方向與心得</a></li></ol><hr dir="auto" id="3feff76c-5e2e-8019-9d91-e00fad4fbeb0"/><h2 class="" dir="auto" id="3feff76c-5e2e-80e4-a1ff-c3c06f4b918b">1. 展覽背景與核心問題</h2><h3 class="" dir="auto" id="3feff76c-5e2e-802e-89ea-e37da90e1d6d">1.1 展覽主題</h3><p class="" dir="auto" id="3feff76c-5e2e-802a-b1e8-d93ce243840e">《好市有戲》是 2026 台灣設計展中的展區之一，以商圈與傳統市場為主題，呈現設計如何介入地方環境、品牌識別、空間與使用體驗。</p><p class="" dir="auto" id="3feff76c-5e2e-800d-a115-ea3c561e880e">展覽並非只展示改造後的視覺成果，也呈現設計團隊的工作流程、地方故事，以及設計進入真實現場後可能遭遇的困難。</p><h3 class="" dir="auto" id="3feff76c-5e2e-800d-a973-cfacc4c6f194">1.2 從展覽延伸出的核心問題</h3><p class="" dir="auto" id="3feff76c-5e2e-8008-9cb7-f6148420769e">觀看這類地方設計展時，容易先注意到招牌、配色、字體、圖像與空間改造等視覺成果。但從設計思考的角度來看，更重要的問題是：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8030-8d42-c8134705eb4e"><li style="list-style-type:disc">商圈與市場背後真正的需求是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80fa-a236-e1bdc7076c6b"><li style="list-style-type:disc">設計團隊是否理解店家、居民與消費者的不同需求？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80d6-8ed7-f403f686b6c4"><li style="list-style-type:disc">使用者的經驗是否真正影響最後的設計決策？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-804b-a43c-dccd33c70fc5"><li style="list-style-type:disc">設計改造是否解決了原本的問題，而不只是讓環境變得更漂亮？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80f4-9b13-d66d36bb46fb"><li style="list-style-type:disc">當設計遇到預算、工期、建築條件或利害關係人的限制時，應如何調整？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8066-9f6f-e1a26ddda6bd"><li style="list-style-type:disc">最後的成果是否偏離原本的設計目標？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8035-9188-c67281bf3388"><li style="list-style-type:disc">商圈改造在創造新體驗的同時，是否可能破壞原有的社區脈絡？</li></ul><h3 class="" dir="auto" id="3feff76c-5e2e-80db-be2e-e77faca28cc8">1.3 本次觀展的主要觀點</h3><p class="" dir="auto" id="3feff76c-5e2e-8097-bc03-c706ffb8df3b"><strong>評估地方設計，不應只看改造後的成果，也應追蹤設計如何理解需求、形成策略、面對限制，以及對地方造成什麼影響。</strong></p><p class="" dir="auto" id="3feff76c-5e2e-806f-8052-e8146491441b">一個視覺上完整的改造，不一定代表它解決了地方問題；相反地，一個外觀改變不大的設計，也可能透過改善導引、資訊或使用流程，帶來實際的價值。</p><p class="" dir="auto" id="3feff76c-5e2e-8085-9f09-f9aab67fe3c9">因此，視覺傳達設計的價值，不只在於建立美感與辨識度，也在於能否將地方需求轉化為合理、可執行且對使用者有幫助的設計方案。</p><hr dir="auto" id="3feff76c-5e2e-80df-a522-f47dd1121735"/><h2 class="" dir="auto" id="3feff76c-5e2e-8082-9be7-d35c6cb6853a">2. 從視覺成果轉向設計思考</h2><h3 class="" dir="auto" id="3feff76c-5e2e-801e-a0e7-e2ade4d45ac8">2.1 視覺傳達設計與設計思考的關係</h3><p class="" dir="auto" id="3feff76c-5e2e-8035-94d9-e5fc8f576355">視覺傳達設計常透過標誌、字體、色彩、圖像、資訊配置與導引系統傳遞訊息。</p><p class="" dir="auto" id="3feff76c-5e2e-80f0-ae0f-dc31fbfc25fb">但在商圈改造中，設計師不能只問：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-805a-9d41-ef643ad3fe66"><li style="list-style-type:disc">標誌是否好看？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-808c-b813-d0d761a6ccba"><li style="list-style-type:disc">視覺是否一致？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8055-9402-fc5b0f2e1795"><li style="list-style-type:disc">色彩是否有地方特色？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80cc-bfa2-c94df1bca685"><li style="list-style-type:disc">改造後是否更有吸引力？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-808a-a703-daf2e0e48123">還需要進一步追問：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-804d-bdbe-dcc305f7f12a"><li style="list-style-type:disc">為什麼需要這套視覺系統？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-801f-a41f-d4931bfd4b5b"><li style="list-style-type:disc">它要解決什麼問題？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8018-9741-d67588055c9c"><li style="list-style-type:disc">哪些使用者會使用它？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80f3-98f1-d3761860bd40"><li style="list-style-type:disc">設計是否符合實際的環境與使用情境？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-802e-8b85-ed1e267c2533"><li style="list-style-type:disc">改造後是否產生預期的效果？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-8043-bc45-d68e0eb21b21">換句話說，視覺成果應該是回應問題的手段，而不應成為設計專案唯一的目標。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8062-ace5-ca763aac5770">2.2 設計思考的核心流程</h3><p class="" dir="auto" id="3feff76c-5e2e-80f6-936a-c749124d2c3e">可以將商圈改造理解為一個反覆迭代的過程：</p><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8072-9215-c30eca8b9152" start="1" type="1"><li><strong>理解地方與使用者</strong>：透過訪談、觀察、田野研究與使用者經驗，了解地方特色與實際需求。</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80a8-8882-c69aa417afd6" start="2" type="1"><li><strong>定義設計問題</strong>：從大量資訊中找出需要優先處理的問題。</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80b6-91c0-d577ebd7c91c" start="3" type="1"><li><strong>發展可能方案</strong>：提出不同的視覺、空間、服務或資訊設計方向。</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-802c-82b8-d6d06ad1f330" start="4" type="1"><li><strong>測試與實作</strong>：將設計放進真實場域，觀察是否可行。</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8059-9432-e7e2af4dcebc" start="5" type="1"><li><strong>調整與驗證</strong>：根據現場限制、使用者回饋與實際效果，修正方案。</li></ol><p class="" dir="auto" id="3feff76c-5e2e-805b-91de-e2a876b19efd">這些階段並不是完全線性的。當設計進入現場後，團隊可能發現原本的問題定義不完整，因此需要回頭重新理解使用者，甚至重新思考設計方向。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80e6-a587-e7a765f37f34">2.3 重要觀點：理解地方不等於解決地方問題</h3><p class="" dir="auto" id="3feff76c-5e2e-80b1-857e-f1c201b860ee">設計團隊可能做了訪談、收集故事，也整理出地方特色，但這些研究不一定自然轉化成有效的設計。</p><p class="" dir="auto" id="3feff76c-5e2e-8097-bf10-d5c867fd5c92">真正需要追蹤的是：</p><p class="" dir="auto" id="3feff76c-5e2e-801a-99d0-f8ff5b376344"><strong>使用者經驗 → 需求洞察 → 問題定義 → 設計決策 → 實際成果</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80bf-b9ca-dec45db06856">如果中間缺乏清楚的連結，設計就可能停留在「以地方為靈感」，卻沒有真正回應地方需求。</p><hr dir="auto" id="3feff76c-5e2e-80dd-aa41-cdc21d433494"/><h2 class="" dir="auto" id="3feff76c-5e2e-802c-b367-c9af72b3e7b7">3. 聲音故事卡：使用者經驗如何影響設計</h2><h3 class="" dir="auto" id="3feff76c-5e2e-8023-b27f-e25432e99b31">3.1 互動裝置的內容</h3><p class="" dir="auto" id="3feff76c-5e2e-800d-837a-d84be9905d94">展覽中的聲音故事卡可以讓觀眾聆聽不同客人與商圈相遇的故事，包括：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-803f-bfbf-c3e6e7c44c86"><li style="list-style-type:disc">為什麼來到這個地方？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80e3-a7de-f027540b7fe3"><li style="list-style-type:disc">為什麼願意留下？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8076-aef3-cbcabe870ee3"><li style="list-style-type:disc">這個地方對自己有什麼意義？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-807b-a04b-f4242838578d"><li style="list-style-type:disc">希望這個地方未來變成什麼樣子？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-8043-8713-e54371547cec">這種互動讓觀眾不只是看見商圈的空間與視覺成果，也能透過個人的敘述，理解人們與地方之間的關係。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8061-9663-f19b403e04a7">3.2 聲音故事卡的設計價值</h3><p class="" dir="auto" id="3feff76c-5e2e-8087-bdfe-efb8b3e2cb93">聲音故事卡的價值不只在於提供有趣的互動，而是它可能成為使用者研究與地方敘事的媒介。</p><p class="" dir="auto" id="3feff76c-5e2e-8011-b9c2-e6588827d253">不同的人可能因為不同原因來到同一個商圈。</p><p class="" dir="auto" id="3feff76c-5e2e-8017-824f-dd91e8930098">例如，有人是為了購物，有人是為了特定店家，有人是因為熟悉的生活記憶，也有人希望探索地方文化。</p><p class="" dir="auto" id="3feff76c-5e2e-8018-b0a3-c6693a7fa482">這些經驗可以幫助設計團隊理解：商圈的價值不一定只是商品、建築或觀光吸引力，也可能來自人際關係、日常習慣與情感連結。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80be-9180-e11cfae332ce">3.3 聲音故事如何轉化為設計策略？</h3><p class="" dir="auto" id="3feff76c-5e2e-80b6-9207-d3d7354f9369">聲音故事卡若要真正影響設計，理想上需要經過幾個階段：</p><h4 class="" dir="auto" id="3feff76c-5e2e-8016-8348-cb9cfeda9aa3">第一階段：收集個人經驗</h4><p class="" dir="auto" id="3feff76c-5e2e-80d1-851b-eaee3a83c598">了解不同使用者為什麼來到商圈、如何使用空間，以及對地方的期待。</p><h4 class="" dir="auto" id="3feff76c-5e2e-8069-91ab-dc6772edf99c">第二階段：整理需求與共同主題</h4><p class="" dir="auto" id="3feff76c-5e2e-8052-86dd-de082e4a8de4">比較不同故事，找出重複出現的需求、使用上的困難，以及不同角色之間的差異。</p><p class="" dir="auto" id="3feff76c-5e2e-80b5-ae9a-c83b34d16634">例如：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-806d-aa92-cca78654b188"><li style="list-style-type:disc">顧客希望更容易找到店家。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80e3-9a06-e4dbea53b4fa"><li style="list-style-type:disc">店家希望增加能見度。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8022-8464-f3f7aa362685"><li style="list-style-type:disc">居民希望維持生活便利。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8060-8e83-f8f12eef406a"><li style="list-style-type:disc">長期使用者希望保留熟悉的地方特色。</li></ul><p class="" dir="auto" id="3feff76c-5e2e-8077-9477-c75c839eb8d2">這些是用來說明分析方法的假設例子，不代表展覽已證實這些需求存在於特定案例中。</p><h4 class="" dir="auto" id="3feff76c-5e2e-8063-8f61-cf2648c16824">第三階段：定義設計問題</h4><p class="" dir="auto" id="3feff76c-5e2e-8017-999c-c7fbc66e8dc9">將故事轉化成可處理的問題。</p><p class="" dir="auto" id="3feff76c-5e2e-8033-8439-e90a00b199c8">例如，問題不一定是「商圈缺乏統一的視覺識別」，而可能是「第一次來訪的人難以辨認入口、理解街道配置或找到特定店家」。</p><p class="" dir="auto" id="3feff76c-5e2e-80bc-812a-d1bec5c99f8b">不同的問題定義，會導致不同的設計策略。</p><h4 class="" dir="auto" id="3feff76c-5e2e-808b-8efa-ce97f034f069">第四階段：形成設計策略</h4><p class="" dir="auto" id="3feff76c-5e2e-8007-a95b-fb52771e4ef0">根據需求，思考是否需要改善：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8048-955e-d9d4c021f2bf"><li style="list-style-type:disc">視覺識別</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8002-9461-d87c50c0e59c"><li style="list-style-type:disc">店家招牌</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8072-87f6-dc0c59cbf1a4"><li style="list-style-type:disc">街道與空間導引</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8015-8733-ca84332ecd74"><li style="list-style-type:disc">地圖與資訊設計</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8032-8b97-c32d5e79b8d3"><li style="list-style-type:disc">使用者停留與探索體驗</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80f5-99d9-c9b66a57dc0a"><li style="list-style-type:disc">商圈的品牌敘事</li></ul><h4 class="" dir="auto" id="3feff76c-5e2e-8027-94cc-f1944e010ae0">第五階段：驗證設計成果</h4><p class="" dir="auto" id="3feff76c-5e2e-808a-8046-fd8678e0dd7c">改造完成後，需要觀察使用者是否更容易找到店家、理解地方資訊，或產生更好的使用體驗。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8063-8417-cfad083a65a6">3.4 聲音故事卡是否真的影響了最後的設計？</h3><p class="" dir="auto" id="3feff76c-5e2e-80d0-b4f4-c1b233161003">這是本次觀展中最值得追問的問題。</p><p class="" dir="auto" id="3feff76c-5e2e-804d-804a-f525ca33299b">聲音故事卡可以讓人聽見使用者的聲音，但「聽見」不代表「採納」，而「採納」也不一定代表「成功解決問題」。</p><p class="" dir="auto" id="3feff76c-5e2e-80a9-accc-e75d5ee4d093">因此，需要進一步確認：</p><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8008-a187-cb003d3736a7" start="1" type="1"><li>故事中有哪些重要的需求被整理出來？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80b8-b143-fe85e7811a63" start="2" type="1"><li>設計團隊如何解讀這些故事？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8068-9780-e3a4d758cb57" start="3" type="1"><li>哪些故事實際影響了問題定義？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8083-9985-ee0edbdbe94c" start="4" type="1"><li>這些洞察如何改變最後的設計方案？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8063-a6a0-fba594d6156e" start="5" type="1"><li>改造後是否有證據顯示使用者因此受益？</li></ol><p class="" dir="auto" id="3feff76c-5e2e-80f1-92ec-c146c7574939">如果這些連結能被清楚呈現，聲音故事卡就不只是展覽中的情感體驗，而是設計思考中連結使用者研究與設計決策的重要一環。</p><hr dir="auto" id="3feff76c-5e2e-8001-89a4-e34afb89f310"/><h2 class="" dir="auto" id="3feff76c-5e2e-8052-950e-ce8657e56481">4. 設計流程展板：從理解地方到實際改造</h2><p class="" dir="auto" id="3feff76c-5e2e-80ad-8a50-f1235231417b">展覽中的流程展板將商圈改造描述成五個階段，並以戲劇的「劇本、演出、謝幕」等語彙呼應《好市有戲》的主題。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8006-9d45-dd30fe85a6bf">4.1 第一幕：先讀懂地方 — Understand the Place</h3><p class="" dir="auto" id="3feff76c-5e2e-80a2-9654-ccbcab6718e6">設計團隊透過訪視、訪談與研究，了解地方特色、資源與需求。</p><p class="" dir="auto" id="3feff76c-5e2e-8090-82a6-c6f8209c9a0f"><strong>設計思考重點：</strong></p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8043-b5c7-d1ceb2a7ac39"><li style="list-style-type:disc">研究對象是否涵蓋不同角色？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-800b-862f-c1244b7655ba"><li style="list-style-type:disc">是否理解店家、居民與消費者的差異？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-809c-84ac-fa3f696b03e3"><li style="list-style-type:disc">是否辨認出地方原有的生活方式與文化價值？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80fa-b017-ebc49c1a4f5f"><li style="list-style-type:disc">設計團隊是否有機會發現原先未預期的問題？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-803b-92f6-dfb4c3d0ed34">這一階段決定設計是否有足夠的地方脈絡作為基礎。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80e9-9f3f-d3e4ffdfb2f6">4.2 第二幕：一起找方向 — Find the Way Together</h3><p class="" dir="auto" id="3feff76c-5e2e-809b-a4d9-d1556baabaa1">不同角色共同討論可能性，逐步形成共同方向。</p><p class="" dir="auto" id="3feff76c-5e2e-801b-b7ce-f98ee02d2735"><strong>設計思考重點：</strong></p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-801a-aab9-db0a27c61898"><li style="list-style-type:disc">店家與居民是否有實際參與？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80dd-b061-eecf321eef65"><li style="list-style-type:disc">不同需求發生衝突時，如何協調？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80f3-b2a1-cb8ff47106a5"><li style="list-style-type:disc">設計團隊是否願意重新檢視原先的假設？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8083-bd1b-e3c2d69dcc72"><li style="list-style-type:disc">共同討論是否真的影響方案選擇？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-80f1-82a7-f747a8b7b582">所有角色都出現在參與名單中，不代表每個人擁有相同的發言權。因此，還需要了解意見如何被採納，以及誰擁有最後的決策權。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8059-a858-f1576aec590e">4.3 第三幕：劇本定下來 — Set the Script</h3><p class="" dir="auto" id="3feff76c-5e2e-80c4-bec3-e645d1220064">將地方研究與共同討論轉化成可執行的方向。</p><p class="" dir="auto" id="3feff76c-5e2e-801c-b45e-d8834b26cd94">這是從「理解需求」走向「決定如何解決問題」的關鍵階段。</p><p class="" dir="auto" id="3feff76c-5e2e-80ed-8109-c54d1d67c041">例如，若研究發現顧客難以找到店家，設計團隊需要判斷問題究竟出在入口辨識、資訊不足、動線不清楚，還是店家分布難以理解。</p><p class="" dir="auto" id="3feff76c-5e2e-8054-9828-cd9c4ba8d366">不同的問題定義，會導致不同的設計策略。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80b2-b636-c23f876d4f10">4.4 第四幕：設計正式演出 — Let the Design Take the Stage</h3><p class="" dir="auto" id="3feff76c-5e2e-80a9-9954-cfb53538b35a">將設計方向轉化為實際成果，例如視覺識別、招牌、空間設計或資訊導引。</p><p class="" dir="auto" id="3feff76c-5e2e-809d-98d8-ee8cec80317c">這個階段需要注意：視覺成果不應與前面的研究脫節。</p><p class="" dir="auto" id="3feff76c-5e2e-808e-872b-d5f44f180b6c">評估設計時，可以追問：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8062-ae7a-f84478324abf"><li style="list-style-type:disc">每一項設計如何回應原本的需求？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8026-b67a-f742e360be8e"><li style="list-style-type:disc">設計形式是否適合現場環境？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-804f-b6de-fecf32818e90"><li style="list-style-type:disc">使用者是否能理解並使用？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80e7-97f3-c465b5512146"><li style="list-style-type:disc">設計是否兼顧美感、功能與地方特色？</li></ul><h3 class="" dir="auto" id="3feff76c-5e2e-801c-b9c2-c0b819aa7dbc">4.5 第五幕：謝幕後，還下一幕 — The Next Chapter</h3><p class="" dir="auto" id="3feff76c-5e2e-80a3-8d46-d83d1c7aae51">設計完成並不代表工作結束。</p><p class="" dir="auto" id="3feff76c-5e2e-8021-ac82-de02146f8515">改造後仍需要觀察實際使用情況、維護需求與使用者回饋，並視情況繼續調整。</p><p class="" dir="auto" id="3feff76c-5e2e-8043-9898-c0bf59dceb77">如果沒有後續觀察，就很難判斷設計是否真正有效，也無法確認原本的問題是否得到改善。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8036-b632-c5751dab4061">4.6 展板的整體意義與限制</h3><p class="" dir="auto" id="3feff76c-5e2e-8005-807c-e11254310560">這五幕呈現了一套從地方理解、共同討論到實際執行的設計流程。</p><p class="" dir="auto" id="3feff76c-5e2e-8093-96d7-cd5cf52fa5d2">但展板說明的是設計團隊所呈現的工作方法，不能單憑流程圖就確認每個案例都完整實踐了所有階段。</p><p class="" dir="auto" id="3feff76c-5e2e-805e-bff7-e16f322e522e">仍需要具體的訪談紀錄、方案變更紀錄、使用者回饋與改造後的成效資料，才能評估實際執行的深度。</p><hr dir="auto" id="3feff76c-5e2e-80fa-bbc3-cd6970d66177"/><h2 class="" dir="auto" id="3feff76c-5e2e-801c-be41-c5d273007a1d">5. 改造現場：設計如何面對現實限制</h2><h3 class="" dir="auto" id="3feff76c-5e2e-801c-93d9-feb7a07f2938">5.1 「改造現場，比你想的更有戲」</h3><p class="" dir="auto" id="3feff76c-5e2e-80ce-b663-d006190ef375">另一面展板以「BEFORE → ??? → AFTER」呈現改造前後的關係，並邀請觀眾抽卡，了解設計改造過程中發生的事情。</p><p class="" dir="auto" id="3feff76c-5e2e-80bb-ad58-efbfd5811c92">展板傳達的核心訊息是：設計圖完成後，現場不一定會照著原先的計畫發展。</p><p class="" dir="auto" id="3feff76c-5e2e-80b9-ab6b-cc3028f1ea4b">設計師進入真實場域後，可能面臨不同角色的意見、突發狀況、空間條件、施工限制、預算與工期等問題。</p><p class="" dir="auto" id="3feff76c-5e2e-8030-8ed7-d3d5297a93fb">這些都是地方設計實務中可能發生的情況；但除非有具體的案例紀錄，不能將這些一般情況直接視為展覽中某一個專案確實遭遇的困難。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80c2-9f31-c5c32f41c14e">5.2 設計圖不是最終答案</h3><p class="" dir="auto" id="3feff76c-5e2e-8004-9d52-df70892f1932">設計提案是根據當時掌握的資訊所提出的解決方案。</p><p class="" dir="auto" id="3feff76c-5e2e-80cd-a32f-c674f3264ccf">當新的資訊出現，設計師可能需要重新檢視原先的假設。</p><p class="" dir="auto" id="3feff76c-5e2e-80f9-ba65-d4eb1b6a75c7">例如，假設設計團隊希望統一商圈招牌，卻發現部分店家不願更換招牌，原因可能是成本、歷史意義或實際使用需求。</p><p class="" dir="auto" id="3feff76c-5e2e-8064-97c5-e72bee4b1219">此時，設計團隊需要釐清：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-801c-81ca-cb20df7c7feb"><li style="list-style-type:disc">店家反對的是設計形式，還是背後的成本與使用風險？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80b0-b5b2-c8697118f6db"><li style="list-style-type:disc">原本的設計目標是否仍然成立？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80ae-9d11-ea173fb3fc6a"><li style="list-style-type:disc">有沒有其他方式可以達到相同目的？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80ce-b0d4-c5ef33706987"><li style="list-style-type:disc">調整方案後，是否仍能回應原本的需求？</li></ul><p class="" dir="auto" id="3feff76c-5e2e-80c9-aba3-e75427fd0ed0">這時候的設計能力，不只是完成原先的圖面，而是根據新資訊重新判斷什麼才是合適的解決方式。</p><h3 class="" dir="auto" id="3feff76c-5e2e-80a9-8149-fab306e1de59">5.3 「BEFORE → ??? → AFTER」的視覺意義</h3><p class="" dir="auto" id="3feff76c-5e2e-80b7-9e7c-d1fb78167ceb">這個視覺結構打破了簡化的改造敘事。</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80c8-8230-f16bd8b76215"><li style="list-style-type:disc"><strong>BEFORE：</strong> 改造前的狀態。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-800f-9829-ec4123f59921"><li style="list-style-type:disc"><strong>問號：</strong> 不確定性、現場限制、協商與設計調整。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8094-b112-ed12630d226c"><li style="list-style-type:disc"><strong>AFTER：</strong> 最後實際完成的成果。</li></ul><p class="" dir="auto" id="3feff76c-5e2e-8093-ad6b-d5962a1d6be1">中間的問號不是多餘的裝飾，而是提醒觀眾：成果不是直接從原貌走向理想狀態，而是經過許多判斷與取捨。</p><p class="" dir="auto" id="3feff76c-5e2e-809d-85f1-c9489a2fc27e">抽卡互動則讓觀眾主動探索改造背後的故事，而不只是被動欣賞完成後的成果。</p><p class="" dir="auto" id="3feff76c-5e2e-8093-af6d-d70bf8c6f75f">不過，互動的深度仍取決於卡片實際揭露了多少資訊。如果內容只呈現困難，互動主要是在增加趣味；如果進一步說明原本方案、現場限制、協商過程與最後決策，就能讓觀眾理解設計如何面對真實問題。</p><h3 class="" dir="auto" id="3feff76c-5e2e-809c-ae06-eb1dd22711cf">5.4 妥協不一定代表失敗</h3><p class="" dir="auto" id="3feff76c-5e2e-806c-acd5-fc7fef484832">設計方案被修改，不代表原先的設計一定有問題。</p><p class="" dir="auto" id="3feff76c-5e2e-8097-ac11-efcd1eda1de9">有時候，調整是因為設計團隊發現原先的假設不完全適用；有時候，則是因為資源、工期或施工條件受限。</p><p class="" dir="auto" id="3feff76c-5e2e-8029-90e0-d5e22ca4dec2">因此，應該區分：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80cd-b1b2-d37b9842bbf3"><li style="list-style-type:disc">為了更符合地方需求而調整。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8005-a016-f514c68e5f20"><li style="list-style-type:disc">為了讓設計能在現場實際執行而調整。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80df-bc45-c78e2c39af9f"><li style="list-style-type:disc">因為預算或工期限制而縮減方案。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80d2-8e90-c2b7dde91f42"><li style="list-style-type:disc">因為缺乏協商而犧牲原本的重要目標。</li></ul><p class="" dir="auto" id="3feff76c-5e2e-8062-b21d-e0f2f7021273">這些調整的原因與結果不同，不能一概視為成功的迭代。</p><hr dir="auto" id="3feff76c-5e2e-8038-a172-e4e1bf7cbbe8"/><h2 class="" dir="auto" id="3feff76c-5e2e-80b4-ac09-c7e2d7dad9d7">6. 妥協、溝通與設計成果的偏離</h2><h3 class="" dir="auto" id="3feff76c-5e2e-80ff-863d-ffe54ce3dcdf">6.1 面對現實限制時，如何進行溝通？</h3><p class="" dir="auto" id="3feff76c-5e2e-803a-aa11-c7bb07c77fe4">溝通不應只是說服店家接受設計師的方案，而是共同釐清問題、理解不同需求，並尋找可以執行的解法。</p><h4 class="" dir="auto" id="3feff76c-5e2e-8071-b32d-d6e0bd0d3e57">步驟一：理解反對的原因</h4><p class="" dir="auto" id="3feff76c-5e2e-803e-882d-dc3890d44def">先釐清利害關係人的顧慮，而不是直接要求對方配合。</p><p class="" dir="auto" id="3feff76c-5e2e-8048-a9ce-e0d4acf04dad">例如，店家不願更換招牌，可能是因為成本、施工影響、招牌具有歷史意義，或擔心新的設計降低辨識度。</p><h4 class="" dir="auto" id="3feff76c-5e2e-807f-9c15-df21bd45972b">步驟二：區分設計目標與設計形式</h4><p class="" dir="auto" id="3feff76c-5e2e-8090-82ec-e1afc78a1680">假設設計目標是提升街道辨識度，而統一招牌只是其中一種策略。</p><p class="" dir="auto" id="3feff76c-5e2e-80ae-8b71-dcacc557a0a0">當統一招牌受到限制時，設計師可以重新思考是否能透過街道導引、地圖、共通資訊規範或部分視覺元素，達到相同目的。</p><h4 class="" dir="auto" id="3feff76c-5e2e-8090-ac68-e78e87ca0fc6">步驟三：提出替代方案</h4><p class="" dir="auto" id="3feff76c-5e2e-80ba-8b5a-dc0d62cb40bd">與其只問「要不要接受這個設計」，不如提出不同選項，說明各自的優點、限制與成本。</p><p class="" dir="auto" id="3feff76c-5e2e-8097-96e9-e55696dc7739">這能讓討論從個人喜好轉向具體問題的解決。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80b2-9aed-f86f18789ead">步驟四：釐清決策權與責任</h4><p class="" dir="auto" id="3feff76c-5e2e-809b-ace0-e854b419fa3d">需要確認誰參與決策、誰承擔成本，以及設計變更會對誰造成影響。</p><p class="" dir="auto" id="3feff76c-5e2e-8008-8029-fef54710d16a">共同參與不代表所有人必須同意，而是讓重要的意見與取捨能被理解、討論並合理處理。</p><h3 class="" dir="auto" id="3feff76c-5e2e-807a-b381-c7f369e1934a">6.2 哪些部分可以調整，哪些需要保留？</h3><p class="" dir="auto" id="3feff76c-5e2e-80d2-88f1-e5f2f3d87436">可以將設計分成三個層次：</p><table class="simple-table" dir="ltr" id="3feff76c-5e2e-80f1-a955-da7742dfb52d"><thead class="simple-table-header"><tr dir="ltr" id="3feff76c-5e2e-8014-966c-c475a129a7e9"><th class="simple-table-header-color simple-table-header" id="WtDT">層次</th><th class="simple-table-header-color simple-table-header" id="ENTP">內容</th><th class="simple-table-header-color simple-table-header" id="y`Jb">調整原則</th></tr></thead><tbody><tr dir="ltr" id="3feff76c-5e2e-8044-b20b-f0f9f5689394"><td class="" id="WtDT">核心目標</td><td class="" id="ENTP">原本要解決的問題與重要的地方價值</td><td class="" id="y`Jb">應優先保留，若要改變需重新檢視問題定義</td></tr><tr dir="ltr" id="3feff76c-5e2e-801a-917a-ff2d53308b6d"><td class="" id="WtDT">設計策略</td><td class="" id="ENTP">招牌系統、導引方式、空間配置等</td><td class="" id="y`Jb">可以協商，必要時以其他策略取代</td></tr><tr dir="ltr" id="3feff76c-5e2e-802f-ad58-ed321515b7dd"><td class="" id="WtDT">表現形式</td><td class="" id="ENTP">字體、色彩、材質、尺寸與造型</td><td class="" id="y`Jb">通常較有彈性，但若承載地方記憶，就不能任意更改</td></tr></tbody></table><p class="" dir="auto" id="3feff76c-5e2e-80f3-b27e-c72bef90e199">這不是絕對的分類。</p><p class="" dir="auto" id="3feff76c-5e2e-802c-a2a7-c0061e7ebac3">例如，某個老招牌表面上只是視覺形式，卻可能承載店家的歷史與地方記憶。因此，設計師不能只憑自己的審美判斷哪些元素可以被更換。</p><p class="" dir="auto" id="3feff76c-5e2e-805f-b5cc-f0941cb9e907">真正重要的是理解：某個元素為什麼重要？改變它會失去什麼？是否有其他方式可以兼顧新的需求與原有價值？</p><h3 class="" dir="auto" id="3feff76c-5e2e-8010-9296-d1326ab1cff6">6.3 如何判斷最後的成果是否偏離原本的設計理念？</h3><h4 class="" dir="auto" id="3feff76c-5e2e-8033-9069-d4ad334b2a06">情況 A：形式改變，但核心目標仍然達成</h4><p class="" dir="auto" id="3feff76c-5e2e-8016-b125-d586121aa4c3">例如，原本希望透過統一招牌提升辨識度，最後改為保留店家原有招牌並增加共通導引。</p><p class="" dir="auto" id="3feff76c-5e2e-807a-9fbe-c2001541ece3">如果新的方案仍能解決原本的問題，甚至更符合地方需求，就不一定是偏離，而可能是更合適的解法。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80c4-8247-dcee399cc3c7">情況 B：部分目標被犧牲，但取捨有清楚理由</h4><p class="" dir="auto" id="3feff76c-5e2e-8065-a2ea-c37679d43798">例如，因預算不足，只能優先改善主要入口的導引。</p><p class="" dir="auto" id="3feff76c-5e2e-8055-b3a8-ec5fda2916f5">這可能代表原本的目標沒有完全達成，但如果限制被清楚揭露、優先順序合理，並有後續改善的可能，就不能直接判定為失敗。</p><h4 class="" dir="auto" id="3feff76c-5e2e-8022-9d3b-e18f124e871a">情況 C：為了完成專案，原本要解決的問題反而消失</h4><p class="" dir="auto" id="3feff76c-5e2e-801d-aac8-cb4106cda39c">例如，原本希望改善市場辨識度，最後卻只剩下視覺美化，沒有改善使用者的尋路困難。</p><p class="" dir="auto" id="3feff76c-5e2e-80ed-a6c2-fd87fd18b4a9">這就可能是設計目標被稀釋，需要重新檢視問題定義與決策過程。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8039-b8a6-fda3081f8c1a">6.4 判斷設計是否偏離的三個依據</h3><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8072-a0b1-f2d07eebd565" start="1" type="1"><li><strong>原始問題：</strong> 最初為什麼要進行這項設計？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8049-8332-e508de9ecb78" start="2" type="1"><li><strong>調整理由：</strong> 哪些限制導致改變？由誰決定？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8012-a229-c59160cedc12" start="3" type="1"><li><strong>實際成果：</strong> 最後是否改善原本的問題？又產生哪些新的影響？</li></ol><p class="" dir="auto" id="3feff76c-5e2e-80ba-9777-daa510e2e3eb">因此，設計不必完全符合最初的圖面，但應該能解釋為什麼改變，以及改變後是否仍然值得。</p><hr dir="auto" id="3feff76c-5e2e-807f-80ec-e2656c3bb0da"/><h2 class="" dir="auto" id="3feff76c-5e2e-8030-809c-c5e1232f386d">7. 三個商圈案例的初步分析</h2><p class="" dir="auto" id="3feff76c-5e2e-80e2-84f7-df9a4cebfad5">以下分析以展覽中的案例呈現與已討論的資料為基礎，重點是提出設計研究問題，而不是直接判定專案成功或失敗。</p><p class="" dir="auto" id="3feff76c-5e2e-8091-a294-c605ccf2485e">目前缺乏完整的居民訪談、設計決策紀錄與改造後成效數據，因此應將部分內容視為分析方向，而非已經驗證的事實。</p><h3 class="" dir="auto" id="3feff76c-5e2e-807a-81df-efee4ce9bac0">7.1 宜蘭南方澳商圈</h3><h4 class="" dir="auto" id="3feff76c-5e2e-80f4-b8a4-c0d28d0d6113">主要觀察角度</h4><p class="" dir="auto" id="3feff76c-5e2e-8092-bbf7-f2ad851fd21d">地方文化、漁港生活與探索體驗。</p><p class="" dir="auto" id="3feff76c-5e2e-80b6-a343-f8d09eeb6bd4">從展板所呈現的設計概念來看，這個案例試圖連結南方澳的漁港與地方特色，並透過設計引導人們探索地方。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80b9-aecf-c20cbe5d6a31">設計思考分析</h4><p class="" dir="auto" id="3feff76c-5e2e-80bc-bba2-f8c258cefe98"><strong>地方需求：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-8077-a088-d5762c5a5173">以地方產業、日常生活與文化特色為設計起點，方向上具有地方連結。但仍需要確認設計團隊是否辨認出當地最迫切的需求，以及這些需求是否來自店家與居民的實際經驗。</p><p class="" dir="auto" id="3feff76c-5e2e-805d-ab08-e71952386123"><strong>需求轉化：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80f0-974d-fe307eac233b">展板呈現了空間、路線或探索體驗方面的設計嘗試。接下來需要確認這些設計是否真的讓人更容易理解地方、探索店家，或改善使用體驗，而不只是增加視覺上的地方感。</p><p class="" dir="auto" id="3feff76c-5e2e-8084-a445-c578180de921"><strong>現實限制：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-800d-9e83-e02358ac9aac">若設計要同時回應觀光體驗與漁港日常生活，就需要考慮地方產業、居民生活與遊客需求之間的關係。</p><p class="" dir="auto" id="3feff76c-5e2e-8078-9769-d86631a01288"><strong>社區脈絡：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80ff-b625-e720049e3084">潛在風險是過度觀光化，讓漁港生活被重新包裝成觀光形象，卻忽略當地原有的工作空間與生活節奏。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80e4-809d-e9dbccdff4c9">後續研究問題</h4><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8051-85e1-c0446f4403a1"><li style="list-style-type:disc">當地店家與居民真正希望改善的是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80f2-b57a-fc55bb50bee3"><li style="list-style-type:disc">漁港文化的設計詮釋，是由誰決定的？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8005-8809-ee80a92dbe7c"><li style="list-style-type:disc">設計是否讓遊客更容易探索地方，同時尊重居民的生活與工作？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80e0-a533-f8fe3d15f852"><li style="list-style-type:disc">改造後是否有證據顯示地方的使用體驗有所改善？</li></ul><h4 class="" dir="auto" id="3feff76c-5e2e-80d0-9280-fa16c4343da0">初步評價</h4><p class="" dir="auto" id="3feff76c-5e2e-80e3-9d95-c0e849309f10">地方特色的連結方向明確，但需求轉化、實際成效與地方生活是否受到保護，仍需要進一步驗證。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8057-948c-c20a25757120">7.2 臺中第二市場</h3><h4 class="" dir="auto" id="3feff76c-5e2e-809e-9f97-e0c4fdb68f67">主要觀察角度</h4><p class="" dir="auto" id="3feff76c-5e2e-8023-a1ef-dea6763e4866">市場辨識、空間資訊與日常使用。</p><p class="" dir="auto" id="3feff76c-5e2e-801a-9585-ef50372f9a4d">展覽中的相關內容呈現市場空間、配置與視覺設計，適合從市場如何被辨認、理解與使用的角度分析。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80bf-bcd8-f5e804d85e7c">設計思考分析</h4><p class="" dir="auto" id="3feff76c-5e2e-803d-affd-c3118c11bfa7"><strong>地方需求：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80a5-b661-ebcc25da1949">傳統市場同時是消費空間、工作場所與地方居民的日常生活場域。設計不只要考慮遊客，也需要考慮熟客、攤商、工作人員與周邊居民。</p><p class="" dir="auto" id="3feff76c-5e2e-802a-bca8-cddb3cb61ede"><strong>需求轉化：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80de-883f-d0181547f33c">如果設計希望改善尋路、攤位辨識與資訊理解，便有機會直接回應使用者需求，而不只是美化市場。</p><p class="" dir="auto" id="3feff76c-5e2e-80bd-82c0-f4653dc8ac38">但需要確認，設計團隊定義的問題是否與使用者實際遇到的困難一致。</p><p class="" dir="auto" id="3feff76c-5e2e-80c0-babe-ec160fae837d"><strong>現實限制：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-8071-9b79-c343e966eca5">既有建築條件、攤位分布、管線、施工與營運需求，都可能影響設計落地。</p><p class="" dir="auto" id="3feff76c-5e2e-8090-b61d-e577e707e55a">調整後的標示若仍然清楚、容易使用，就可能是合理的修正；如果為了統一而降低可讀性，就可能偏離原本的目的。</p><p class="" dir="auto" id="3feff76c-5e2e-80fc-93eb-fed31a83a30e"><strong>社區脈絡：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-801e-a30a-cad266d3dbf7">潛在風險是為了整齊與統一，忽略不同攤商的需求、工作方式或原有特色。</p><h4 class="" dir="auto" id="3feff76c-5e2e-803f-bb48-e7954bf27d54">後續研究問題</h4><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-800b-8c6c-fdccdf91b3eb"><li style="list-style-type:disc">第一次到訪的人是否更容易找到攤位？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-808d-8097-ffb665083981"><li style="list-style-type:disc">導引設計是否符合市場實際的動線？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80cb-982b-cdd91624c360"><li style="list-style-type:disc">設計是否考慮攤商進貨、備料與日常工作？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8079-9bbb-da36e14ad24e"><li style="list-style-type:disc">原有的市場特色是否被保留？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-805c-93e3-cfe9713a68dc"><li style="list-style-type:disc">改造後的使用者與攤商如何評價成果？</li></ul><h4 class="" dir="auto" id="3feff76c-5e2e-80bf-8ec6-c4e2dd5c5411">初步評價</h4><p class="" dir="auto" id="3feff76c-5e2e-80e0-a327-fdd52daead3f">這個案例適合檢視設計是否從視覺成果延伸到實際使用體驗。若能取得改造前後的使用者回饋，便有機會更具體地評估設計成效。</p><h3 class="" dir="auto" id="3feff76c-5e2e-808c-8332-edce848c0ba6">7.3 臺北水源市場</h3><h4 class="" dir="auto" id="3feff76c-5e2e-807f-8370-f8f8403c9919">主要觀察角度</h4><p class="" dir="auto" id="3feff76c-5e2e-8069-b28a-fcd42a6a70b2">市場空間、共享使用與日常體驗。</p><p class="" dir="auto" id="3feff76c-5e2e-80ca-b108-e3ce6db40374">展覽中的相關內容呈現市場空間、配置與改造成果，可以從空間使用與功能關係的角度分析。</p><h4 class="" dir="auto" id="3feff76c-5e2e-800b-beaf-d45ccd8936c1">設計思考分析</h4><p class="" dir="auto" id="3feff76c-5e2e-80b1-9782-fee593e19324"><strong>地方需求：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-8001-a5e7-d2a6baf8a53c">需要區分市場原本使用者的需求，與設計團隊希望增加的新體驗。</p><p class="" dir="auto" id="3feff76c-5e2e-804e-80e3-ca4db5fe0281">例如，改善動線與資訊可能直接回應使用需求；增加休息、用餐或交流空間，則需要進一步了解這些功能是否符合原有使用者的期待。</p><p class="" dir="auto" id="3feff76c-5e2e-8040-bfcb-f843bb8f7adb"><strong>需求轉化：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-8056-9779-d2a76d51dd35">可從入口、走道、樓層資訊、攤位辨識與停留空間等方面，檢視設計是否改善使用體驗。</p><p class="" dir="auto" id="3feff76c-5e2e-800e-9170-f4665828454d"><strong>現實限制：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-80c4-8d53-e6238c923cb3">市場空間需要同時滿足顧客使用、攤商工作、清潔維護與通行需求。</p><p class="" dir="auto" id="3feff76c-5e2e-80e3-b9ea-fa6e6b6c55cf">增加新的功能可能帶來新的體驗，但也需要確認它是否與市場原本的營運方式相容。</p><p class="" dir="auto" id="3feff76c-5e2e-8076-b61c-f0ec9d41f944"><strong>社區脈絡：</strong></p><p class="" dir="auto" id="3feff76c-5e2e-8090-a948-d9e786070f00">潛在風險是過度強調新的消費體驗，反而弱化市場原本的採買、工作與日常交流功能。</p><h4 class="" dir="auto" id="3feff76c-5e2e-80ce-a744-cad841134f19">後續研究問題</h4><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-809c-878a-d4f758cd8f03"><li style="list-style-type:disc">入口、動線與樓層資訊是否更容易理解？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8097-8271-c31b71c3649b"><li style="list-style-type:disc">不同年齡與行動能力的使用者是否都能方便使用？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-802b-a19f-cbe776e9ee66"><li style="list-style-type:disc">新增的休息或交流功能是否與原有市場用途互補？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8073-bcc2-d563912205f1"><li style="list-style-type:disc">改造是否改善原本使用者的體驗，而不是只吸引新的客群？</li></ul><h4 class="" dir="auto" id="3feff76c-5e2e-8051-b14b-c57010e4b0f3">初步評價</h4><p class="" dir="auto" id="3feff76c-5e2e-80e2-a166-fe9121e2bf32">這個案例適合探討空間改善與日常功能之間的平衡。是否真正提升使用便利性，以及原有市場功能是否受到支持，仍需要實際觀察與使用者回饋。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8074-a57e-c32268c43af7">7.4 三個案例的比較</h3><table class="simple-table" dir="ltr" id="3feff76c-5e2e-80d1-8b8d-fb7f9806237c"><thead class="simple-table-header"><tr dir="ltr" id="3feff76c-5e2e-8063-8ec6-e6fe42d5b4f5"><th class="simple-table-header-color simple-table-header" id="q[Qw">評估面向</th><th class="simple-table-header-color simple-table-header" id="isv:">南方澳商圈</th><th class="simple-table-header-color simple-table-header" id="Fc?f">臺中第二市場</th><th class="simple-table-header-color simple-table-header" id="omcM">臺北水源市場</th></tr></thead><tbody><tr dir="ltr" id="3feff76c-5e2e-802f-9935-ca79392ffe75"><td class="" id="q[Qw">主要觀察角度</td><td class="" id="isv:">地方文化與探索體驗</td><td class="" id="Fc?f">市場辨識與使用導引</td><td class="" id="omcM">空間使用與日常體驗</td></tr><tr dir="ltr" id="3feff76c-5e2e-80cc-81cd-cda5a1b6ce9d"><td class="" id="q[Qw">設計的潛在價值</td><td class="" id="isv:">連結地方特色與探索</td><td class="" id="Fc?f">改善資訊理解與使用</td><td class="" id="omcM">改善空間體驗與功能</td></tr><tr dir="ltr" id="3feff76c-5e2e-8082-8f5b-c54c25ef15dd"><td class="" id="q[Qw">主要待驗證問題</td><td class="" id="isv:">是否真正回應地方與產業需求</td><td class="" id="Fc?f">使用者是否更容易尋路與使用</td><td class="" id="omcM">新功能是否改善體驗且不排擠原有用途</td></tr><tr dir="ltr" id="3feff76c-5e2e-8082-ab19-c7dc585b1adf"><td class="" id="q[Qw">潛在脈絡風險</td><td class="" id="isv:">過度觀光化</td><td class="" id="Fc?f">為了統一而忽略個別需求</td><td class="" id="omcM">新體驗弱化日常市場功能</td></tr><tr dir="ltr" id="3feff76c-5e2e-804d-a7cf-e935402ddcb7"><td class="" id="q[Qw">現有資料能否證明成功</td><td class="" id="isv:">尚不能</td><td class="" id="Fc?f">尚不能</td><td class="" id="omcM">尚不能</td></tr></tbody></table><p class="" dir="auto" id="3feff76c-5e2e-80b9-bd7d-c5501508cc1c">三個案例面對的問題可能不同，因此不宜只用視覺風格或改造幅度判斷哪個案例最好。</p><p class="" dir="auto" id="3feff76c-5e2e-8052-876a-ccfd375a3628">比較時應該回到各自的設計目標，檢視方案是否適合地方情境，以及實際使用者是否因此受益。</p><hr dir="auto" id="3feff76c-5e2e-8006-8f37-ed3106cf3db2"/><h2 class="" dir="auto" id="3feff76c-5e2e-8077-9cc3-f96c8b72cc61">8. 設計是否破壞原有社區脈絡</h2><h3 class="" dir="auto" id="3feff76c-5e2e-8074-9a01-c03cb4d4d176">8.1 地方改造的兩難</h3><p class="" dir="auto" id="3feff76c-5e2e-8081-adb2-d858abe85d7f">商圈改造通常希望提升辨識度、吸引人潮、改善環境或增加地方價值。</p><p class="" dir="auto" id="3feff76c-5e2e-8066-9cb9-f653f29088a7">但地方原本的價值，不一定都能被設計成一致、整齊或容易被觀光客理解的形式。</p><p class="" dir="auto" id="3feff76c-5e2e-808b-b6b0-c9b5361c41d5">地方特色可能存在於：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-803d-8028-db09e4bd23b4"><li style="list-style-type:disc">不同店家的招牌與經營方式。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-807e-9fcb-de8e445e8041"><li style="list-style-type:disc">居民熟悉的生活動線。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80cc-9a62-f538eeeb9f97"><li style="list-style-type:disc">傳統市場的工作節奏。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8011-9cb5-f45bdaf7d610"><li style="list-style-type:disc">地方產業與空間之間的關係。</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8055-81b3-e4fc86db69fc"><li style="list-style-type:disc">長期累積的記憶、習慣與人際關係。</li></ul><p class="" dir="auto" id="3feff76c-5e2e-80a2-b58f-dfac18bc014d">如果設計只強調統一視覺與觀光吸引力，就可能忽略這些不容易被視覺化的價值。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8028-8345-d026805a4a6b">8.2 改造是否一定會破壞地方特色？</h3><p class="" dir="auto" id="3feff76c-5e2e-80da-b859-cc7533743e93">不一定。</p><p class="" dir="auto" id="3feff76c-5e2e-8087-8b9b-cfb15dda5adb">設計也可能透過改善導引、環境與資訊，讓地方更容易被理解與使用，進而支持原有的生活與經營。</p><p class="" dir="auto" id="3feff76c-5e2e-8021-968c-f0472a4abf63">真正的問題不是「要不要改造」，而是：</p><p class="" dir="auto" id="3feff76c-5e2e-8097-8ce3-c4ab3ac30525"><strong>改造究竟是讓地方更有能力延續自己的生活，還是讓地方更符合外界期待的形象？</strong></p><h3 class="" dir="auto" id="3feff76c-5e2e-80ce-b0ad-c3196a535815">8.3 評估地方脈絡的四個問題</h3><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8024-b5ff-d975e41723a1" start="1" type="1"><li><strong>地方是由誰定義的？</strong> 是設計團隊、政府、觀光客，還是地方居民與店家共同參與？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-8091-8994-f4ae8a34d018" start="2" type="1"><li><strong>哪些價值被保留？</strong> 是否理解地方原有的產業、日常生活與文化意義？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80f9-9cdd-c46308d1b844" start="3" type="1"><li><strong>哪些價值被改變或犧牲？</strong> 是否有人因改造而失去原有的使用方式或表達空間？</li></ol><ol class="numbered-list" dir="auto" id="3feff76c-5e2e-80c1-879e-f5739c57626c" start="4" type="1"><li><strong>地方是否仍然能自主發展？</strong> 設計是否留下後續調整與在地維護的空間？</li></ol><p class="" dir="auto" id="3feff76c-5e2e-800a-ad0e-c5a33751f423">地方設計不應只是替地方建立一個更容易被辨認的形象，也需要尊重地方原本的複雜性。</p><hr dir="auto" id="3feff76c-5e2e-80c5-a6f5-e9c59ac23107"/><h2 class="" dir="auto" id="3feff76c-5e2e-8005-b2ac-ea859107ef0c">9. 綜合分析：如何判斷設計是否真正解決問題</h2><p class="" dir="auto" id="3feff76c-5e2e-8080-825b-d6cc91bc270b">將聲音故事卡、五幕流程與「改造現場」展板放在一起，可以建立一條評估地方設計的證據鏈。</p><h3 class="" dir="auto" id="3feff76c-5e2e-8019-b023-e4fdb422fe34">9.1 從使用者經驗到實際成果</h3><h4 class="" dir="auto" id="3feff76c-5e2e-8063-96fe-f947d9910af3">第一階段：使用者經驗</h4><p class="" dir="auto" id="3feff76c-5e2e-8006-b9a9-fbffc3455964">透過故事卡、訪談與觀察，理解客人、店家與居民如何使用地方，以及他們對地方的期待。</p><p class="" dir="auto" id="3feff76c-5e2e-80a5-b668-eee98d8299ef">核心問題：團隊是否理解不同角色的真實需求？</p><h4 class="" dir="auto" id="3feff76c-5e2e-80b9-85a1-d5c2bd4d075f">第二階段：需求洞察</h4><p class="" dir="auto" id="3feff76c-5e2e-806f-ad4a-f31ebdc48b59">整理重複出現的問題、不同需求之間的衝突，以及地方原有的價值。</p><p class="" dir="auto" id="3feff76c-5e2e-809d-ad37-dd802cf29a1c">核心問題：團隊如何從個人故事中辨認出值得處理的問題？</p><h4 class="" dir="auto" id="3feff76c-5e2e-808e-b7cd-d4476c520b0d">第三階段：設計決策</h4><p class="" dir="auto" id="3feff76c-5e2e-80a7-a5af-f89736d482d3">將需求轉化為具體策略，並說明為什麼選擇某種視覺、空間或服務方案。</p><p class="" dir="auto" id="3feff76c-5e2e-8053-97bb-da34cafb616c">核心問題：最後的設計是否能追溯到前面的研究與需求？</p><h4 class="" dir="auto" id="3feff76c-5e2e-809f-a630-ded2936f4650">第四階段：現場調整</h4><p class="" dir="auto" id="3feff76c-5e2e-8034-9c69-f30adb6a5371">設計進入真實場域後，面對施工條件、預算、工期與利害關係人的需求，進行協商與修正。</p><p class="" dir="auto" id="3feff76c-5e2e-80b1-9dd1-d3c01a614e25">核心問題：調整是讓設計更貼近需求，還是犧牲了原本的重要目標？</p><h4 class="" dir="auto" id="3feff76c-5e2e-80ea-ad43-d7f00395dbb2">第五階段：改造後的結果</h4><p class="" dir="auto" id="3feff76c-5e2e-8006-8efb-f86ea479c001">觀察使用者是否更容易使用空間、理解資訊或找到店家，並確認地方原有的生活功能是否仍受到支持。</p><p class="" dir="auto" id="3feff76c-5e2e-801e-864a-cdab606c017b">核心問題：設計是否真的改善了原本的問題？</p><h3 class="" dir="auto" id="3feff76c-5e2e-80c3-90aa-cec6f6b51600">9.2 五項核心評估標準</h3><table class="simple-table" dir="ltr" id="3feff76c-5e2e-809f-baef-e83824b2faf9"><thead class="simple-table-header"><tr dir="ltr" id="3feff76c-5e2e-8058-aabe-d7e423198552"><th class="simple-table-header-color simple-table-header" id="jz{A">評估標準</th><th class="simple-table-header-color simple-table-header" id="e&gt;^l">需要確認的證據</th></tr></thead><tbody><tr dir="ltr" id="3feff76c-5e2e-80ee-8a1f-d8ff2448c6c3"><td class="" id="jz{A">需求理解</td><td class="" id="e&gt;^l">訪談、觀察與使用者故事是否反映真實情境</td></tr><tr dir="ltr" id="3feff76c-5e2e-808b-ad79-c71dc12fa048"><td class="" id="jz{A">需求轉化</td><td class="" id="e&gt;^l">是否能清楚說明需求如何影響設計決策</td></tr><tr dir="ltr" id="3feff76c-5e2e-80cb-962f-e3c04cb4574e"><td class="" id="jz{A">參與與協商</td><td class="" id="e&gt;^l">店家、居民與其他角色是否有實際參與</td></tr><tr dir="ltr" id="3feff76c-5e2e-8064-9806-da5e62ba8d11"><td class="" id="jz{A">現場調整</td><td class="" id="e&gt;^l">是否記錄方案變更、原因與決策方式</td></tr><tr dir="ltr" id="3feff76c-5e2e-80a6-8e32-f162522a48d5"><td class="" id="jz{A">實際成效</td><td class="" id="e&gt;^l">改造後是否有使用者回饋或其他成效證據</td></tr></tbody></table><h3 class="" dir="auto" id="3feff76c-5e2e-802d-80dc-f7ce53a52167">9.3 本次展覽的初步總結</h3><p class="" dir="auto" id="3feff76c-5e2e-8066-b9d3-fea59e46bc31">從展覽呈現來看，《好市有戲》不只展示改造後的視覺成果，也試圖讓觀眾理解地方研究、參與式設計與現場調整的過程。</p><p class="" dir="auto" id="3feff76c-5e2e-8021-b182-e3d534a21bc4">聲音故事卡讓使用者經驗進入展覽；五幕流程呈現從理解地方到實際設計的工作方向；「BEFORE → ??? → AFTER」則將現場的不確定性與設計調整納入展示。</p><p class="" dir="auto" id="3feff76c-5e2e-80fc-99ce-e1398f11b1a3">這些內容都能引導觀眾以設計思考的角度重新理解商圈改造。</p><p class="" dir="auto" id="3feff76c-5e2e-8008-9d38-f90e5fcaea42">但目前仍不能只憑展覽展示就確認各個專案是否完整回應地方需求、是否成功解決問題，或是否造成社區脈絡的改變。</p><p class="" dir="auto" id="3feff76c-5e2e-804a-97db-c7a5a578d069">更深入的評估需要追蹤使用者故事如何影響設計決策、現場妥協如何發生，以及改造後的實際使用結果。</p><hr dir="auto" id="3feff76c-5e2e-80aa-b8b3-e6204eeaf8b8"/><h2 class="" dir="auto" id="3feff76c-5e2e-80af-93d8-fe21d00a745a">10. 後續研究方向與心得</h2><h3 class="" dir="auto" id="3feff76c-5e2e-809c-8b99-dfbe6e981b6b">10.1 最值得繼續追問的問題</h3><p class="" dir="auto" id="3feff76c-5e2e-80f6-a4ff-c761160384d7">本次觀展最重要的問題，不是設計師最後做出了什麼，而是地方的人如何影響了設計師的選擇。</p><p class="" dir="auto" id="3feff76c-5e2e-8030-80dc-c37564c42b1d">可以繼續追蹤：</p><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8082-ba93-fd7c95086903"><li style="list-style-type:disc">聲音故事卡中有哪些需求真正進入設計決策？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8071-9034-df34475d4eff"><li style="list-style-type:disc">哪些原始方案在現場被修改？修改的原因是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80db-bc30-cea5177786a0"><li style="list-style-type:disc">設計團隊如何協調不同角色之間的需求衝突？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8094-831e-e9ad3d7f9398"><li style="list-style-type:disc">最後的成果是否仍然回應原本的問題？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-80d9-90b4-e3e6179999da"><li style="list-style-type:disc">改造是否改變了地方原有的生活方式？</li></ul><ul class="bulleted-list" dir="auto" id="3feff76c-5e2e-8056-9775-e8fd9b63c60c"><li style="list-style-type:disc">改造完成後，是否有持續的使用者回饋與修正?</li></ul></div></article></main><nav class="worknav"><a href="work3.html">← 上一份作業</a><a href="work5.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

@@ -1,0 +1,815 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>臺灣民主韌性海報 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 07 / DESIGN PORTFOLIO</p><h1>臺灣民主韌性海報</h1><article class="page sans" id="41aff76c-5e2e-80d8-ad2b-e11542da812b"><header><h1 class="page-title" dir="auto"><strong>作業7</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="41aff76c-5e2e-8078-8d36-e1ca9fe87e95">對話連結：<a href="https://chatgpt.com/share/6afb47bc-2094-83ee-b322-512a3210d74b">https://chatgpt.com/share/6afb47bc-2094-83ee-b322-512a3210d74b</a></p><p class="" dir="auto" id="41aff76c-5e2e-8022-bd36-c12e09774735">心得：這次和ai討論有關於參賽設計比賽的作品，我覺得很酷的是ai其實在創意意見上面的給予蠻豐富的，有別於我之前一直以為ai的創意是很空泛的，在創意面上ai反而能帶給我不少靈感來跟他討論。但我覺得目前ai設計的最大問題是，會有一個很明顯的ai感，就算經過大量討論最後的產出也是會有ai獨有的風格。所以我認為在參與這種設計比賽時，ai是給予靈感跟專業設計建議很好的幫手，但如果有那個能力，用專業製圖軟體和攝影等等手法來手搓作品，反而能更好的體現這些創意跟自己的理念。</p><p class="" dir="auto" id="41aff76c-5e2e-80d7-a2ea-ee1f334a1364">圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD7/2026_TISDC_%E9%9F%8C%E6%80%A7%E4%B8%BB%E9%A1%8C%E8%B3%87%E8%A8%8A%E6%B5%B7%E5%A0%B1.png" dir="ltr" id="41aff76c-5e2e-8072-ab7d-faac58a5dab8"><a href="assets/work7/asset01.png"><img loading="lazy" src="assets/work7/asset01.png" style="width:703.9921875px"/></a></figure><p class="" dir="auto" id="41aff76c-5e2e-804a-b198-e81280034bfb">作品：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD7/%E4%BD%9C%E6%A5%AD7_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work1.png" dir="ltr" id="41aff76c-5e2e-80c5-be74-ea362eaf1dce"><a href="assets/work7/asset02.png"><img loading="lazy" src="assets/work7/asset02.png" style="width:703.9921875px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD7/%E4%BD%9C%E6%A5%AD7_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work2.png" dir="ltr" id="41aff76c-5e2e-8086-bf6b-c76b6552617c"><a href="assets/work7/asset03.png"><img loading="lazy" src="assets/work7/asset03.png" style="width:703.9921875px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD7/%E4%BD%9C%E6%A5%AD7_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work3.png" dir="ltr" id="41aff76c-5e2e-80ca-acb6-c24aadf06773"><a href="assets/work7/asset04.png"><img loading="lazy" src="assets/work7/asset04.png" style="width:703.9921875px"/></a></figure><h1 class="" dir="auto" id="41aff76c-5e2e-80e7-a247-cc549ef342d9">2026 TISDC「韌性」｜平面視覺傳達研究與個人創作歷程</h1><blockquote class="" dir="auto" id="41aff76c-5e2e-8061-a588-cdf24623f599">整理範圍：從認識競賽、理解年度主題、探索視覺傳達設計方法，到臺灣民主韌性的個人詮釋與海報實驗。此為討論過程的系統整理，並非所有方向皆已定案。</blockquote><h2 class="" dir="auto" id="41aff76c-5e2e-801a-b4b3-f6437600db3e">01｜競賽是什麼？</h2><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8008-9f01-fe178052b1ad"><li style="list-style-type:disc">*臺灣國際學生創意設計大賽（Taiwan International Student Design Competition, TISDC）**旨在鼓勵國際學生創意交流、發掘新世代設計人才。2026 年設有產品設計、視覺設計、數位動畫、建築與景觀設計、時尚設計五大類別。競賽重視創意概念如何透過設計回應當代議題，而不僅是畫面是否漂亮。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8053-ace3-fa3f230df6ad"><li style="list-style-type:disc">官方網站：<a href="https://www.tisdc.org/rules/theme-and-schedule/">https://www.tisdc.org/rules/theme-and-schedule/</a></li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80c7-acf0-e39d367dc1ed"><li style="list-style-type:disc">2026 年主題說明：<a href="https://www.tisdc.org/en/2026-tisdc-theme-announcement-%C2%B7-2025-tisdc-annual-review/">https://www.tisdc.org/en/2026-tisdc-theme-announcement-%C2%B7-2025-tisdc-annual-review/</a></li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8071-909d-f22512187835"><li style="list-style-type:disc">2026 年報名已於 7 月 15 日截止；本次討論定位為設計研究與作品練習，若未來要投稿需確認下一屆規範。</li></ul><h2 class="" dir="auto" id="41aff76c-5e2e-8049-a1c5-d9c093913779">02｜2026 主題：Resilience／韌性</h2><p class="" dir="auto" id="41aff76c-5e2e-802b-a5bb-fc2f42c3ce04">官方強調：在環境、社會、科技等變動與衝擊中，保持適應、修復、合作與再生的能力，並連結永續發展。韌性不只是「硬撐」或「不被打倒」，也包括<strong>受到衝擊後的調整、重新組織與持續前行</strong>。</p><p class="" dir="auto" id="41aff76c-5e2e-801c-bf67-db8753e23038">可從個人、群體、制度、環境、文化等尺度思考。對視覺設計而言，關鍵不只是說出「韌性」，而是讓畫面的<strong>結構、節奏、材質、動線</strong>本身展現韌性。</p><h2 class="" dir="auto" id="41aff76c-5e2e-802d-824b-c2fae2cbd088">03｜平面視覺傳達設計可以運用什麼技巧？</h2><table class="simple-table" dir="ltr" id="41aff76c-5e2e-80c9-a478-d0132bf0e030"><thead class="simple-table-header"><tr dir="ltr" id="41aff76c-5e2e-8005-b044-cc1ae3c255d9"><th class="simple-table-header-color simple-table-header" id="z|&gt;&lt;">技巧</th><th class="simple-table-header-color simple-table-header" id="qXxv">視覺原理</th><th class="simple-table-header-color simple-table-header" id="&lt;IBT">對「韌性」的運用</th></tr></thead><tbody><tr dir="ltr" id="41aff76c-5e2e-80db-8bf1-f31cda0b09a2"><td class="" id="z|&gt;&lt;">視覺層級與焦點</td><td class="" id="qXxv">字級、尺寸、對比、位置</td><td class="" id="&lt;IBT">讓觀眾先看到衝突，再發現延續與修復</td></tr><tr dir="ltr" id="41aff76c-5e2e-8063-a640-d69037959f72"><td class="" id="z|&gt;&lt;">構圖與視線動線</td><td class="" id="qXxv">斜線、曲線、節奏、方向</td><td class="" id="&lt;IBT">用曲折而不中斷的路徑取代單向上升</td></tr><tr dir="ltr" id="41aff76c-5e2e-8038-995e-f68b595342d3"><td class="" id="z|&gt;&lt;">正負空間</td><td class="" id="qXxv">形與背景相互定義</td><td class="" id="&lt;IBT">用文字圍出臺灣的空白輪廓</td></tr><tr dir="ltr" id="41aff76c-5e2e-8041-a4f6-cf25b0f7325d"><td class="" id="z|&gt;&lt;">重複、變異與韻律</td><td class="" id="qXxv">同一單位反覆但逐漸改變</td><td class="" id="&lt;IBT">代表世代承接與制度變化</td></tr><tr dir="ltr" id="41aff76c-5e2e-80e3-bd49-d9c09d77d219"><td class="" id="z|&gt;&lt;">網格與破格</td><td class="" id="qXxv">秩序、壓縮、突破</td><td class="" id="&lt;IBT">表達受限制的公共空間如何被重新組織</td></tr><tr dir="ltr" id="41aff76c-5e2e-801b-bdbe-d536ce716827"><td class="" id="z|&gt;&lt;">圖像符號與隱喻</td><td class="" id="qXxv">讓形狀承載抽象意義</td><td class="" id="&lt;IBT">線條、裂縫、織網、圓點、邊界</td></tr><tr dir="ltr" id="41aff76c-5e2e-80a2-b5d5-fb671cf84189"><td class="" id="z|&gt;&lt;">字體設計與編排</td><td class="" id="qXxv">字重、字距、變形、遮蔽</td><td class="" id="&lt;IBT">讓「發聲」的媒介成為作品主角</td></tr><tr dir="ltr" id="41aff76c-5e2e-8054-b702-d1950853dc74"><td class="" id="z|&gt;&lt;">材質與媒介</td><td class="" id="qXxv">紙張、印刷、數位影像差異</td><td class="" id="&lt;IBT">表現歷史時間、記憶與延續</td></tr><tr dir="ltr" id="41aff76c-5e2e-803b-aeff-ece4a5b59e13"><td class="" id="z|&gt;&lt;">色彩系統</td><td class="" id="qXxv">有限色彩、對比、層次</td><td class="" id="&lt;IBT">黑、米白、暗紅建立張力；避免純裝飾</td></tr><tr dir="ltr" id="41aff76c-5e2e-800e-86eb-e574e0ce3ed2"><td class="" id="z|&gt;&lt;">資訊與史料倫理</td><td class="" id="qXxv">引文、年份、圖像來源</td><td class="" id="&lt;IBT">不把生成圖片當史實，不把改寫當原話</td></tr></tbody></table><p class="" dir="auto" id="41aff76c-5e2e-807d-88ac-ef0085c03a81"><strong>設計判準：</strong> 每個視覺元素都應回答「它為什麼存在？」若紅線、裂紙、黑白濾鏡只是製造抗爭氛圍，卻沒有敘事功能，就需要重新思考。</p><h2 class="" dir="auto" id="41aff76c-5e2e-8067-87ca-c0236051ea40">04｜個人對「韌性」的理解：臺灣民主韌性</h2><p class="" dir="auto" id="41aff76c-5e2e-805c-99cc-e0d1e96013da">最初想到的是臺灣人民從戒嚴、白色恐怖、政治壓迫與民主運動，逐步走向今日民主制度的歷史。核心不是單純歌頌勝利，而是<strong>反思與警醒</strong>：</p><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8098-aa15-eb317b9f21ce"><li style="list-style-type:disc">我們如此習慣自由，以至於可能忘記自由曾經不存在。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-808a-8fa2-e041a3fe8468"><li style="list-style-type:disc">我們今日習以為常的自由，曾是上一個世代努力爭取的未來。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80e8-83d8-c636574626b4"><li style="list-style-type:disc">「他們走過的歷史，是我們正在過的日常。」</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8045-9fca-e653b7fb14d0"><li style="list-style-type:disc">「生活即是政治，所以其實我們沒有沉默的本錢。」</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80e3-bd5f-f164eb49a2dd"><li style="list-style-type:disc">民主韌性不是永遠向上，而是遭遇衝突、挫折與分歧後，仍能持續參與、調整、修復與前進。</li></ul><p class="" dir="auto" id="41aff76c-5e2e-80d8-a723-ff5aba6dba33"><strong>概念轉譯：</strong>「韌性」＝跨世代的發聲、接力與持續參與，而非單次抗爭的勝利。避免把臺灣民主史說成沒有曲折、毫無爭議的直線進步史；不同運動各有不同歷史背景及訴求。</p><h2 class="" dir="auto" id="41aff76c-5e2e-80c5-b994-e63a21a575ad">05｜第一階段：真實歷史攝影拼貼《接棒》</h2><p class="" dir="auto" id="41aff76c-5e2e-808f-ac26-f6146e769e83"><strong>想法：</strong> 使用不同年代的真實紀實照片，讓人物的舉手、伸手、發聲、行進等動作跨越照片邊界，產生「一代接一代」的視覺連續性。</p><p class="" dir="auto" id="41aff76c-5e2e-8015-b70b-c280bb4daefe">研究過的事件包括 1979 美麗島事件、1987 解嚴、1990 野百合學運、1996 首次總統直選、2014 太陽花學運，以及當代投票或公共討論等日常公民行動。它們不是同一種運動，也不能只用同一套視覺符號概括。</p><p class="" dir="auto" id="41aff76c-5e2e-80a8-87f1-eddf88d1a7ec"><strong>嘗試的構圖：</strong> 破碎網格、斜向上升、撕裂紙張、紅色連結線、黑白影像。使用者偏好「人物動作的世代接力」，也希望完全不要文字，讓畫面自己說話。</p><p class="" dir="auto" id="41aff76c-5e2e-8006-95f1-fa20cc9b05c2"><strong>檢討：</strong></p><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-8091-9a6f-c17bec3abd94" start="1" type="1"><li>第一版留白太多，畫面較空；補滿後又過度擁擠、缺少主次。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80a9-9cf9-c87179fa3492" start="2" type="1"><li>紅線和撕裂效果雖有張力，但可能只是裝飾；應讓它們具有「連結／阻礙／修復」功能。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-800c-87a2-e593b983ca7a" start="3" type="1"><li>影像風格過度統一，容易讓不同年代看起來像同一場抗爭。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-8085-a3ef-ec20bbc4f697" start="4" type="1"><li>只看得到抗爭，不一定看得到「民主韌性」或「世代接力」。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80c0-a2d5-da73078e8f46" start="5" type="1"><li>單向上升可能誤示民主化必然進步；可改成受阻、迂迴、再延伸的非線性動線。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-8017-a4fc-dbf42f471e77" start="6" type="1"><li>最後可落在普通的投票、課堂舉手或公共討論，將歷史連回生活。</li></ol><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-801c-a4c0-db595bc35a1a"><li style="list-style-type:disc">*重要倫理：**先前 AI 生成的示意圖不是歷史紀實照片；正式作品應使用查證過的原始影像並確認授權、來源、事件與年代。</li></ul><h2 class="" dir="auto" id="41aff76c-5e2e-80d8-94a5-d27ede596b73">06｜第二階段：不用照片，改用符號說故事</h2><p class="" dir="auto" id="41aff76c-5e2e-8076-b37f-cdd503ec7653">提出五種視覺隱喻：</p><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80a1-bb52-d0e3b5483e95" start="1" type="1"><li><strong>穿透的線條</strong>：面對阻礙，仍尋找路徑。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-808e-98b3-e984fbd220bd" start="2" type="1"><li><strong>秩序中的裂縫</strong>：受控制的結構產生偏移與重組。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80fd-b5fd-efe6b64292c7" start="3" type="1"><li><strong>交織的網</strong>：不同群體互相支撐，形成集體韌性。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80ec-b0ba-fc1b10bb3985" start="4" type="1"><li><strong>突破框架的形狀</strong>：受限制的空間逐步打開。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80a8-aeca-cffdaa5e8c76" start="5" type="1"><li><strong>世代傳遞的圓點</strong>：相同符號跨世代接續與變異。</li></ol><p class="" dir="auto" id="41aff76c-5e2e-80c1-a7a5-e5237b137cdf">也實驗了<strong>臺灣輪廓與負空間</strong>：透過幾何元素圍塑臺灣形狀，讓島嶼輪廓成為觀眾第二眼才看見的訊息。重點是「符號如何變化」，而不是把所有象徵物堆疊在一起。</p><h2 class="" dir="auto" id="41aff76c-5e2e-8018-a9fe-fbb704819f66">07｜第三階段：純文字 Typography Poster</h2><p class="" dir="auto" id="41aff76c-5e2e-805b-9658-d7d39547775d">新的發現是：<strong>文字本身就是表達思想的媒介</strong>。若要談言論自由，讓文字成為主角具有形式與內容一致的力量。</p><p class="" dir="auto" id="41aff76c-5e2e-8094-a054-e82ad3500d42">討論過的手法：</p><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8052-89b8-c7903e25b19d"><li style="list-style-type:disc">被消音的文字：遮蔽、刪除、缺字、筆畫突破。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80f0-91d1-f7b014d6ea25"><li style="list-style-type:disc">重複的聲音：同一句話不斷出現，位置、大小與方向變化。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80da-a87e-c5f922cbc8cc"><li style="list-style-type:disc">擴張的自由：從緊縮字距到開放空間。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8087-9ba3-df8e8b7f1f34"><li style="list-style-type:disc">從「我」到「我們」：個體組成集體。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8088-9ff7-edf7bc28006a"><li style="list-style-type:disc">永遠寫不完的自由：文字超出畫面，象徵未完待續。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80a0-aab5-ff3bc86fc25e"><li style="list-style-type:disc">《我們還能說》：使用「我不同意」「我想知道為什麼」等日常語句，讓觀眾意識到日常表達也與自由有關。這些是創作語句，不是歷史引文。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80e3-9540-c3a98af8dada"><li style="list-style-type:disc">*設計風險：**僅寫「自由」可能太抽象、像一般宣言；必須帶入臺灣歷史的語言、字體與具體脈絡。</li></ul><h2 class="" dir="auto" id="41aff76c-5e2e-80ea-b77e-f4db4adc3355">08｜第四階段：一代一句，未完待續</h2><p class="" dir="auto" id="41aff76c-5e2e-8097-8d68-ffcbe924055a"><strong>最新主要方向：蒐集不同民主歷史時期的真實訴求、運動標語、布條文字與代表性發言，以大量文字圍繞出臺灣的負空間</strong>。</p><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-80b8-a0cb-c463d1e4e46d"><li style="list-style-type:disc"><strong>遠看是臺灣：</strong> 整體文字群形成島嶼輪廓。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8089-ade2-d988bbf5f046"><li style="list-style-type:disc"><strong>近看是歷史：</strong> 看見不同年代的具體訴求。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8075-96c8-e83cbdece37c"><li style="list-style-type:disc"><strong>細看是韌性：</strong> 文字經歷擠壓、斷裂、錯位、接續與重組。</li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-800c-b61c-c3758642e0f3"><li style="list-style-type:disc"><strong>最後留白：</strong> 象徵民主不是已完成的故事，仍有下一代尚待書寫的空間。</li></ul><p class="" dir="auto" id="41aff76c-5e2e-802b-80d7-e27bf92c681d">暫定名稱：<strong>《一代一句，未完待續》</strong>。初步色彩：黑、米白、暗紅；無照片、無插畫、可不加額外標題。以字體層級、方向、疊印、負空間與印刷肌理建立視覺張力。</p><h3 class="" dir="auto" id="41aff76c-5e2e-8060-996e-fe75a2404caf">初步語句素材（正式使用前須逐句核對）</h3><table class="simple-table" dir="ltr" id="41aff76c-5e2e-8087-ab81-ef32b0a54778"><thead class="simple-table-header"><tr dir="ltr" id="41aff76c-5e2e-80d6-9f88-d430efc3fd24"><th class="simple-table-header-color simple-table-header" id="FXg]">時期</th><th class="simple-table-header-color simple-table-header" id="&lt;Psu">候選語句</th><th class="simple-table-header-color simple-table-header" id="xVXl">使用提醒</th></tr></thead><tbody><tr dir="ltr" id="41aff76c-5e2e-806b-9139-f60e12cdb4c5"><td class="" id="FXg]">1947</td><td class="" id="&lt;Psu">改革臺灣省政治</td><td class="" id="xVXl">對照二二八事件處理委員會史料</td></tr><tr dir="ltr" id="41aff76c-5e2e-8044-a387-d6a473d39671"><td class="" id="FXg]">1983</td><td class="" id="&lt;Psu">臺灣的前途，應由臺灣全體的住民共同決定</td><td class="" id="xVXl">對照黨外共同政見原文</td></tr><tr dir="ltr" id="41aff76c-5e2e-8087-95a2-d99df3b8dc5f"><td class="" id="FXg]">1986</td><td class="" id="&lt;Psu">要自由、要民主、不要戒嚴</td><td class="" id="xVXl">對照 519 綠色行動史料</td></tr><tr dir="ltr" id="41aff76c-5e2e-8069-9c54-eeed4cb49f2f"><td class="" id="FXg]">1980 年代</td><td class="" id="&lt;Psu">爭取百分之百的言論自由</td><td class="" id="xVXl">對照鄭南榕與《自由時代》資料</td></tr><tr dir="ltr" id="41aff76c-5e2e-80a6-a092-d82b02f76a41"><td class="" id="FXg]">1990</td><td class="" id="&lt;Psu">解散國民大會</td><td class="" id="xVXl">野百合學運訴求</td></tr><tr dir="ltr" id="41aff76c-5e2e-80ae-8ab7-dfb19c07564d"><td class="" id="FXg]">1990</td><td class="" id="&lt;Psu">廢除臨時條款</td><td class="" id="xVXl">野百合學運訴求</td></tr><tr dir="ltr" id="41aff76c-5e2e-802b-939d-ed67128dacc0"><td class="" id="FXg]">2008</td><td class="" id="&lt;Psu">修改集會遊行法</td><td class="" id="xVXl">野草莓學運訴求</td></tr><tr dir="ltr" id="41aff76c-5e2e-809c-bfe9-f9d924380a16"><td class="" id="FXg]">2014</td><td class="" id="&lt;Psu">捍衛民主、退回服貿</td><td class="" id="xVXl">太陽花學運相關訴求與文物</td></tr><tr dir="ltr" id="41aff76c-5e2e-8048-94b3-fb72bbc30ea2"><td class="" id="FXg]">2024</td><td class="" id="&lt;Psu">沒有討論，不是民主</td><td class="" id="xVXl">需核對青鳥行動的原始標語記錄</td></tr></tbody></table><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8010-a2e0-c5dd1da777e8"><li style="list-style-type:disc">*區分三類文字：**① 可查證的歷史原文／運動口號；② 從長篇政見摘取的短語；③ 設計者自己提煉的概念詞（如自由、尊嚴、參與）。不要把後兩者偽裝成原始歷史引文。</li></ul><h2 class="" dir="auto" id="41aff76c-5e2e-8066-b2f5-eda81cdda5a2">09｜最後形成的設計觀點</h2><p class="" dir="auto" id="41aff76c-5e2e-807b-ac40-e66e95080742">這個創作歷程從<strong>人物紀實</strong>走向<strong>抽象符號</strong>，再走向<strong>歷史文字</strong>：</p><blockquote class="" dir="auto" id="41aff76c-5e2e-808b-9678-eff9b15d205b">從用人物呈現抗爭，到用符號呈現韌性，最後讓不同世代曾經說出的話，圍出今天仍能自由發聲的臺灣。</blockquote><p class="" dir="auto" id="41aff76c-5e2e-8077-a4c8-cd20ed6cf46c">作品要表達的不是「臺灣民主已經完成」，而是<strong>自由來自前人的行動，也需要今日持續參與、思考與維護</strong>。在純文字海報中，<strong>內容（歷史的聲音）與形式（文字的排列、受阻與延續）應共同傳達這件事</strong>。</p><h2 class="" dir="auto" id="41aff76c-5e2e-80cd-a331-f0fcff0c355b">10｜下一步工作與待驗證事項</h2><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80fe-8769-c038131fd474" start="1" type="1"><li>建立完整的歷史語句清單：年份、事件、原文、出處、史料連結、是否有授權問題。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80a5-bd9c-fb5274696e9b" start="2" type="1"><li>精選 8–12 句作為主層文字，其他短語作為背景肌理；避免塞入太多而犧牲可讀性。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-8099-9207-f2f601ecc7ac" start="3" type="1"><li>製作三種黑白小稿：文字填滿臺灣、文字圍出臺灣負空間、文字本身組成島嶼邊界。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-806f-b3a0-fb1f3bf1f5a7" start="4" type="1"><li>測試遠看輪廓、中看層級、近看文字的三段式閱讀體驗。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-807e-bb12-e9c957ebee5e" start="5" type="1"><li>確認是否需要將「民主」以外的韌性面向帶入，避免主題只剩歷史年表。</li></ol><ol class="numbered-list" dir="auto" id="41aff76c-5e2e-80fd-ada4-f38c49fe6be2" start="6" type="1"><li>檢查競賽最新規格、作品形式與年份要求；本案屬於 2026 主題研究。</li></ol><hr dir="auto" id="41aff76c-5e2e-801a-8457-eb0697be5423"/><p class="" dir="auto" id="41aff76c-5e2e-80a3-9c69-dceb11056148"><strong>資料參考：</strong></p><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-801d-9701-c4f616442759"><li style="list-style-type:disc">TISDC 2026 官方時程與類別：<a href="https://www.tisdc.org/rules/theme-and-schedule/">https://www.tisdc.org/rules/theme-and-schedule/</a></li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-801b-9396-fc66bd4a1857"><li style="list-style-type:disc">TISDC 2026 主題公布：<a href="https://www.tisdc.org/en/2026-tisdc-theme-announcement-%C2%B7-2025-tisdc-annual-review/">https://www.tisdc.org/en/2026-tisdc-theme-announcement-%C2%B7-2025-tisdc-annual-review/</a></li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8012-984b-d6e4ddbfbb3c"><li style="list-style-type:disc">TISDC 官方徵件簡章：<a href="https://www.tisdc.org/wp-content/uploads/2026TISDC-info-%E4%B8%AD%E6%96%87_.pdf">https://www.tisdc.org/wp-content/uploads/2026TISDC-info-%E4%B8%AD%E6%96%87_.pdf</a></li></ul><ul class="bulleted-list" dir="auto" id="41aff76c-5e2e-8066-b855-d58f706cd542"><li style="list-style-type:disc">*註：**以上歷史語句承接本次討論的初步素材整理，尚非逐條完成原始文獻查核的正式引文庫。</li></ul></div></article></main><nav class="worknav"><a href="work6.html">← 上一份作業</a><a href="work8.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

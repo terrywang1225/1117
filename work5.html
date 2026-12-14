@@ -1,0 +1,815 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canva 設計演練 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 05 / DESIGN PORTFOLIO</p><h1>Canva 設計演練</h1><article class="page sans" id="40cff76c-5e2e-8035-b587-f0c7ecd91bb1"><header><h1 class="page-title" dir="auto"><strong>作業5 | canva設計演練</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="40cff76c-5e2e-80eb-a6b2-cbcf0bf49dd4">對話連結：<a href="https://share.gemini.google/NUFYiJX68ZPh">ai共學設計演練</a></p><p class="" dir="auto" id="40cff76c-5e2e-8024-b180-c1f8887d3e82">作品連結：<a href="https://canva.link/k9jqjdsu5weenfh">設計一：宣傳單</a> <a href="https://canva.link/4h0el5zncsmteww">設計二：名片</a></p><p class="" dir="auto" id="40cff76c-5e2e-8019-8ec0-e578e4349a89">共學心得：在真正進入 canva 實作之前，我和 ai 的討論其實滿侷限的，它給的多半是「配色要和諧、主視覺要吸睛」這類的通則，而且缺乏實際製作時的脈絡與手感。直到我把包種茶節宣傳單與雙主修名片的半成品圖跟製作痛點丟給它，並帶著我自己觀察到的問題去討論，對話才真正深入。像是在宣傳單上，我提出希望有「企管系的專業嚴謹，又要有對高中生親民的親民形象」定位後，我們才聚焦到更具體的細節。而在名片討論中，也是透過實際檢視版面，才決定大膽刪掉無效版面，把焦點留給 LinkedIn 跟留下俐落的聯絡資訊。這次經驗讓我深刻體會到，和 ai 共學必須建立在自己的實作與驗證之上。如果沒有帶著具體的問題與背景脈絡去碰撞，ai 就只會給出通用範本；只有自己動手試一遍，才能藉由討論把零散的排版直覺，收斂成合理的微調跟具體的設計邏輯。</p><p class="" dir="auto" id="40cff76c-5e2e-80fc-b69b-eed1862b3ce3">作品：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD5%20canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E8%A8%AD%E8%A8%88%E6%AA%941.png" dir="ltr" id="40cff76c-5e2e-808c-9dd2-c5bb25db101b" style="text-align:left"><a href="assets/work5/asset01.png"><img loading="lazy" src="assets/work5/asset01.png" style="width:240px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD5%20canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E8%A8%AD%E8%A8%88%E6%AA%942.png" dir="ltr" id="40cff76c-5e2e-80be-adfe-f138e27b315c" style="text-align:left"><a href="assets/work5/asset02.png"><img loading="lazy" src="assets/work5/asset02.png" style="width:432px"/></a></figure><h1 class="" dir="auto" id="40cff76c-5e2e-804a-a803-d9303ce6448a">視覺設計與排版實務整理筆記</h1><h2 class="" dir="auto" id="40cff76c-5e2e-804e-b73e-dee7b47a6ffc">專案一：政大包種茶節企管系宣傳單</h2><h3 class="" dir="auto" id="40cff76c-5e2e-8075-b098-f0d5abcf2c8d">1. 設計理念與定位</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8063-bc6b-cbf4dd1d26e8"><li style="list-style-type:disc"><strong>骨架專業，溫度親民</strong>：以現代雜誌編排感（Editorial Poster Style）為基礎，利用俐落的垂直網格系統與大面積留白建立商學院的嚴謹與權威；同時透過有溫度的真實互動照片、同理高中生的文案切角破除距離感。<p class="" dir="auto" id="40cff76c-5e2e-801c-ae6b-f7f96868d7db">JPG</p></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80f2-8e04-e8ef9ddd7878"><li style="list-style-type:disc"><strong>色彩配置（70 / 20 / 10 原則）</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80dc-be55-d919afcff3dd"><li style="list-style-type:circle"><strong>背景底色（60%–70%）</strong>：<code>#F5F4F0</code>（溫潤米白紙感），取代生硬刺眼的純白，營造人文雜誌與茶節氛圍。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80de-84f9-ca63b3cb0e6d"><li style="list-style-type:circle"><strong>主標題色（20%–30%）</strong>：<code>#0A2540</code>（深海軍藍 / 政大藍），字重大、視覺沉穩，奠定商學院大氣與信賴感。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8092-ac42-c5919b4b3a64"><li style="list-style-type:circle"><strong>跳色點綴（10%）</strong>：加重飽和度的焦糖暖橘／磚紅，用於重點標籤、符號與導航，注入青春朝氣並確保米白底上的辨識度。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80cc-bbfd-cdca845c8142"><li style="list-style-type:circle"><strong>內文資訊色</strong>：深石板灰（<code>#334155</code>），避免純黑的生硬與淺色的漂浮感，確保閱讀清晰度。</li></ul></li></ul><h3 class="" dir="auto" id="40cff76c-5e2e-8051-ac93-eb46d5f02926">2. 成品視覺架構與文案階層（依成品分析）</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-806f-a0c5-f357bf6959c5"><li style="list-style-type:disc"><strong>中央核心大標</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80ba-a1b7-d6f5a79703e9"><li style="list-style-type:circle"><code>NCCU BA</code> 雙行特粗無襯線黑體（Bold / Black），佔據中上視覺錨點，下緣與主體人物形成微景深層次。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-809b-a57e-d112468d88b0"><li style="list-style-type:disc"><strong>核心主視覺</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8086-aac0-e25c07f0099a"><li style="list-style-type:circle">大學生團隊穿著 smart-casual 圍桌熱烈討論商業個案的去背群像，自帶自然接觸面陰影，真實傳達團隊合作與平易近人的氛圍。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80b4-80c1-f8bd8568efaa"><li style="list-style-type:disc"><strong>左下內容亮點</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8060-959d-f5d76aa598ed"><li style="list-style-type:circle">條列清晰的活動內容（<code>學長姐 1 對 1 諮詢</code>、<code>打破企管迷思</code>、<code>互動闖關抽系產</code>），字型統一為現代黑體，間距分明。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8061-914f-d9889ba14e43"><li style="list-style-type:disc"><strong>右下行動與識別</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-809e-be29-dcbedbdc3d78"><li style="list-style-type:circle">企管系所 Logo 搭配 <code>LOCATION : 四維堂前</code>，達成全圖底部的重量平衡。</li></ul></li></ul><h2 class="" dir="auto" id="40cff76c-5e2e-8084-ada0-f25a2e16efd9">專案二：個人商務與學術雙主修名片</h2><h3 class="" dir="auto" id="40cff76c-5e2e-8079-8bc4-fa10b76346ef">1. 設計理念與定位</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80a0-853f-e0b64f37de0e"><li style="list-style-type:disc"><strong>成熟俐落但不失大學生活力</strong>：承襲現代企業商務感（Modern Corporate）的幾何箭頭與色塊，展現商管專業；融入活潑的亮橘跳色，並結合新世代數位人脈工具（LinkedIn、專業信箱），突顯跨域與敏捷特質。</li></ul><h3 class="" dir="auto" id="40cff76c-5e2e-80b9-a766-cb4f8910cb35">2. 成品資訊架構與細節調整（依成品分析）</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80d6-81d6-f524c34b6877"><li style="list-style-type:disc"><strong>主視覺頭像</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-808f-9443-c35430e79335"><li style="list-style-type:circle">左側圓形框置入穿著西裝正裝、自信微笑的個人形象照，專業度高且親和力足。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8037-b5de-f1463be73d4e"><li style="list-style-type:disc"><strong>姓名與身份標籤</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-805c-a592-c67cafba9a75"><li style="list-style-type:circle"><strong>姓名大標</strong>：<code>TING-RUEI, WANG</code>，採用深海軍藍特粗字體。（實務微調建議：日常商務場合可使用 <code>TING-RUEI (TERRY) WANG</code> 或 <code>TERRY WANG</code>，省去逗號更俐落）。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80b8-8bc5-f4e26094f0db"><li style="list-style-type:circle"><strong>次標身份</strong>：<code>NCCU Business Administration × Advertising</code>，清楚標示政大企管與廣告雙主修跨領域背景。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80b3-a674-d7c9a410a39b"><li style="list-style-type:disc"><strong>精準聯絡資訊（去蕪存菁）</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80cf-8b5a-d4aee886fa73"><li style="list-style-type:circle">淘汰無效的實體門牌地址，保留核心渠道：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-809d-b1bc-e9ab4e76b93a"><li style="list-style-type:square">📞 <code>+886 919135603</code>（可分段為 <code>+886 919 135 603</code> 提升可讀性）。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-805f-a617-d57505bb7604"><li style="list-style-type:square">🌐 <code>[www.linkedin.com/in/](https://www.linkedin.com/in/)...</code>（專業商務人脈連結，可換為專屬 in 圖示並自訂精簡網址）。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8083-985d-e4eee0923c89"><li style="list-style-type:square">✉️ <code>terrywang1225@gmail.com</code>（乾淨專業的電子信箱）。</li></ul></li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80be-92ef-dbf4086cf2df"><li style="list-style-type:disc"><strong>背面延伸規劃</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8071-b431-d2aa074abe63"><li style="list-style-type:circle">可配置深海軍藍向量個人 QR Code 搭配 <code>LET'S CONNECT</code>，方便現場快速掃碼加好友。</li></ul></li></ul><h2 class="" dir="auto" id="40cff76c-5e2e-80e3-b74c-eecc4bb1be89">共通 Canva 設計技巧與排版實務</h2><h3 class="" dir="auto" id="40cff76c-5e2e-8044-9d3c-ef3347e8abc3">1. 影像處理與去背融合</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8073-9783-eed439073c7a"><li style="list-style-type:disc"><strong>去背與接觸陰影</strong>：使用「編輯照片 &gt; 移除背景」後，在「效果 &gt; 陰影」中加入「接觸面陰影（Ground Shadow）」或柔和投影，避免物件或人物浮在背景上。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80de-b635-d26d8d1d164f"><li style="list-style-type:disc"><strong>色調統一</strong>：照片若與底色風格不搭，可微調「暖色度（Warmth）」+5~+10 或稍微降低飽和度，使攝影素材融入紙質感。</li></ul><h3 class="" dir="auto" id="40cff76c-5e2e-80c2-bf7d-f2837ee4440f">2. 字體排印與視覺階層（Typography）</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80f9-9386-c32c27a0d1b7"><li style="list-style-type:disc"><strong>字體家族統一</strong>：同一畫面字體種類不超過 2–3 種，避免現代無襯線黑體與傳統古典襯線宋體混雜造成風格衝突。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80fb-a798-eb5c9ce6ec9a"><li style="list-style-type:disc"><strong>字距（Letter Spacing）與行距（Line Spacing）</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-800e-9e44-ea8a809c3340"><li style="list-style-type:circle"><strong>大標題</strong>：全大寫英文或粗體中文將字距設為 <code>10</code> 到 <code>30</code>，緊湊有力。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8044-9122-d53d51e4f596"><li style="list-style-type:circle"><strong>內文小字</strong>：行距拉大至 <code>1.4 ~ 1.6</code>，字距微調 <code>+10 ~ +20</code>，創造舒適閱讀感。</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-8085-bace-d2f386ddf982"><li style="list-style-type:disc"><strong>標點符號排版</strong>：中文條列重點時，避免全形冒號造成斷裂大空格，改用「半形冒號＋半形空格」或「直線符號 ｜」讓節奏更現代俐落。</li></ul><h3 class="" dir="auto" id="40cff76c-5e2e-80c5-a087-e022aa0e1930">3. 色彩對比與可讀性</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-807b-b138-fc7f448f6085"><li style="list-style-type:disc"><strong>拒絕低對比色</strong>：米白底色上切忌使用明度過高的淺粉、淡橘，否則實體印刷或遠看時文字會消失。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80df-97aa-cb1549c5d70f"><li style="list-style-type:disc"><strong>善用顏色提取工具</strong>：點擊文字顏色時利用 Canva 自動產生的「相片中的色彩」，直接吸取照片中的深藍或卡其暖色，維持色調和諧。</li></ul><h3 class="" dir="auto" id="40cff76c-5e2e-8015-a342-d93a300f3bba">4. 格線對齊與印刷安全（Print &amp; Layout）</h3><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-801d-9b23-ea5ca631f613"><li style="list-style-type:disc"><strong>輔助線與邊距</strong>：務必開啟「檢視設定 &gt; 顯示尺標與輔助線」及「顯示邊距」，確保左右兩側資訊嚴格對齊，維持商學院嚴謹的版面網格。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80ab-8f88-d4fc2dcb9dc1"><li style="list-style-type:disc"><strong>印刷準備</strong>：<ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80c6-b2c0-f9b788a6e38c"><li style="list-style-type:circle">開啟「顯示印刷出血」，確認最外側文字與人像皆在裁切安全線內。</li></ul><ul class="bulleted-list" dir="auto" id="40cff76c-5e2e-80f3-adbf-c7025828d57a"><li style="list-style-type:circle">實體輸出時，下載格式選擇 <strong>「PDF 印刷（CMYK 模式）」</strong>，防止印製品質與顏色失真。</li></ul></li></ul></div></article></main><nav class="worknav"><a href="work4.html">← 上一份作業</a><a href="work6.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>

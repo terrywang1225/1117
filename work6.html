@@ -1,0 +1,816 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>政大學院介紹手冊 | Terry Wang</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+
+@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><link rel="stylesheet" href="css/works.css"></head><body><div class="shell"><nav class="worknav"><a href="index.html">TERRY WANG / 首頁</a><a href="index.html#ai-learning">AI 共學</a><a href="work9.html">桌曆設計</a></nav><main><p class="kicker">WORK 06 / DESIGN PORTFOLIO</p><h1>政大學院介紹手冊</h1><article class="page sans" id="421ff76c-5e2e-8048-adce-ed14785ae709"><header><h1 class="page-title" dir="auto">作業6</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="421ff76c-5e2e-804a-9d8f-cf37d67e113a">對話連結：<a href="https://chatgpt.com/share/6b0430e8-ef64-83e8-9c5e-efd77755d5f2">https://chatgpt.com/share/6b0430e8-ef64-83e8-9c5e-efd77755d5f2</a></p><p class="" dir="auto" id="421ff76c-5e2e-8007-a748-fa10132cd290">心得：這次在設計政大學院介紹手冊的過程中，我發現如果只是單純請 AI 提出設計方向，得到的常是視覺統一、色彩區分等比較籠統的建議。直到開始明確設定受眾、裝幀形式與視覺風格，討論才逐漸深入。像是在規劃主冊與分冊時，會需要思考如何兼顧政大的整體識別與各學院的獨特性，而不只是單純更換配色。另外，當我請 AI 將設計概念生成示範圖片後，也發現文字上看似合理的構想，實際呈現時仍可能出現視覺層級不明確的問題。這讓我體會到，AI 並不是直接給出設計答案的工具，而是協助自己整理想法與驗證概念的媒介。只有帶著明確的需求持續討論，並透過實際視覺呈現反覆檢視，才能將抽象的設計直覺轉化成更具體的設計邏輯。</p><p class="" dir="auto" id="421ff76c-5e2e-80ea-8d5b-f36182c84664">圖卡：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD6/%E5%BE%9E%E9%98%B2%E7%81%BD%E6%89%8B%E5%86%8A%E5%88%B0%E6%94%BF%E5%A4%A7%E5%AD%B8%E9%99%A2%E8%A8%AD%E8%A8%88.png" dir="ltr" id="421ff76c-5e2e-809a-a027-f8db4e0d9df5"><a href="assets/work6/asset01.png"><img loading="lazy" src="assets/work6/asset01.png" style="width:1199px"/></a></figure><p class="" dir="auto" id="421ff76c-5e2e-80d1-8d69-dd4c2fb10002">作品：</p><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD6/%E4%BD%9C%E6%A5%AD6_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work1.png" dir="ltr" id="421ff76c-5e2e-8095-9f03-f3510cd077e2"><a href="assets/work6/asset02.png"><img loading="lazy" src="assets/work6/asset02.png" style="width:1086px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD6/%E4%BD%9C%E6%A5%AD6_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work2.png" dir="ltr" id="421ff76c-5e2e-8006-b08e-ed8c830adab8"><a href="assets/work6/asset03.png"><img loading="lazy" src="assets/work6/asset03.png" style="width:1086px"/></a></figure><figure class="image" data-notion-image="%E4%BD%9C%E6%A5%AD6/%E4%BD%9C%E6%A5%AD6_113305043_%E7%8E%8B%E8%8E%9B%E7%9D%BF_work3.png" dir="ltr" id="421ff76c-5e2e-80eb-86c1-d3ba76d68c50"><a href="assets/work6/asset04.png"><img loading="lazy" src="assets/work6/asset04.png" style="width:1122px"/></a></figure><h1 class="" dir="auto" id="421ff76c-5e2e-803b-b0e7-e12794d7fcc3"><strong>視覺傳達設計研究與實作：從防災手冊到政大學院介紹手冊</strong></h1><blockquote class="" dir="auto" id="421ff76c-5e2e-80f8-a0ce-fab5d2687390"><strong>討論主題：</strong> 視覺傳達設計分析、國際案例比較、設計方法、需求規格化與出版品設計實作<p class="" dir="auto" id="421ff76c-5e2e-80b1-9165-ca096099cce2"><strong>最終設計企劃：</strong> NCCU / MANY PERSPECTIVES — 政治大學學院介紹手冊</p><p class="" dir="auto" id="421ff76c-5e2e-80f4-9499-d78d33602dae"><strong>核心概念：</strong> 一所政大，多種觀看世界的方式。</p></blockquote><h2 class="" dir="auto" id="421ff76c-5e2e-80ad-b2f6-d50e8e84fb9b"><strong>一、研究起點：臺灣《災害應變參考程序手冊》</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-80c7-a076-de984455eff2"><strong>1.1 作品介紹</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80da-88e8-fe8e01a71c06">本次討論從臺灣《災害應變參考程序手冊》出發，研究其如何突破傳統防災宣導品的視覺形式。</p><p class="" dir="auto" id="421ff76c-5e2e-8097-b706-cbf4f03731da">作品特色包含：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8095-974a-c9b43e797dc7"><li style="list-style-type:disc"><strong>模組化裝幀：</strong> 不同災害主題可獨立閱讀，也能整合成系列出版品。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8032-8725-ec7f6a2f2c15"><li style="list-style-type:disc"><strong>色彩編碼：</strong> 以不同色彩區分災害類型，提高資訊辨識效率。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8073-9695-d6a9d5f25807"><li style="list-style-type:disc"><strong>幾何插畫：</strong> 將複雜的災害情境轉換成簡潔、容易理解的視覺圖像。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8062-a47d-d7fb368cc944"><li style="list-style-type:disc"><strong>資訊階層：</strong> 透過標題、圖示、色塊與排版，協助讀者快速找到重要內容。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b8-a917-d67a2993faef"><li style="list-style-type:disc"><strong>系列化識別：</strong> 不同分冊保有各自特色，同時維持整體視覺一致性。</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-808c-9b81-c48e2987afcd"><strong>1.2 VVV 模組化裝幀的設計概念</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8030-94be-f42e15cf3adb">本次討論將 VVV 視為一種可拆分、可組合的模組化裝幀概念。</p><p class="" dir="auto" id="421ff76c-5e2e-8020-b57c-d2f0aa632194">其核心價值在於：</p><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8002-9aeb-c2b0fea9140a" start="1" type="1"><li>內容可以獨立閱讀。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80e1-bd4b-c5b45e6735e9" start="2" type="1"><li>多個分冊可以形成完整知識系統。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8095-8f5e-e44c6e165e4a" start="3" type="1"><li>使用者能根據需求選擇特定內容。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8094-8b16-c3eacfdae966" start="4" type="1"><li>裝幀結構本身參與資訊分類與閱讀體驗。</li></ol><p class="" dir="auto" id="421ff76c-5e2e-80f8-961d-e0ed6e55f53a">適合運用於：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8091-ba10-eb35e02caac9"><li style="list-style-type:disc">教育與操作手冊</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a5-975f-e1bf9bfa58a7"><li style="list-style-type:disc">展覽圖錄</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-805d-8c45-c3f6974147a0"><li style="list-style-type:disc">品牌識別指南</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b3-ac61-f83cfb3a844a"><li style="list-style-type:disc">旅遊與城市導覽</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8058-a84d-c8c02a5f620a"><li style="list-style-type:disc">系列化出版品</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80a2-a17b-e99d15a389f1"><li style="list-style-type:disc">學院或系所介紹手冊</li></ul><p class="" dir="auto" id="421ff76c-5e2e-80b9-9596-d317fa435ccf"><strong>設計啟示：</strong> 裝幀不只是保護紙張的物理形式，也可以成為資訊組織與使用者互動的一部分。</p><h2 class="" dir="auto" id="421ff76c-5e2e-8065-a9f6-fddee8d724a3"><strong>二、核心議題：嚴肅內容與親近視覺的平衡</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-808f-92d6-f9ba1abc9bdf"><strong>2.1 插畫是否會削弱防災議題的正式性？</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8092-923a-c9b62f3f337f">我們討論到，防災屬於具有風險與公共安全意義的嚴肅議題，使用活潑插畫可能產生兩種不同效果。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8090-b24a-edddd75a80f8"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-809d-b20a-cc1701cfb2a2"><th class="simple-table-header-color simple-table-header" id="&lt;]t&gt;">正面效果</th><th class="simple-table-header-color simple-table-header" id="askp">潛在風險</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8051-ab5f-e30059249298"><td class="" id="&lt;]t&gt;">降低閱讀心理門檻</td><td class="" id="askp">可能弱化危險感</td></tr><tr dir="ltr" id="421ff76c-5e2e-8087-be6d-e7f7a90a760f"><td class="" id="&lt;]t&gt;">提高閱讀意願</td><td class="" id="askp">可能讓內容看起來過度娛樂化</td></tr><tr dir="ltr" id="421ff76c-5e2e-800c-9a14-e97ac1295002"><td class="" id="&lt;]t&gt;">方便理解抽象資訊</td><td class="" id="askp">過度簡化可能造成誤解</td></tr><tr dir="ltr" id="421ff76c-5e2e-808e-8962-effee05f8c4c"><td class="" id="&lt;]t&gt;">建立親近感</td><td class="" id="askp">可能降低部分讀者對專業性的感受</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-809a-8669-eebfd27c8c04">因此，設計不能單純追求「讓嚴肅議題變得輕鬆」。</p><p class="" dir="auto" id="421ff76c-5e2e-80ff-b888-eb7abdb52837">更合理的方向是：</p><p class="" dir="auto" id="421ff76c-5e2e-80a4-bfce-d3b21b00f404"><strong>降低理解資訊的難度，同時保留議題應有的嚴肅性。</strong></p><h3 class="" dir="auto" id="421ff76c-5e2e-8015-9a52-fb45b82589df"><strong>2.2 視覺傳達設計的三個核心目標</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-809d-9e98-c35484d189c3"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80ad-9672-d4a8f3c3099c"><th class="simple-table-header-color simple-table-header" id="dKf&lt;">階段</th><th class="simple-table-header-color simple-table-header" id="ckm?">目標</th><th class="simple-table-header-color simple-table-header" id="qudG">設計手法</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-802d-a1d7-fe2996c7f81c"><td class="" id="dKf&lt;">吸引（Attract）</td><td class="" id="ckm?">讓讀者願意接觸資訊</td><td class="" id="qudG">色彩、插畫、標題、構圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-80bc-99fd-e5a969e2f5a3"><td class="" id="dKf&lt;">理解（Understand）</td><td class="" id="ckm?">讓讀者正確接收資訊</td><td class="" id="qudG">圖解、資訊階層、符號、排版</td></tr><tr dir="ltr" id="421ff76c-5e2e-8061-98fe-f92e94419292"><td class="" id="dKf&lt;">行動（Act）</td><td class="" id="ckm?">讓讀者知道下一步</td><td class="" id="qudG">操作步驟、索引、指引、互動</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-805f-97b4-f2993cad62d6">這三個階段構成視覺傳達設計的重要思考框架。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8043-bce6-c595f4f72730"><strong>2.3 設計平衡原則</strong></h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80fb-86d7-e448ee1dff17"><li style="list-style-type:disc"><strong>視覺可以簡化，關鍵資訊不能省略。</strong></li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-807b-b716-d0e761f724b9"><li style="list-style-type:disc"><strong>插畫可以親近，操作指令必須精確。</strong></li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803f-acb2-ef97a036f10f"><li style="list-style-type:disc"><strong>色彩可以活潑，重要資訊仍需要明確對比。</strong></li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80c0-88d6-e1aac06532f6"><li style="list-style-type:disc"><strong>設計可以具有創意，但不能犧牲可讀性。</strong></li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8077-aee8-c9abbb85a15d"><li style="list-style-type:disc"><strong>專業感不只來自正式的外觀，也來自資訊正確性與系統一致性。</strong></li></ul><h2 class="" dir="auto" id="421ff76c-5e2e-8004-a90a-f741daf332a1"><strong>三、國際防災手冊的視覺傳達設計比較</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-800c-b67c-f1b5e2f0860c"><strong>3.1 五個研究案例</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80d6-ba4d-da01a16ac7c9"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8071-a88a-c295a45f81f0"><th class="simple-table-header-color simple-table-header" id="OF::">國家／地區</th><th class="simple-table-header-color simple-table-header" id="fV?&gt;">案例</th><th class="simple-table-header-color simple-table-header" id="|OT@">主要設計特色</th><th class="simple-table-header-color simple-table-header" id="=&lt;J]">核心策略</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8075-80b7-c58f8faf5eb2"><td class="" id="OF::">臺灣</td><td class="" id="fV?&gt;">災害應變參考程序手冊</td><td class="" id="|OT@">幾何插畫、色彩分類、模組化裝幀</td><td class="" id="=&lt;J]">系統化設計</td></tr><tr dir="ltr" id="421ff76c-5e2e-80dd-8ee4-cb8fb5fbd668"><td class="" id="OF::">日本</td><td class="" id="fV?&gt;">東京防災（Tokyo Bousai）</td><td class="" id="|OT@">黃黑警示色、漫畫、圖解</td><td class="" id="=&lt;J]">風險溝通</td></tr><tr dir="ltr" id="421ff76c-5e2e-8084-bba1-e97d04cd5484"><td class="" id="OF::">日本</td><td class="" id="fV?&gt;">東京くらし防災</td><td class="" id="|OT@">粉紅色系、生活插畫</td><td class="" id="=&lt;J]">生活情境設計</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ee-8dec-d356c87978a2"><td class="" id="OF::">美國</td><td class="" id="fV?&gt;">Prepare with Pedro</td><td class="" id="|OT@">角色設計、著色與活動</td><td class="" id="=&lt;J]">參與式學習</td></tr><tr dir="ltr" id="421ff76c-5e2e-808f-9b47-e1a74ed64e3b"><td class="" id="OF::">紐西蘭</td><td class="" id="fV?&gt;">Get Ready Easy Read</td><td class="" id="|OT@">易讀文字、具體圖像</td><td class="" id="=&lt;J]">包容性資訊設計</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-80ce-b91a-c59048578088"><strong>3.2 視覺設計元素比較</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-805d-87d1-ffe81557b427"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8073-a880-f30c5dd9f926"><th class="simple-table-header-color simple-table-header" id="yIET">元素</th><th class="simple-table-header-color simple-table-header" id="@O]]">不同設計策略</th><th class="simple-table-header-color simple-table-header" id="{SzL">傳達目的</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-803b-99a6-ee7d3ad71d2e"><td class="" id="yIET">色彩</td><td class="" id="@O]]">警示色、分類色、情緒色</td><td class="" id="{SzL">提醒風險、區分資訊、塑造感受</td></tr><tr dir="ltr" id="421ff76c-5e2e-8028-8568-d3ea5845792a"><td class="" id="yIET">字體</td><td class="" id="@O]]">強烈標題、清楚內文、易讀字級</td><td class="" id="{SzL">建立閱讀階層</td></tr><tr dir="ltr" id="421ff76c-5e2e-8048-98e1-c83a3d7817b8"><td class="" id="yIET">插畫</td><td class="" id="@O]]">幾何、漫畫、生活、角色、功能圖像</td><td class="" id="{SzL">資訊轉譯與情感連結</td></tr><tr dir="ltr" id="421ff76c-5e2e-80e1-86f6-f5a53cf14936"><td class="" id="yIET">構圖</td><td class="" id="@O]]">模組網格、敘事編排、活動版面</td><td class="" id="{SzL">引導閱讀順序</td></tr><tr dir="ltr" id="421ff76c-5e2e-8041-a62f-d096e90ff764"><td class="" id="yIET">符號</td><td class="" id="@O]]">警示、動作、抽象概念</td><td class="" id="{SzL">快速辨識與理解</td></tr><tr dir="ltr" id="421ff76c-5e2e-802b-9007-f08599af3c88"><td class="" id="yIET">裝幀</td><td class="" id="@O]]">整合式、分冊式、活動手冊</td><td class="" id="{SzL">支援不同使用情境</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-8003-ae1d-c87eb908765e"><strong>3.3 五種設計方針</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80ff-acb6-ece648cc6daf"><strong>系統化設計（Systematic Design）</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8039-b961-ecd9dda20540">以一致的色彩、符號與資訊架構，協助讀者理解複雜內容。</p><p class="" dir="auto" id="421ff76c-5e2e-807a-a7af-cce321555753"><strong>風險溝通設計（Risk Communication）</strong></p><p class="" dir="auto" id="421ff76c-5e2e-803a-b1fa-d6d0949c4608">在閱讀吸引力與警示效果之間取得平衡。</p><p class="" dir="auto" id="421ff76c-5e2e-806e-abb1-c5f01f267986"><strong>生活情境設計（Contextual Design）</strong></p><p class="" dir="auto" id="421ff76c-5e2e-801c-ab13-f3ef6cefc4df">從讀者熟悉的日常生活切入，使抽象議題與個人產生連結。</p><p class="" dir="auto" id="421ff76c-5e2e-80eb-9428-ee4d7cdbec5e"><strong>參與式學習設計（Participatory Learning Design）</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80e1-94f3-fdde16ca08b3">透過角色、活動與互動任務，讓讀者主動學習。</p><p class="" dir="auto" id="421ff76c-5e2e-801a-b7e5-f1f58269313f"><strong>包容性設計（Inclusive Design）</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8081-a6cc-cf77ff42994f">考量不同讀者的理解與閱讀需求，降低資訊接收障礙。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80c0-95b6-d488ce29c6d1"><strong>3.4 國際案例帶來的設計啟示</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8008-a380-f397361d19cc">視覺傳達設計的價值，不只是讓資訊更美觀，而是透過視覺語言影響：</p><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8021-9cee-cea57dd27026" start="1" type="1"><li>讀者是否注意到資訊。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8075-9b91-e2fa1a88b4cd" start="2" type="1"><li>讀者是否願意閱讀。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-803e-aa83-f8331eb2ad35" start="3" type="1"><li>讀者是否能正確理解。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8054-a606-ee7afb77a4a6" start="4" type="1"><li>讀者是否能快速查找。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-805b-aae1-fcec6b0a1b98" start="5" type="1"><li>讀者是否能採取適當行動。</li></ol><h2 class="" dir="auto" id="421ff76c-5e2e-80ae-a489-c7f415a67966"><strong>四、可重複使用的視覺傳達設計練習模組</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-8039-b9f8-d966739865e0"><strong>4.1 設計前：Design Brief</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80bb-aa94-c531bef7f94d">每次開始設計前，先回答五個問題。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-804c-9767-f22c297f01df"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-802f-a52d-d799e4fbb208"><th class="simple-table-header-color simple-table-header" id="fjf\">問題</th><th class="simple-table-header-color simple-table-header" id="l=_H">目的</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8051-a092-d4f617869c98"><td class="" id="fjf\">設計的主題是什麼？</td><td class="" id="l=_H">確定內容與議題</td></tr><tr dir="ltr" id="421ff76c-5e2e-8068-a070-fee956e4ee62"><td class="" id="fjf\">目標受眾是誰？</td><td class="" id="l=_H">理解閱讀者需求</td></tr><tr dir="ltr" id="421ff76c-5e2e-8034-bd30-fbf91836261c"><td class="" id="fjf\">希望讀者做什麼？</td><td class="" id="l=_H">確立傳達目標</td></tr><tr dir="ltr" id="421ff76c-5e2e-80a8-9a6c-f96a7b375600"><td class="" id="fjf\">讀者會在哪裡接觸作品？</td><td class="" id="l=_H">確定使用情境</td></tr><tr dir="ltr" id="421ff76c-5e2e-80c6-beb8-f2e07d50f59a"><td class="" id="fjf\">哪些資訊不能被誤解？</td><td class="" id="l=_H">建立資訊優先順序</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-805b-b741-cf0aecd64b73"><strong>4.2 設計中：視覺語氣控制</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80b7-9bd9-de4178ab300d">可將同一份內容設計成三種版本：</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80ed-9117-d77981fea144"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-807a-a6ec-c7f726a6598c"><th class="simple-table-header-color simple-table-header" id="ybWN">類型</th><th class="simple-table-header-color simple-table-header" id="&gt;t@d">設計特色</th><th class="simple-table-header-color simple-table-header" id="EJLk">適合情境</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-80e0-b849-d0405584dbda"><td class="" id="ybWN">正式權威型</td><td class="" id="&gt;t@d">中性色彩、標準圖示、嚴謹網格</td><td class="" id="EJLk">正式程序與專業資訊</td></tr><tr dir="ltr" id="421ff76c-5e2e-805d-b1f1-f25f09d69874"><td class="" id="ybWN">親近插畫型</td><td class="" id="&gt;t@d">明亮色彩、情境插畫、生活化文字</td><td class="" id="EJLk">教育宣導與入門介紹</td></tr><tr dir="ltr" id="421ff76c-5e2e-80b2-ab97-d1b43b8e320e"><td class="" id="ybWN">分層混合型</td><td class="" id="&gt;t@d">親近視覺搭配嚴謹資訊階層</td><td class="" id="EJLk">同時需要吸引與理解的內容</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-8015-93c5-d66dc34facb1">建議優先練習分層混合型，因為它最能訓練設計師依據資訊重要性調整視覺表現。</p><h3 class="" dir="auto" id="421ff76c-5e2e-80ee-8f4e-d4a5ffb01f80"><strong>4.3 設計後：五項評估指標</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80b9-a9b3-edc849c403bd"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-806c-87b1-c1ddab3ea05d"><th class="simple-table-header-color simple-table-header" id="&lt;yyL">指標</th><th class="simple-table-header-color simple-table-header" id="fKU|">評估問題</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8065-8a9a-dd1c5bcf00d0"><td class="" id="&lt;yyL">吸引力</td><td class="" id="fKU|">能否引起注意？</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ce-b6d7-d6f4abc54b13"><td class="" id="&lt;yyL">易讀性</td><td class="" id="fKU|">能否快速理解主要資訊？</td></tr><tr dir="ltr" id="421ff76c-5e2e-80f8-8c5e-e8e5e9c46dd5"><td class="" id="&lt;yyL">可信度</td><td class="" id="fKU|">是否具有適當的專業感？</td></tr><tr dir="ltr" id="421ff76c-5e2e-8030-90d9-da73188baee8"><td class="" id="&lt;yyL">警示性</td><td class="" id="fKU|">是否正確傳達重要程度？</td></tr><tr dir="ltr" id="421ff76c-5e2e-8079-a169-f556a10514c6"><td class="" id="&lt;yyL">行動性</td><td class="" id="fKU|">是否知道下一步該做什麼？</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-8080-9a2d-ee686441f2b3">可先使用五點量表自評，再透過實際使用者測試確認設計效果。</p><h1 class="" dir="auto" id="421ff76c-5e2e-809a-85cd-e94278ffd258"><strong>五、設計應用：政大學院介紹手冊</strong></h1><h2 class="" dir="auto" id="421ff76c-5e2e-801a-bd38-f9bcd1039e20"><strong>5.1 專案基本資料</strong></h2><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80b2-926c-fbd6e977f1a8"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80b8-bad6-db185d08114b"><th class="simple-table-header-color simple-table-header" id="wSbW">項目</th><th class="simple-table-header-color simple-table-header" id="gsb~">規格</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8053-b5bb-f040068c23e4"><td class="" id="wSbW">專案名稱</td><td class="" id="gsb~">NCCU / MANY PERSPECTIVES</td></tr><tr dir="ltr" id="421ff76c-5e2e-8010-8561-dafbb941d407"><td class="" id="wSbW">中文概念</td><td class="" id="gsb~">一所政大，多種觀看世界的方式</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ff-9d0f-d2ebcec89662"><td class="" id="wSbW">設計對象</td><td class="" id="gsb~">國立政治大學各學院</td></tr><tr dir="ltr" id="421ff76c-5e2e-80bf-af11-fa268f1f3536"><td class="" id="wSbW">目標受眾</td><td class="" id="gsb~">一般大眾</td></tr><tr dir="ltr" id="421ff76c-5e2e-805b-999f-e2586c3ee4ae"><td class="" id="wSbW">視覺語氣</td><td class="" id="gsb~">平衡：親近與專業並重</td></tr><tr dir="ltr" id="421ff76c-5e2e-8073-a50a-d4ac44a99904"><td class="" id="wSbW">裝幀形式</td><td class="" id="gsb~">主冊＋分冊</td></tr><tr dir="ltr" id="421ff76c-5e2e-80f8-945e-d2550ad60060"><td class="" id="wSbW">插畫風格</td><td class="" id="gsb~">幾何抽象插畫</td></tr><tr dir="ltr" id="421ff76c-5e2e-8006-b16c-c5d49bfac653"><td class="" id="wSbW">核心資訊</td><td class="" id="gsb~">學院特色、課程內容、跨域學習、系所介紹、職涯發展、學生生活</td></tr></tbody></table><h2 class="" dir="auto" id="421ff76c-5e2e-808f-988c-cd4e0d552c79"><strong>5.2 核心設計理念</strong></h2><p class="" dir="auto" id="421ff76c-5e2e-80aa-9415-c63ef2f6efa7">將不同學院視為理解世界的不同角度。</p><p class="" dir="auto" id="421ff76c-5e2e-809d-b7f5-eab5f909ee4f">透過共同的視覺系統與各學院獨立的識別元素，呈現政大的多元學術特色。</p><p class="" dir="auto" id="421ff76c-5e2e-8028-a333-f7391db17e1b"><strong>設計目標不只是介紹學院，而是讓讀者理解不同學科如何產生知識，以及彼此如何連結。</strong></p><h3 class="" dir="auto" id="421ff76c-5e2e-8092-ab61-efb2934fb8ad"><strong>三個設計策略</strong></h3><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8034-a103-cfdc8880c08b" start="1" type="1"><li><strong>辨識：</strong> 透過學院色彩與符號快速區分。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80b4-9f48-f25b8e73ad41" start="2" type="1"><li><strong>理解：</strong> 透過資訊圖表與統一編排認識學院。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-805c-8968-fd334c457c97" start="3" type="1"><li><strong>探索：</strong> 透過分冊、跨域地圖與 QR Code 延伸閱讀。</li></ol><h2 class="" dir="auto" id="421ff76c-5e2e-80f8-b25d-e35f7021dd97"><strong>六、政大學院手冊的視覺識別系統</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-802a-9070-f18a8c331996"><strong>6.1 幾何視覺語言</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8029-b9ca-eb460ed9e157">以三種基本元素構成整套視覺系統。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-803d-ad6e-e6b0c4756455"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80ab-9eae-dc329fe88ba7"><th class="simple-table-header-color simple-table-header" id="CkE=">幾何元素</th><th class="simple-table-header-color simple-table-header" id="bRNk">象徵意義</th><th class="simple-table-header-color simple-table-header" id="iOHN">設計用途</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-808e-b3bb-eb8ab3a3bf51"><td class="" id="CkE=">圓形</td><td class="" id="bRNk">知識領域、觀點</td><td class="" id="iOHN">學院概念插畫</td></tr><tr dir="ltr" id="421ff76c-5e2e-8083-a044-ce38c3809b0d"><td class="" id="CkE=">線條</td><td class="" id="bRNk">連結、交流</td><td class="" id="iOHN">跨學院知識地圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-8042-a07b-c0c54c10a585"><td class="" id="CkE=">交疊圖形</td><td class="" id="bRNk">跨域合作、知識融合</td><td class="" id="iOHN">主視覺、封面構圖</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-80f2-89a2-cad2b41bb04b">設計原則為：</p><p class="" dir="auto" id="421ff76c-5e2e-8020-9e36-f6282c6573dd"><strong>相同的造形規則，不同的圖形組合。</strong></p><h3 class="" dir="auto" id="421ff76c-5e2e-8098-b1d0-e04af20cf8b8"><strong>6.2 學院色彩與符號提案</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8034-a2f7-c19a0890ff5f">以下為討論階段的視覺提案，並非政大官方代表色。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-801b-8d1a-dcca4dc0ad9f"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8072-bd68-e71cf8ae45ae"><th class="simple-table-header-color simple-table-header" id="YaGk">學院</th><th class="simple-table-header-color simple-table-header" id="HrHg">主題色</th><th class="simple-table-header-color simple-table-header" id="Y^E}">抽象符號概念</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8080-918e-c4db3c7303af"><td class="" id="YaGk">文學院</td><td class="" id="HrHg">陶土紅 <code>#AD665F</code></td><td class="" id="Y^E}">層疊書頁</td></tr><tr dir="ltr" id="421ff76c-5e2e-8016-ab05-f7eccb77872f"><td class="" id="YaGk">社會科學學院</td><td class="" id="HrHg">琥珀黃 <code>#C18A46</code></td><td class="" id="Y^E}">交織網絡</td></tr><tr dir="ltr" id="421ff76c-5e2e-8072-979a-fda75e71085c"><td class="" id="YaGk">商學院</td><td class="" id="HrHg">森林綠 <code>#418873</code></td><td class="" id="Y^E}">循環與交會</td></tr><tr dir="ltr" id="421ff76c-5e2e-8004-b73e-ff05ba7893c1"><td class="" id="YaGk">傳播學院</td><td class="" id="HrHg">紫色 <code>#9066AE</code></td><td class="" id="Y^E}">擴散聲波</td></tr><tr dir="ltr" id="421ff76c-5e2e-808e-a3ea-da96ca314f10"><td class="" id="YaGk">外國語文學院</td><td class="" id="HrHg">玫瑰紅 <code>#D07883</code></td><td class="" id="Y^E}">交錯字形</td></tr><tr dir="ltr" id="421ff76c-5e2e-807a-ad86-c317f5d76e55"><td class="" id="YaGk">法學院</td><td class="" id="HrHg">深藍 <code>#485D87</code></td><td class="" id="Y^E}">對稱結構</td></tr><tr dir="ltr" id="421ff76c-5e2e-80b9-9343-ee5a6657ce20"><td class="" id="YaGk">理學院</td><td class="" id="HrHg">湖水藍 <code>#398BA8</code></td><td class="" id="Y^E}">粒子與軌道</td></tr><tr dir="ltr" id="421ff76c-5e2e-808e-98c0-ffdfd73c1c23"><td class="" id="YaGk">國際事務學院</td><td class="" id="HrHg">藍綠 <code>#487F91</code></td><td class="" id="Y^E}">經緯連線</td></tr><tr dir="ltr" id="421ff76c-5e2e-802a-99db-c70afce8b3f1"><td class="" id="YaGk">教育學院</td><td class="" id="HrHg">橄欖黃 <code>#A58A45</code></td><td class="" id="Y^E}">階梯與展開</td></tr><tr dir="ltr" id="421ff76c-5e2e-807b-8026-d304d66efe72"><td class="" id="YaGk">創新國際學院</td><td class="" id="HrHg">橘色 <code>#D27D4D</code></td><td class="" id="Y^E}">開放網格</td></tr><tr dir="ltr" id="421ff76c-5e2e-80d7-978a-e0992179316b"><td class="" id="YaGk">資訊學院</td><td class="" id="HrHg">藍紫 <code>#5374B3</code></td><td class="" id="Y^E}">像素網格</td></tr><tr dir="ltr" id="421ff76c-5e2e-80d3-9f96-fdbf766eab43"><td class="" id="YaGk">X實驗學院</td><td class="" id="HrHg">灰紫 <code>#8A6F98</code></td><td class="" id="Y^E}">變形模組</td></tr><tr dir="ltr" id="421ff76c-5e2e-802b-8ec8-d26ddaa4bef8"><td class="" id="YaGk">國際金融學院</td><td class="" id="HrHg">灰綠 <code>#607E62</code></td><td class="" id="Y^E}">流動曲線</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-8075-b69b-f87460f6becb">正式設計前，須重新核對學院名稱、數量、組織架構及官方識別規範。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8068-a8a7-d0503f9ba9c2"><strong>6.3 字體系統</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80c0-9167-d762c3a1ccca"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8050-9f9c-e97efc157b0d"><th class="simple-table-header-color simple-table-header" id="DEUi">層級</th><th class="simple-table-header-color simple-table-header" id="n:q~">字體</th><th class="simple-table-header-color simple-table-header" id="Icaq">設計目的</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-806b-bb9d-f67b698d604c"><td class="" id="DEUi">中文標題</td><td class="" id="n:q~">Noto Sans TC Bold</td><td class="" id="Icaq">強化辨識</td></tr><tr dir="ltr" id="421ff76c-5e2e-8046-bcb4-da85d58b7c46"><td class="" id="DEUi">中文內文</td><td class="" id="n:q~">Noto Sans TC Regular</td><td class="" id="Icaq">維持閱讀舒適度</td></tr><tr dir="ltr" id="421ff76c-5e2e-8072-bbfd-c47a4b620b11"><td class="" id="DEUi">英文標題</td><td class="" id="n:q~">Inter SemiBold</td><td class="" id="Icaq">建立現代感</td></tr><tr dir="ltr" id="421ff76c-5e2e-807b-80d6-c874e692666d"><td class="" id="DEUi">編號與索引</td><td class="" id="n:q~">Inter Bold</td><td class="" id="Icaq">提高查找效率</td></tr></tbody></table><h2 class="" dir="auto" id="421ff76c-5e2e-808d-aa61-fed4e7982a42"><strong>七、版面與資訊架構</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-8003-b46c-cb47abe5c88e"><strong>7.1 基本版面規格</strong></h3><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8084-8f8c-d2df08d3b765"><li style="list-style-type:disc">開本：A5，148 × 210 mm。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80cd-8e62-ec449c8cb85b"><li style="list-style-type:disc">網格：六欄基礎網格。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-803f-b47d-d1e433d4d920"><li style="list-style-type:disc">邊界：初步設定約 12–15 mm，裝訂側另行調整。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8002-9204-fe44cf233049"><li style="list-style-type:disc">內文字級：建議約 10–11 pt。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80b9-957c-dc49b67a7ef7"><li style="list-style-type:disc">行距：約 1.5 倍。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8081-9404-ce8a7067afbc"><li style="list-style-type:disc">印刷出血：初步建議 3 mm。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f1-befe-e87435ddd7cd"><li style="list-style-type:disc">統一頁碼、標題、索引與圖示規則。</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-808d-82af-c4007c60c867"><strong>7.2 三種標準頁面模組</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80da-bcec-e25e29b18b5e"><strong>A｜概念敘事頁</strong></p><p class="" dir="auto" id="421ff76c-5e2e-802b-b7c9-ca1ad2e455ec">用於學院定位與特色介紹，搭配大型幾何插畫與簡短文字。</p><p class="" dir="auto" id="421ff76c-5e2e-802e-90e9-ccdd7d51bda9"><strong>B｜資訊查找頁</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80d9-a8fb-cbd8fac44c77">用於系所、課程與職涯資訊，以表格、分類圖與資訊圖表呈現。</p><p class="" dir="auto" id="421ff76c-5e2e-8023-a841-c3e4b4070e60"><strong>C｜人物故事頁</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80f1-8721-f9c24b7bb10b">用於學生生活、學習經驗與訪談，搭配攝影、引言與故事敘事。</p><p class="" dir="auto" id="421ff76c-5e2e-80d9-a006-ff271ec2795c">這三種頁面共用統一的視覺系統，但依照資訊目的調整內容密度。</p><h2 class="" dir="auto" id="421ff76c-5e2e-808c-bf32-c7c6f8e2e6ac"><strong>八、主冊與分冊的內容安排</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-8010-bef4-fdd6e9984403"><strong>8.1 主冊：NCCU / THE BIG PICTURE</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8058-b9d0-dfa6d04bfdba"><strong>建議規格：A5，24 頁。</strong></p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8051-8e0b-f7ca6414638a"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80c5-93ce-f44ceb1d2599"><th class="simple-table-header-color simple-table-header" id="synI">頁數</th><th class="simple-table-header-color simple-table-header" id="izlH">內容</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-802b-9e5a-c1002ecf2c67"><td class="" id="synI">P1–3</td><td class="" id="izlH">封面、設計理念、閱讀指南</td></tr><tr dir="ltr" id="421ff76c-5e2e-806c-87e5-e0a582ea6b4b"><td class="" id="synI">P4–7</td><td class="" id="izlH">政大簡介與校園特色</td></tr><tr dir="ltr" id="421ff76c-5e2e-8040-a229-ec8e5348de57"><td class="" id="synI">P8–13</td><td class="" id="izlH">學院總覽與索引</td></tr><tr dir="ltr" id="421ff76c-5e2e-8079-a64f-fbb6be9bcd32"><td class="" id="synI">P14–19</td><td class="" id="izlH">跨學院主題探索地圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-8072-a58a-c7f5337bfed2"><td class="" id="synI">P20–23</td><td class="" id="izlH">校園資源與學習機會</td></tr><tr dir="ltr" id="421ff76c-5e2e-801d-994f-cb81a3f44816"><td class="" id="synI">P24</td><td class="" id="izlH">官方資訊入口與封底</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-8073-92da-d02313ca44ad">主冊負責建立整體認識，不重複各學院分冊的詳細內容。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8000-885e-cac6acb3d0ce"><strong>8.2 分冊：ONE COLLEGE, ONE PERSPECTIVE</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8042-867d-e784f3611b94"><strong>建議規格：A5，每冊 16 頁。</strong></p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-801a-b05f-ea538fecbf0c"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-802d-b002-f85d0fafe57c"><th class="simple-table-header-color simple-table-header" id="^\Ls">頁數</th><th class="simple-table-header-color simple-table-header" id="@hPG">內容</th><th class="simple-table-header-color simple-table-header" id="RlUY">視覺形式</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-80c7-9d98-d445def4bd13"><td class="" id="^\Ls">P1–3</td><td class="" id="@hPG">封面、學院核心提問</td><td class="" id="RlUY">幾何插畫</td></tr><tr dir="ltr" id="421ff76c-5e2e-80fc-b414-f21ec306131e"><td class="" id="^\Ls">P4–5</td><td class="" id="@hPG">學院特色</td><td class="" id="RlUY">概念敘事</td></tr><tr dir="ltr" id="421ff76c-5e2e-802c-932a-f5e3781aada2"><td class="" id="^\Ls">P6–7</td><td class="" id="@hPG">系所介紹</td><td class="" id="RlUY">分類圖表</td></tr><tr dir="ltr" id="421ff76c-5e2e-80fe-bec2-c1f08a832712"><td class="" id="^\Ls">P8–9</td><td class="" id="@hPG">課程內容</td><td class="" id="RlUY">課程地圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-8044-a558-cac9963fda8b"><td class="" id="^\Ls">P10–11</td><td class="" id="@hPG">學生生活</td><td class="" id="RlUY">攝影、訪談</td></tr><tr dir="ltr" id="421ff76c-5e2e-8028-a5c5-d86113588b18"><td class="" id="^\Ls">P12–13</td><td class="" id="@hPG">跨域學習</td><td class="" id="RlUY">知識連結圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-8039-96a6-d878f2e4bcd3"><td class="" id="^\Ls">P14–15</td><td class="" id="@hPG">職涯發展</td><td class="" id="RlUY">發展路徑圖</td></tr><tr dir="ltr" id="421ff76c-5e2e-80f6-91c6-e788f653fa95"><td class="" id="^\Ls">P16</td><td class="" id="@hPG">QR Code、封底</td><td class="" id="RlUY">統一索引</td></tr></tbody></table><h2 class="" dir="auto" id="421ff76c-5e2e-8093-9253-f7f5d6c6fb54"><strong>九、裝幀與互動設計</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-8010-b1c4-d88b34bfb46b"><strong>9.1 裝幀方案</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80ab-9f44-c04e31a9d821">採用主冊搭配獨立分冊的形式。</p><p class="" dir="auto" id="421ff76c-5e2e-804a-bf8e-eb2272fcfc3d">建議配置：</p><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80bb-b9b0-dd51224157db"><li style="list-style-type:disc">主冊：24 頁，騎馬釘。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8076-976b-e598bd05dab2"><li style="list-style-type:disc">分冊：16 頁，騎馬釘。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-809e-96ee-d69a52df2de3"><li style="list-style-type:disc">封面：220–250 gsm 非塗佈紙。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80d5-9cab-ecf3d868e1b8"><li style="list-style-type:disc">內頁：100–120 gsm 非塗佈紙。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-80f0-bdff-c4fbeb316fa5"><li style="list-style-type:disc">印刷：CMYK 四色。</li></ul><ul class="bulleted-list" dir="auto" id="421ff76c-5e2e-8090-ad96-c85c4eaecdde"><li style="list-style-type:disc">收納：紙製插盒或套盒。</li></ul><h3 class="" dir="auto" id="421ff76c-5e2e-808c-aefd-cc2338d66ac5"><strong>9.2 裝幀設計特色</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-806d-85c7-ea682770e719"><strong>書脊連續圖形</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8077-b488-e918fc8bb156">各分冊排列時，書脊形成完整的幾何視覺；分冊抽出後仍具有獨立識別。</p><p class="" dir="auto" id="421ff76c-5e2e-80e6-ba11-dbf6565205da"><strong>自由抽取</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8067-9802-d635b2691a10">讀者可以依照興趣選擇學院分冊，不需要按照固定順序閱讀。</p><p class="" dir="auto" id="421ff76c-5e2e-80c7-9ac4-e8059f5402e5"><strong>主冊作為探索入口</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80cc-9eaa-ccc0e8807953">主冊建立學院關係，分冊提供詳細資訊，形成由整體到個別的閱讀路徑。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8020-a0d9-e444ba57697b"><strong>9.3 QR Code 數位延伸</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-8067-aeb0-feae7c2cd618">每本分冊設置對應學院的 QR Code，連結官方網站、課程資訊或學院介紹。</p><p class="" dir="auto" id="421ff76c-5e2e-8028-aed4-fade750c515c">設計原則：</p><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80b1-a647-e8e5afa26455" start="1" type="1"><li>QR Code 應配置於一致的位置。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8084-9937-f4cdfbc98c27" start="2" type="1"><li>附上簡短的連結用途說明。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80ab-bf37-c392a6be194d" start="3" type="1"><li>確認印刷尺寸與掃描辨識度。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8091-9a17-d5bb3194e6d8" start="4" type="1"><li>完稿前逐一檢查連結有效性。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8038-a3a5-d2299b93feca" start="5" type="1"><li>提供資料更新日期。</li></ol><h2 class="" dir="auto" id="421ff76c-5e2e-80b7-bb16-e2dab2e513cc"><strong>十、跨學院探索設計</strong></h2><p class="" dir="auto" id="421ff76c-5e2e-80bc-9004-da937e9ebdd8">除了依學院分類，也可以從議題出發建立探索路徑。</p><p class="" dir="auto" id="421ff76c-5e2e-80ae-bd8a-eb5be77fccff">例如「城市永續發展」：</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8002-8e3d-db137bd09f49"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-8032-971e-d6f84b499dac"><th class="simple-table-header-color simple-table-header" id="boE\">學院</th><th class="simple-table-header-color simple-table-header" id="=YJO">可能的研究視角</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-80a3-8a3e-ee631084233e"><td class="" id="boE\">商學院</td><td class="" id="=YJO">永續經營與企業策略</td></tr><tr dir="ltr" id="421ff76c-5e2e-80a9-8327-c88bd108f822"><td class="" id="boE\">社會科學學院</td><td class="" id="=YJO">公共政策與社會制度</td></tr><tr dir="ltr" id="421ff76c-5e2e-806d-82f5-cfe98a4ea10d"><td class="" id="boE\">傳播學院</td><td class="" id="=YJO">環境溝通與公眾參與</td></tr><tr dir="ltr" id="421ff76c-5e2e-8012-8490-c8d3c768ee30"><td class="" id="boE\">資訊學院</td><td class="" id="=YJO">資料分析與資訊系統</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-80ea-89ff-fd220d2ce054">透過主冊中的跨域知識地圖，讓讀者理解學院之間的連結。</p><p class="" dir="auto" id="421ff76c-5e2e-806c-9090-d701142556c3">這也是整套手冊與傳統招生簡章最重要的差異之一。</p><h2 class="" dir="auto" id="421ff76c-5e2e-802a-a859-ea0eed3cfaa9"><strong>十一、項目化設計需求描述方法</strong></h2><p class="" dir="auto" id="421ff76c-5e2e-809b-8b56-e15d4818f01c">本次討論建立了八個可重複使用的設計需求模組。</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8050-b737-debc1fd354eb"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80fe-af01-f287cedf5587"><th class="simple-table-header-color simple-table-header" id="}hDM">編號</th><th class="simple-table-header-color simple-table-header" id="idvj">模組</th><th class="simple-table-header-color simple-table-header" id="Z&lt;tZ">核心問題</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-8008-9072-eea2ab836135"><td class="" id="}hDM">01</td><td class="" id="idvj">設計目標</td><td class="" id="Z&lt;tZ">為什麼設計？</td></tr><tr dir="ltr" id="421ff76c-5e2e-8064-b7fb-c1b0cd94ca87"><td class="" id="}hDM">02</td><td class="" id="idvj">目標受眾</td><td class="" id="Z&lt;tZ">設計給誰？</td></tr><tr dir="ltr" id="421ff76c-5e2e-8083-885f-ca713e53e507"><td class="" id="}hDM">03</td><td class="" id="idvj">資訊內容</td><td class="" id="Z&lt;tZ">需要傳達什麼？</td></tr><tr dir="ltr" id="421ff76c-5e2e-80a8-8344-cce71a9e20ac"><td class="" id="}hDM">04</td><td class="" id="idvj">視覺風格</td><td class="" id="Z&lt;tZ">希望如何被感知？</td></tr><tr dir="ltr" id="421ff76c-5e2e-807e-b302-d31172bb4043"><td class="" id="}hDM">05</td><td class="" id="idvj">版面配置</td><td class="" id="Z&lt;tZ">如何組織資訊？</td></tr><tr dir="ltr" id="421ff76c-5e2e-809f-a4a5-fbc0230becbf"><td class="" id="}hDM">06</td><td class="" id="idvj">裝幀形式</td><td class="" id="Z&lt;tZ">如何被操作？</td></tr><tr dir="ltr" id="421ff76c-5e2e-800c-8cb3-fdf16f6f5461"><td class="" id="}hDM">07</td><td class="" id="idvj">互動體驗</td><td class="" id="Z&lt;tZ">如何參與探索？</td></tr><tr dir="ltr" id="421ff76c-5e2e-8045-aca4-f7bb7a024b83"><td class="" id="}hDM">08</td><td class="" id="idvj">驗收標準</td><td class="" id="Z&lt;tZ">如何確認有效？</td></tr></tbody></table><h3 class="" dir="auto" id="421ff76c-5e2e-80dd-93c1-e7c7ba35fd50"><strong>11.1 需求描述公式</strong></h3><p class="" dir="auto" id="421ff76c-5e2e-80a5-a775-f19830169623"><strong>設計需求 = 目的 + 方法 + 理由 + 驗收</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8013-9f20-f6a33cfd1b73">例如：</p><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80af-9913-f543065ae137"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80b6-bfe0-c40c723c11ee"><th class="simple-table-header-color simple-table-header" id="Up~e">層次</th><th class="simple-table-header-color simple-table-header" id="_mh}">說明</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-80eb-aaf0-c3311ad75640"><td class="" id="Up~e">目的</td><td class="" id="_mh}">讓一般大眾快速辨識不同學院</td></tr><tr dir="ltr" id="421ff76c-5e2e-801b-9ffc-db6fb216b44f"><td class="" id="Up~e">方法</td><td class="" id="_mh}">建立學院獨立色彩與抽象符號</td></tr><tr dir="ltr" id="421ff76c-5e2e-8061-aeef-fa3510f8fecf"><td class="" id="Up~e">理由</td><td class="" id="_mh}">降低查找負擔並建立系列識別</td></tr><tr dir="ltr" id="421ff76c-5e2e-8030-bc29-e4c56616d9e6"><td class="" id="Up~e">驗收</td><td class="" id="_mh}">測試讀者能否找到指定學院</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-80ac-9f50-effa5e7f0f10">這個方法可用於與 AI、設計師或團隊溝通，減少模糊描述。</p><h3 class="" dir="auto" id="421ff76c-5e2e-8071-ad9f-f0d232457727"><strong>11.2 項目化規格範例</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8040-a9e3-f40d4549f4eb"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-809d-b1a0-d74a1ace6fc3"><th class="simple-table-header-color simple-table-header" id="&gt;b_S">編號</th><th class="simple-table-header-color simple-table-header" id="fOer">需求</th><th class="simple-table-header-color simple-table-header" id="C\R_">優先級</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-806d-b18a-fa8659e79b49"><td class="" id="&gt;b_S">VIS-01</td><td class="" id="fOer">學院色彩系統</td><td class="" id="C\R_">必要</td></tr><tr dir="ltr" id="421ff76c-5e2e-8001-a151-fe71dcb0f678"><td class="" id="&gt;b_S">VIS-02</td><td class="" id="fOer">學院抽象符號</td><td class="" id="C\R_">必要</td></tr><tr dir="ltr" id="421ff76c-5e2e-8044-ac89-e500f48567f0"><td class="" id="&gt;b_S">VIS-03</td><td class="" id="fOer">統一字體與網格</td><td class="" id="C\R_">必要</td></tr><tr dir="ltr" id="421ff76c-5e2e-8093-a3cc-fd29c7699c9f"><td class="" id="&gt;b_S">INF-01</td><td class="" id="fOer">固定資訊架構</td><td class="" id="C\R_">必要</td></tr><tr dir="ltr" id="421ff76c-5e2e-80e4-8df3-e3b3042cd3b3"><td class="" id="&gt;b_S">INF-02</td><td class="" id="fOer">跨學院知識地圖</td><td class="" id="C\R_">建議</td></tr><tr dir="ltr" id="421ff76c-5e2e-8099-9817-dfadc9304394"><td class="" id="&gt;b_S">PHY-01</td><td class="" id="fOer">分冊可獨立閱讀</td><td class="" id="C\R_">必要</td></tr><tr dir="ltr" id="421ff76c-5e2e-80e6-8910-e12ba6b79440"><td class="" id="&gt;b_S">PHY-02</td><td class="" id="fOer">收納整合結構</td><td class="" id="C\R_">建議</td></tr><tr dir="ltr" id="421ff76c-5e2e-802a-9494-d22ccb85aed6"><td class="" id="&gt;b_S">UX-01</td><td class="" id="fOer">QR Code 數位延伸</td><td class="" id="C\R_">建議</td></tr><tr dir="ltr" id="421ff76c-5e2e-8080-8343-ea73ee4f349d"><td class="" id="&gt;b_S">QA-01</td><td class="" id="fOer">使用者測試</td><td class="" id="C\R_">必要</td></tr></tbody></table><h2 class="" dir="auto" id="421ff76c-5e2e-80f1-8213-c27142a7660e"><strong>十二、設計驗收與測試</strong></h2><h3 class="" dir="auto" id="421ff76c-5e2e-8098-8b7e-db5407261649"><strong>12.1 驗收指標</strong></h3><table class="simple-table" dir="ltr" id="421ff76c-5e2e-80ac-aa7e-f20e087cf1b2"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-80cc-a921-c422901c82a2"><th class="simple-table-header-color simple-table-header" id="C?oy">項目</th><th class="simple-table-header-color simple-table-header" id="qM&lt;A">初步目標</th><th class="simple-table-header-color simple-table-header" id="&gt;?si">測試方式</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-80ba-b203-e818ffff4682"><td class="" id="C?oy">學院辨識</td><td class="" id="qM&lt;A">90% 以上找到指定學院</td><td class="" id="&gt;?si">定位任務</td></tr><tr dir="ltr" id="421ff76c-5e2e-802b-ab71-dd842588c3e8"><td class="" id="C?oy">資訊查找</td><td class="" id="qM&lt;A">80% 以上於 30 秒內找到資訊</td><td class="" id="&gt;?si">計時測試</td></tr><tr dir="ltr" id="421ff76c-5e2e-800d-959d-d7f6f1a9ebaa"><td class="" id="C?oy">資訊理解</td><td class="" id="qM&lt;A">80% 以上正確說明學院特色</td><td class="" id="&gt;?si">理解問答</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ae-ae1b-c0262c0323cc"><td class="" id="C?oy">跨域認知</td><td class="" id="qM&lt;A">70% 以上提出合理跨域連結</td><td class="" id="&gt;?si">開放式問題</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ef-a3aa-f822ac257ab0"><td class="" id="C?oy">閱讀舒適度</td><td class="" id="qM&lt;A">平均達 4/5</td><td class="" id="&gt;?si">五點量表</td></tr><tr dir="ltr" id="421ff76c-5e2e-80f1-9af5-d472bcea7b66"><td class="" id="C?oy">QR Code</td><td class="" id="qM&lt;A">全部連結正確有效</td><td class="" id="&gt;?si">逐項掃描</td></tr><tr dir="ltr" id="421ff76c-5e2e-8070-a6bb-e8ac1269db18"><td class="" id="C?oy">裝幀品質</td><td class="" id="qM&lt;A">可反覆取放、無明顯損壞</td><td class="" id="&gt;?si">實體測試</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-803f-b140-fc5102a59de1">上述數值屬於設計企劃的初步驗收目標，並非既有研究結果。</p><h3 class="" dir="auto" id="421ff76c-5e2e-804f-af5a-fce29054d2ae"><strong>12.2 測試流程</strong></h3><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8069-83c9-c3b5b878f2fa" start="1" type="1"><li>完成主冊與三本示範分冊。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8089-bb72-f487399e7498" start="2" type="1"><li>邀請不同背景的讀者進行探索性測試。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80a2-b709-e63576791363" start="3" type="1"><li>記錄查找時間、理解程度與操作問題。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8029-9f10-d33b7e2ba44c" start="4" type="1"><li>修正資訊階層、插畫、色彩及裝幀。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8094-9fdf-db769e2b75a5" start="5" type="1"><li>延伸至完整系列。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8065-aaee-fb4180c1f181" start="6" type="1"><li>完成正式校對與印前驗收。</li></ol><h2 class="" dir="auto" id="421ff76c-5e2e-80f5-aec7-e0ca38970e19"><strong>十三、專案製作流程</strong></h2><table class="simple-table" dir="ltr" id="421ff76c-5e2e-8087-8974-cac091d0bfd1"><thead class="simple-table-header"><tr dir="ltr" id="421ff76c-5e2e-806b-a91f-d81e5709cfc1"><th class="simple-table-header-color simple-table-header" id="_QsQ">週次</th><th class="simple-table-header-color simple-table-header" id="ONKW">工作內容</th></tr></thead><tbody><tr dir="ltr" id="421ff76c-5e2e-806f-9db7-fec63477f565"><td class="" id="_QsQ">第 1 週</td><td class="" id="ONKW">資料蒐集、受眾分析、內容架構</td></tr><tr dir="ltr" id="421ff76c-5e2e-80ee-addf-c4dd44e40e1d"><td class="" id="_QsQ">第 2 週</td><td class="" id="ONKW">視覺識別、色彩與符號探索</td></tr><tr dir="ltr" id="421ff76c-5e2e-802d-926e-c70a79bca94e"><td class="" id="_QsQ">第 3 週</td><td class="" id="ONKW">主冊與三本示範分冊編排</td></tr><tr dir="ltr" id="421ff76c-5e2e-8000-8a26-f60e67d8f087"><td class="" id="_QsQ">第 4 週</td><td class="" id="ONKW">實體打樣、閱讀測試、修正</td></tr><tr dir="ltr" id="421ff76c-5e2e-8067-bc8c-ca3b724f4ffb"><td class="" id="_QsQ">第 5–6 週</td><td class="" id="ONKW">全系列延伸、校對、印前製作</td></tr></tbody></table><p class="" dir="auto" id="421ff76c-5e2e-8064-85e7-fbcee74fba1f">實際時程須依資料取得、審核與製作資源調整。</p><h2 class="" dir="auto" id="421ff76c-5e2e-8082-bfb2-de778d8ca8a8"><strong>十四、三張示範形象圖</strong></h2><p class="" dir="auto" id="421ff76c-5e2e-80e1-8aa3-c4649bff8f42">本次已生成三張視覺概念圖，作為後續設計發展參考。</p><p class="" dir="auto" id="421ff76c-5e2e-80a3-b1d2-f388fc985e58"><a href="https://images.openai.com/static-rsc-4/5Aj0oeJNv1ZQXQPrmnvRmYL1k-Bhv-eWIJRj8FIf8vWkYtZI0SiCgJ2NaBjKKw6tg5HzhJgKs01thf8_Do0Wf-_OS40n5qsEEsg6E4mLYkniu0D5W9ADdoVR2M_T6L87je734n7WUlnX41IBsrlnIZ3tAWDtOeWHtlE0AjSwFr4?purpose=inline">Heft 666 Complete Edition : rollerdancelessons</a></p><p class="" dir="auto" id="421ff76c-5e2e-80ce-b91f-e5ab4c40f2ea"><strong>示範一：整體系列視覺識別</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8034-abc8-fdf0916f20d1">呈現主冊、不同學院分冊、色彩系統與內頁的整體視覺關係。</p><p class="" dir="auto" id="421ff76c-5e2e-806a-a3c2-fb61c9babb38">重點：系列一致性、幾何語言與色彩分類。</p><p class="" dir="auto" id="421ff76c-5e2e-80c2-a618-eb5542d91625"><a href="https://images.openai.com/static-rsc-4/vqijwCV8n07Aw8aX9aX2O2jKas_4V7QXJmIVfe3HgD5XCBG-HW5l0skw31NkIMX8vtaN7TceMSOugkmG932T75HcI7vgX3YJM4kH3Yb9vKU6q7Knt1D9iJElvmZTRR6KZYdlax-fpWmnJQxW6tpj929PXrGeS9BaGMUei5OMGew?purpose=inline">Publishing Packaging — Bespoke Luxury Packaging</a></p><p class="" dir="auto" id="421ff76c-5e2e-8027-987f-d80fd27c5e4b"><strong>示範二：主冊與分冊裝幀</strong></p><p class="" dir="auto" id="421ff76c-5e2e-80f3-b5b4-ef341ed87b01">呈現主冊、13 本分冊與收藏盒的配置方式。</p><p class="" dir="auto" id="421ff76c-5e2e-8045-bded-c496f25eaf6e">重點：書脊連續圖形、收納結構與整體識別。</p><p class="" dir="auto" id="421ff76c-5e2e-80fb-ba1a-da3e0efc3ca4"><a href="https://images.openai.com/static-rsc-4/ukQxjTacN34PypM6kx9hUf3rqP2ih1d9_IKbW2AgROW4Qp4Crw1-cn5LM2gdZvumoVlTefRlwIJHL1hxExHIOLwl2WcwYP8U-HDv4agddr4FLfDZNIm0IM5d2A-EqB5DRwcuBFO9384EJ7bBcZx0UHgy4aFsshUSWI-R1QjYplA?purpose=inline">University of Pretoria - Faculty Brochures :: Behance</a></p><p class="" dir="auto" id="421ff76c-5e2e-80aa-ae42-cb969b352665"><strong>示範三：商學院分冊內頁</strong></p><p class="" dir="auto" id="421ff76c-5e2e-804e-8790-e1a39b6b9418">呈現學院特色、課程地圖、學生生活、跨域學習與職涯路徑。</p><p class="" dir="auto" id="421ff76c-5e2e-80a2-bd18-d45ac8114935">重點：資訊階層、圖文整合與閱讀節奏。</p><p class="" dir="auto" id="421ff76c-5e2e-80ec-9ab6-c9bd8fd6d0e8">這三張屬於概念形象示意，尚非可直接印刷的正式完稿。實際文字、圖表、照片與校方識別仍需重新製作及核對。</p><h2 class="" dir="auto" id="421ff76c-5e2e-804b-9623-c09808fb2d00"><strong>十五、整體研究結論</strong></h2><p class="" dir="auto" id="421ff76c-5e2e-80eb-9d36-caa24e18d5ae">本次討論從防災手冊的視覺傳達設計出發，逐步延伸到國際案例比較、設計原則、需求描述方法，以及政大學院介紹手冊的完整企劃。</p><p class="" dir="auto" id="421ff76c-5e2e-8080-86dc-cbf5e8b20135">可以歸納出五個重要觀念：</p><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-8008-9ad8-ee934caea7b2" start="1" type="1"><li><strong>視覺風格應服務資訊目的。</strong> 不同議題與受眾，需要不同程度的正式感、親近感與視覺刺激。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-800d-9d24-e81f9ac7996d" start="2" type="1"><li><strong>插畫不只是裝飾。</strong> 它可以承擔資訊轉譯、情境敘事、情感連結與學習引導等功能。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-807b-9dd4-c55bebbdcf16" start="3" type="1"><li><strong>裝幀也是資訊設計。</strong> 分冊、模組化與收納結構會影響讀者查找、理解與使用內容的方式。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80c6-b6d4-e8b0fef24e41" start="4" type="1"><li><strong>系列識別需要一致中的差異。</strong> 統一網格、字體與造形規則，再透過色彩和符號建立個別特色。</li></ol><ol class="numbered-list" dir="auto" id="421ff76c-5e2e-80aa-b423-dbb4f0f22eef" start="5" type="1"><li><strong>好的設計必須能被驗證。</strong> 美感只是其中一項指標，理解效率、資訊正確性、可讀性與使用體驗同樣重要。</li></ol><h3 class="" dir="auto" id="421ff76c-5e2e-80b7-9afe-ee43d17b46cc"><strong>最終設計主張</strong></h3><blockquote class="" dir="auto" id="421ff76c-5e2e-80f2-8210-fae5b4898866"><strong>視覺傳達設計不是將資訊美化，而是透過有意識的視覺選擇，讓資訊更容易被注意、理解、記憶與使用。</strong></blockquote><p class="" dir="auto" id="421ff76c-5e2e-803b-a24e-cccd2370c567">對政大學院介紹手冊而言，最終目標不是製作一套漂亮的學院出版品，而是讓一般大眾透過閱讀與探索，理解政大的學術多元性及跨領域連結。</p><p class="" dir="auto" id="421ff76c-5e2e-8038-a00b-e47dcd8875d5"><strong>NCCU / MANY PERSPECTIVES — 一所政大，多種觀看世界的方式。</strong></p><p class="" dir="auto" id="421ff76c-5e2e-8043-a785-d9d6c4187377">
+</p></div></article></main><nav class="worknav"><a href="work5.html">← 上一份作業</a><a href="work7.html">下一份作業 →</a></nav></div><dialog><button data-prev>←</button><span></span><button data-next>→</button><button data-close>關閉</button><img alt=""></dialog><script src="js/works.js"></script></body></html>
